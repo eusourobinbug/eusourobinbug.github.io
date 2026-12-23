@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robin Bug — Links oficiais e aplicativos gratuitos</title>
+<meta name="description" content="Todos os links do Robin Bug num lugar só: aplicativos gratuitos para usar online ou baixar, redes sociais e a Toca no Discord. O Robin Bug cria. O Bugzinho explica.">
+<meta name="theme-color" content="#07090f">
+<meta property="og:title" content="Robin Bug — Links oficiais 🎭🤖">
+<meta property="og:description" content="Aplicativos gratuitos para usar online ou baixar. Meu plano maligno? Você não pagar nada.">
+<meta property="og:url" content="https://eusourobinbug.github.io/links/">
+<meta property="og:image" content="https://eusourobinbug.github.io/img/dupla-cria-explica.webp">
+<link rel="icon" href="https://eusourobinbug.github.io/img/robin-avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090f;--surface:#0e131e;--surface2:#151b29;--line:#222b3e;
+  --fg:#eaf0fa;--muted:#8d97ad;
+  --red:#ff2e45;--red-soft:rgba(255,46,69,.14);
+  --blue:#3aa8ff;--blue-soft:rgba(58,168,255,.14);
+  --ok:#2fd27a;--warn:#ffb020;
+  --on-accent:#05070c;
+  --display:"Chakra Petch",system-ui,sans-serif;
+  --body:"Inter",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:400 15px/1.55 var(--body);overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+::selection{background:var(--red);color:#fff}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+.label{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.label b{color:var(--blue);font-weight:700}
+h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.01em}
+h1{font-size:clamp(38px,7vw,64px);font-weight:700;margin:14px 0 16px}
+h1 em,h2 em{font-style:normal;color:var(--red)}
+h2{font-size:clamp(26px,4.4vw,40px);margin:8px 0 12px}
+h2 em.b{color:var(--blue)}
+.lead{color:var(--muted);font-size:17px;max-width:620px}
+.lead b{color:var(--fg)}
+section{padding:56px 0 8px;position:relative}
+.bg-grid{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(900px 500px at 85% -10%,var(--blue-soft),transparent 70%),radial-gradient(800px 600px at 0% 110%,var(--red-soft),transparent 70%),var(--bg)}
+.bg-grid::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:44px 44px;opacity:.26;mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%)}
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;user-select:none}
+.logo .av{width:38px;height:38px;border-radius:12px;border:2px solid var(--red);overflow:hidden;box-shadow:0 0 14px var(--red-soft);transition:transform .25s}
+.logo:hover .av{transform:rotate(-8deg) scale(1.06)}
+.logo .av img{width:100%;height:100%;object-fit:cover;transform:scale(1.5) translateY(4%)}
+.logo b{font-family:var(--display);font-size:20px;font-weight:700}
+.logo b span{color:var(--red)}
+.handle{margin-left:auto;font:700 13px var(--mono);color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 15px var(--body);text-decoration:none;cursor:pointer;transition:box-shadow .2s,border-color .2s,transform .1s}
+.btn:hover{border-color:var(--blue)}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:var(--on-accent)}
+.btn.primary:hover{box-shadow:0 0 0 3px var(--blue-soft),0 0 26px var(--blue-soft)}
+.btn.red{border:1.5px solid var(--red)}
+.btn.red:hover{box-shadow:0 0 0 3px var(--red-soft),0 0 26px var(--red-soft)}
+.btn.discord{background:#5865f2;border-color:#5865f2;color:#fff;width:100%}
+.btn.discord:hover{box-shadow:0 0 0 3px rgba(88,101,242,.25),0 0 30px rgba(88,101,242,.35)}
+.hero{padding:118px 0 10px}
+.trio{display:grid;gap:8px;margin:0 0 24px}
+.trio div{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:500}
+.trio i{font-style:normal;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--surface);flex:none}
+.trio div:nth-child(1) b{color:var(--red)}.trio div:nth-child(2) b{color:var(--blue)}.trio div:nth-child(3) b{color:var(--ok)}
+.stage{position:relative;margin-top:8px}
+.frame{border-radius:26px;overflow:hidden;border:1px solid var(--line);position:relative;aspect-ratio:16/10;background:#05070c;
+  box-shadow:0 40px 90px -40px rgba(255,46,69,.5),0 0 120px -40px rgba(58,168,255,.55)}
+.frame img{width:100%;height:100%;object-fit:cover}
+.frame::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px),linear-gradient(transparent 60%,rgba(3,5,10,.55));pointer-events:none}
+.rec{position:absolute;left:16px;top:14px;z-index:3;font:700 11px var(--mono);letter-spacing:.08em;color:#c9d2e3;display:flex;align-items:center;gap:8px}
+.rec::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff2e45;box-shadow:0 0 10px #ff2e45;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:0}}
+.chip{position:absolute;background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px;box-shadow:0 16px 40px -12px rgba(0,0,0,.6);z-index:3}
+.chip small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.chip .v{font:700 18px var(--mono);color:var(--ok)}
+.chip.c1{right:14px;bottom:-20px;animation:float 5.5s ease-in-out -1s infinite}
+@keyframes float{50%{translate:0 -8px}}
+.apps-grid{display:grid;gap:18px;margin-top:30px}
+.app-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 24px 60px -42px rgba(0,0,0,.8)}
+.app-card .tag{display:inline-block;border:1px solid var(--blue);color:var(--blue);border-radius:999px;padding:5px 12px;font:700 12px var(--body);letter-spacing:.04em;text-transform:uppercase;margin-bottom:16px}
+.app-card h3{font-size:34px;margin-bottom:10px}
+.app-card p{color:var(--muted);font-size:16px;margin-bottom:18px}
+.app-actions{display:grid;gap:10px}
+.app-actions .btn{width:100%}
+.tip{display:flex;gap:12px;align-items:flex-start;margin-top:16px;background:var(--blue-soft);border:1px solid color-mix(in srgb,var(--blue) 45%,var(--line));border-radius:16px;padding:14px 16px;color:var(--fg);font-size:14.5px}
+.tip .face{flex:none;width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid var(--blue);background:#05070c}
+.tip .face img{width:100%;height:100%;object-fit:cover;object-position:84% 30%;transform:scale(2.6);transform-origin:84% 30%}
+.tip b{color:var(--blue)}
+.steps{display:grid;gap:12px;margin-top:26px}
+.step{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:20px;display:grid;grid-template-columns:auto 1fr;gap:16px}
+.step .n{width:48px;height:48px;border-radius:12px;border:2px solid var(--red);display:grid;place-items:center;font:700 20px var(--mono);color:var(--red)}
+.step:nth-child(2) .n{border-color:var(--blue);color:var(--blue)}
+.step:nth-child(3) .n{border-color:var(--ok);color:var(--ok)}
+.step h3{font-size:21px;margin-bottom:6px}
+.step p{color:var(--muted)}
+.socials{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.soc{display:flex;align-items:center;gap:6px;min-height:46px;padding:0 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;color:var(--fg);font-size:13px;font-weight:600;min-width:0;transition:border-color .2s}
+.soc:hover{border-color:var(--blue)}
+.soc i{font-style:normal;font-family:var(--mono);font-size:9px;font-weight:700;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;flex:none;color:#fff}
+.soc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.soc-group{margin-top:18px}
+footer{padding:44px 0 130px;text-align:center}
+footer .sig{margin-top:22px;font-size:13px;color:var(--muted)}
+footer .plan{font-family:var(--display);font-size:20px;font-weight:600}
+footer .plan em{font-style:normal;color:var(--red)}
+@media (max-width:480px){.socials{grid-template-columns:1fr 1fr}.handle{display:none}}
+/* Bugzinho guia flutuante — mesmo do Site do Bug */
+#guide{position:fixed;right:18px;bottom:18px;z-index:90;display:flex;align-items:flex-end;gap:8px;transition:transform .4s cubic-bezier(.2,1.3,.4,1),opacity .3s}
+#guide.hide{transform:translateY(140%);opacity:0}
+#guide .say{max-width:260px;background:var(--surface);border:1px solid var(--blue);border-radius:16px 16px 4px 16px;padding:10px 14px;font-size:13.5px;box-shadow:0 0 0 3px var(--blue-soft),0 16px 40px -10px rgba(0,0,0,.6);transition:opacity .25s,transform .25s;transform-origin:100% 100%}
+#guide .say b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:2px}
+#guide .say.off{opacity:0;transform:scale(.85);pointer-events:none}
+#guide .bot{width:84px;height:96px;cursor:pointer;background:none;border:0;padding:0;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+#guide .bot svg{width:100%;height:100%;overflow:visible}
+#guide .bot:hover .gb{animation:wiggle .5s}
+.gb{transform-origin:50% 90%;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes wiggle{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+#gAnt{animation:blink 2.4s ease-in-out infinite}
+#gEyes{transition:transform .12s ease-out}
+@media (max-width:520px){#guide .say{max-width:195px;font-size:12.5px}#guide .bot{width:66px;height:76px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="https://eusourobinbug.github.io/" aria-label="Robin Bug — site oficial">
+      <span class="av"><img src="https://eusourobinbug.github.io/img/robin-avatar.png" alt=""></span>
+      <b>Robin<span>Bug</span></b>
+    </a>
+    <span class="handle">@eusourobinbug · links oficiais</span>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="label"><b>Links oficiais</b> · tudo num lugar só</div>
+      <h1>Chegou, cúmplice!<br>Escolhe um <em>aplicativo grátis.</em> 🎭🤖</h1>
+      <div class="trio">
+        <div><i>🎭</i><span>O <b>Robin Bug</b> cria.</span></div>
+        <div><i>🤖</i><span>O <b>Bugzinho</b> explica.</span></div>
+        <div><i>💻</i><span><b>Você</b> usa de graça.</span></div>
+      </div>
+      <div class="stage">
+        <div class="frame">
+          <img src="https://eusourobinbug.github.io/img/dupla-cria-explica.webp" alt="Robin Bug no notebook e Bugzinho apontando para um painel de três passos, com a frase: O Bug cria. O Bugzinho explica." fetchpriority="high">
+          <div class="rec">AO VIVO DA TOCA</div>
+        </div>
+        <div class="chip c1"><div><small>Preço de todos os apps</small><span class="v">R$ 0,00</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="aplicativos">
+    <div class="wrap">
+      <div class="label"><b>🎭 Robin Bug apresenta</b> · aplicativos gratuitos</div>
+      <h2>Use online ou baixe.<br><em class="b">Sem pagar nada.</em></h2>
+      <p class="lead">Eu criei para resolver problemas reais sem cobrar nada. O <b>Bugzinho</b> deixou uma dica em cada aplicativo para você não se perder no download.</p>
+
+      <div class="apps-grid">
+        <article class="app-card">
+          <span class="tag">🧺 Lista de compras</span>
+          <h3>BugCesta</h3>
+          <p>Monte sua lista com 122 produtos, anote preços e ofertas, compare suas compras e leia o QR Code da nota. Sem conta, direto no navegador, com os dados salvos no seu aparelho.</p>
+          <div class="app-actions">
+            <a class="btn primary" data-tip="BugCesta online: é só tocar e usar! Não precisa instalar nem criar conta. 🧺" href="https://eusourobinbug.github.io/bugcesta/">▶️ Usar o BugCesta online — grátis</a>
+            <a class="btn red" data-tip="Download do BugCesta: na página que abrir, baixe a versão 1.0.0. É grátis, sem pegadinha! ⬇️" href="https://github.com/eusourobinbug/bugcesta/releases/tag/v1.0.0">⬇️ Baixar o BugCesta</a>
+          </div>
+          <div class="tip">
+            <span class="face"><img src="https://eusourobinbug.github.io/img/dupla-toca-aqui.webp" alt=""></span>
+            <p><b>Bugzinho explica:</b> quer só testar? Toque em <b>“Usar online”</b>. Quer guardar no celular ou computador? Toque em <b>“Baixar”</b>. Nos dois casos: R$ 0,00.</p>
+          </div>
+        </article>
+
+        <article class="app-card">
+          <span class="tag">🧶 Crochê sem complicação</span>
+          <h3>Fiozary</h3>
+          <p>Aulas, 35 receitas incluídas, editor de receitas, contador de carreiras, cálculo de preço, tradução de siglas e estoque de fios. A foto da receita fica no seu aparelho.</p>
+          <div class="app-actions">
+            <a class="btn primary" data-tip="Fiozary online: abre direto no navegador, sem instalar. Bora crochetar! 🧶" href="https://eusourobinbug.github.io/fiozary/">▶️ Usar o Fiozary online — grátis</a>
+            <a class="btn red" data-tip="Download do Fiozary: na página que abrir, baixe a versão 1.0.0. Suas receitas ficam no seu aparelho! ⬇️" href="https://github.com/eusourobinbug/fiozary/releases/tag/v1.0.0">⬇️ Baixar o Fiozary</a>
+          </div>
+          <div class="tip">
+            <span class="face"><img src="https://eusourobinbug.github.io/img/dupla-toca-aqui.webp" alt=""></span>
+            <p><b>Bugzinho explica:</b> o download é <b>grátis e sem conta</b>. Baixou, guardou: o Fiozary fica seu, com as receitas salvas no seu aparelho.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="como-baixar">
+    <div class="wrap">
+      <div class="label"><b>🤖 Bugzinho explica</b> · passo a passo</div>
+      <h2>Como baixar,<br><em>sem complicação.</em></h2>
+      <div class="steps">
+        <div class="step"><div class="n">01</div><div><h3>Escolha o aplicativo</h3><p>BugCesta para a lista de compras, Fiozary para o crochê. Novos aplicativos gratuitos estão a caminho.</p></div></div>
+        <div class="step"><div class="n">02</div><div><h3>Use online ou baixe</h3><p>“Usar online” abre direto no navegador, sem instalar. “Baixar” leva para a página da versão gratuita, para guardar no aparelho.</p></div></div>
+        <div class="step"><div class="n">03</div><div><h3>Pronto: é seu, de graça</h3><p>Sem conta, sem assinatura, sem boleto. Se travar em algum passo, pergunta na Toca: ninguém ri de pergunta por aqui.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="redes">
+    <div class="wrap">
+      <div class="label"><b>🎭 A dupla em todo lugar</b> · @eusourobinbug</div>
+      <h2>Segue a gente<br><em class="b">nas redes.</em></h2>
+      <p class="lead">Vídeos, postagens e dicas de tecnologia em linguagem simples, todos os dias.</p>
+      <div class="label soc-group">Redes</div>
+      <div class="socials" id="socMain"></div>
+      <div class="label soc-group">Código e comunidade</div>
+      <div class="socials" id="socForum"></div>
+      <div style="margin-top:18px">
+        <a class="btn discord" data-tip="A Toca é nossa casa no Discord! Já deixei uma cadeira separada pra você. 🪑" href="https://discord.gg/zkfWEC42m" target="_blank" rel="noopener">🏠 Entrar na Toca do Robin Bug (Discord)</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <p class="plan">Meu plano maligno? <em>Você não pagar nada.</em> 😂</p>
+      <p class="sig">Robin Bug — @eusourobinbug · <a href="https://eusourobinbug.github.io/">site oficial</a><br>
+      #RobinBug #Bugzinho #AppsGratis #TecnologiaParaTodos #OBugCriaOBugzinhoExplica</p>
+    </div>
+  </footer>
+</main>
+
+<!-- Bugzinho guia flutuante, igual ao do Site do Bug -->
+<div id="guide" class="hide" aria-live="polite">
+  <div class="say" id="gSay"><b>Bugzinho</b><span id="gTxt">Oi! Eu sou o Bugzinho.</span></div>
+  <button class="bot" id="gBot" aria-label="Bugzinho: clique para outra dica de download">
+    <svg viewBox="0 0 100 116" aria-hidden="true">
+      <defs>
+        <linearGradient id="gHead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset=".6" stop-color="#c5ccd8"/><stop offset="1" stop-color="#8a93a5"/></linearGradient>
+        <linearGradient id="gBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1f6"/><stop offset="1" stop-color="#9aa3b4"/></linearGradient>
+      </defs>
+      <ellipse cx="50" cy="112" rx="22" ry="3.5" fill="#000" opacity=".35"/>
+      <g class="gb">
+        <path d="M66 14 72 4" stroke="#2a3140" stroke-width="2.6" stroke-linecap="round"/>
+        <circle id="gAnt" cx="73" cy="3.5" r="4.2" fill="#3aa8ff" style="filter:drop-shadow(0 0 5px #3aa8ff)"/>
+        <rect x="34" y="70" width="32" height="30" rx="12" fill="url(#gBody)"/>
+        <circle cx="50" cy="82" r="6" fill="#0b1018"/><circle cx="50" cy="82" r="4" fill="#3aa8ff" style="filter:drop-shadow(0 0 5px #3aa8ff)"/>
+        <rect x="37" y="98" width="11" height="10" rx="5" fill="#d7dce6"/><rect x="52" y="98" width="11" height="10" rx="5" fill="#d7dce6"/>
+        <path d="M35 76q-9 4-10 14" stroke="#cfd5df" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+        <path id="gArm" d="M65 76q10-6 14-16" stroke="#cfd5df" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+        <ellipse cx="48" cy="42" rx="38" ry="31" fill="url(#gHead)"/>
+        <ellipse cx="46" cy="44" rx="29" ry="22" fill="#05080e"/>
+        <ellipse cx="38" cy="32" rx="10" ry="4" fill="#fff" opacity=".08"/>
+        <circle cx="84" cy="44" r="10" fill="#0b1018" stroke="#3aa8ff" stroke-width="3.2" style="filter:drop-shadow(0 0 5px #3aa8ff)"/>
+        <g id="gEyes"><g id="gEyeShape"></g></g>
+        <path id="gMouth" d="M41 52q5 5 10 0z" fill="#fff"/>
+      </g>
+    </svg>
+  </button>
+</div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Canais oficiais — mesmos do Site do Bug */
+const U="eusourobinbug";
+const SOC_MAIN=[["YouTube","YT","#ff0033","https://www.youtube.com/@"+U],["Instagram","IG","#d62976","https://www.instagram.com/"+U],["TikTok","TT","#111111","https://www.tiktok.com/@"+U],["Facebook","FB","#1877f2","https://www.facebook.com/profile.php?id=61598086282062"],["Kwai","KW","#ff7a00","https://www.kwai.com/@"+U]];
+const SOC_FORUM=[["GitHub","GH","#24292f","https://github.com/"+U],["Discord","DC","#5865f2","https://discord.gg/zkfWEC42m"],["X","X","#000000","https://x.com/"+U],["Reddit","RD","#ff4500","https://www.reddit.com/user/"+U],["TabNews","TN","#24292f","https://www.tabnews.com.br/"+U]];
+const soc=l=>l.map(([n,a,c,u])=>`<a class="soc" href="${u}" target="_blank" rel="noopener" aria-label="${n} @${U}"><i style="background:${c}">${a}</i><span>${n}</span></a>`).join("");
+$("#socMain").innerHTML=soc(SOC_MAIN);
+$("#socForum").innerHTML=soc(SOC_FORUM);
+
+/* Bugzinho guia — dicas de download */
+const EYES={
+  happy:["  ##  "," #  # ","#    #"],
+  open:[" ## ","####","####"," ## "],
+  closed:["######"],
+  star:["  #  "," ### ","#####"," ### ","  #  "],
+  wow:[" ### ","#   #","#   #"," ### "]
+};
+const GP=2.4;
+let drawG=function(name){const m=EYES[name];let s="";const w=m[0].length*GP,h=m.length*GP;
+  [[35,43],[57,43]].forEach(([cx,cy])=>m.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==="#")s+=`<rect x="${cx-w/2+x*GP}" y="${cy-h/2+y*GP}" width="${GP-.3}" height="${GP-.3}" fill="#3aa8ff" style="filter:drop-shadow(0 0 2px #3aa8ff)"/>`})));
+  $("#gEyeShape").innerHTML=s};
+let gMood="happy";drawG(gMood);
+setInterval(()=>{if(reduce||gMood!=="happy")return;drawG("closed");setTimeout(()=>drawG(gMood),140)},3600);
+const gEyes=$("#gEyes"),gBot=$("#gBot");
+addEventListener("pointermove",e=>{if(reduce)return;const r=gBot.getBoundingClientRect();const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height*.4),d=Math.hypot(dx,dy)||1,k=Math.min(1,d/300);
+  gEyes.style.transform=`translate(${dx/d*3.5*k}px,${dy/d*2.5*k}px)`},{passive:true});
+let gHideT;
+function guideShow(){$("#guide").classList.remove("hide")}
+function guideSay(txt,mood="happy",hold=8000){guideShow();const s=$("#gSay");s.classList.add("off");
+  setTimeout(()=>{$("#gTxt").textContent=txt;s.classList.remove("off")},180);
+  gMood=mood;drawG(mood);clearTimeout(gHideT);
+  gHideT=setTimeout(()=>{s.classList.add("off");gMood="happy";drawG("happy")},hold)}
+const DICAS=[
+  ["Oi! Eu sou o Bugzinho. Aprendi uma coisa! Vem que eu te mostro os downloads. 👋","happy"],
+  ["Dica: “Usar online” não instala nada. É só tocar e o aplicativo abre no navegador! ▶️","open"],
+  ["Dica: “Baixar” guarda o aplicativo no seu aparelho, para usar quando quiser. ⬇️","star"],
+  ["Preço de tudo aqui: R$ 0,00. O plano maligno dele é você não pagar nada. 😂","happy"],
+  ["Sem conta, sem assinatura, sem boleto. Eu conferi duas vezes! ✓","star"],
+  ["Travou em algum passo? Pergunta na Toca, no Discord. Ninguém ri de pergunta! 🏠","wow"]
+];
+let di=0;
+setTimeout(()=>guideSay(DICAS[0][0],DICAS[0][1]),900);
+setInterval(()=>{di=(di+1)%DICAS.length;guideSay(DICAS[di][0],DICAS[di][1])},11000);
+gBot.onclick=()=>{di=(di+1)%DICAS.length;guideSay(DICAS[di][0],DICAS[di][1])};
+$$("[data-tip]").forEach(a=>{
+  const show=()=>guideSay(a.dataset.tip,"open",9000);
+  a.addEventListener("mouseenter",show);
+  a.addEventListener("focus",show);
+});
+</script>
+</body>
+</html>
