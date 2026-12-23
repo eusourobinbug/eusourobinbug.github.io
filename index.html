@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robin Bug — Nós viemos causar um BUG. Dos bons.</title>
+<meta name="description" content="O Robin Bug cria. O Bugzinho explica. Você usa de graça. Aplicativos gratuitos para todos.">
+<meta name="theme-color" content="#07090f">
+<meta property="og:title" content="Robin Bug — Nós viemos causar um BUG. Dos bons.">
+<meta property="og:description" content="O Robin Bug cria. O Bugzinho explica. Você usa de graça.">
+<meta property="og:url" content="https://eusourobinbug.github.io/">
+<meta property="og:image" content="https://eusourobinbug.github.io/img/dupla-cria-explica.webp">
+<link rel="icon" href="img/robin-avatar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090f;--surface:#0e131e;--surface2:#151b29;--line:#222b3e;
+  --fg:#eaf0fa;--muted:#8d97ad;
+  --red:#ff2e45;--red-soft:rgba(255,46,69,.14);
+  --blue:#3aa8ff;--blue-soft:rgba(58,168,255,.14);
+  --ok:#2fd27a;--warn:#ffb020;--bad:#ff5a6a;
+  --on-accent:#05070c;
+  --display:"Chakra Petch",system-ui,sans-serif;
+  --body:"Inter",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+:root.light{
+  --bg:#eef1f7;--surface:#ffffff;--surface2:#f3f5fa;--line:#cfd6e4;
+  --fg:#0a0e18;--muted:#4a5468;
+  --red:#d3112b;--red-soft:rgba(211,17,43,.10);
+  --blue:#0a5fd8;--blue-soft:rgba(10,95,216,.10);
+  --ok:#0b8a4a;--warn:#a86500;--bad:#c4142c;
+  --on-accent:#ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--bg);color:var(--fg);font:400 15px/1.55 var(--body);overflow-x:hidden;transition:background .3s,color .3s}
+body.booting{overflow:hidden}
+a{color:inherit}
+img{max-width:100%;display:block}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+::selection{background:var(--red);color:#fff}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.label{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.label b{color:var(--blue);font-weight:700}
+h1,h2,h3{font-family:var(--display);line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4.4vw,48px);margin:8px 0 14px}
+h2 em,h1 em{font-style:normal;color:var(--red)}
+h2 em.b{color:var(--blue)}
+.lead{color:var(--muted);font-size:17px;max-width:640px}
+.lead b{color:var(--fg)}
+section{padding:100px 0;position:relative}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+/* ================= BOOT (intro) ================= */
+#boot{position:fixed;inset:0;z-index:200;background:#020306;display:grid;place-items:center;transition:opacity .6s,visibility .6s;color:#8d97ad}
+#boot.done{opacity:0;visibility:hidden}
+#boot .box{width:min(560px,90vw);font:500 13.5px/1.75 var(--mono)}
+#boot .ln{white-space:pre-wrap}
+#boot .ok{color:#2fd27a}#boot .r{color:#ff2e45}#boot .bl{color:#3aa8ff}#boot .w{color:#eaf0fa}
+#boot .bar{height:8px;border:1px solid #222b3e;border-radius:999px;margin-top:14px;overflow:hidden}
+#boot .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff2e45,#3aa8ff);transition:width .25s}
+#boot .skip{position:absolute;right:20px;bottom:20px;background:transparent;border:1px solid #222b3e;color:#8d97ad;border-radius:12px;padding:10px 14px;cursor:pointer;font:600 13px var(--body)}
+#boot .skip:hover{color:#eaf0fa;border-color:#3aa8ff}
+
+/* fundo */
+.bg-grid{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(900px 500px at 85% -10%,var(--blue-soft),transparent 70%),radial-gradient(800px 600px at 0% 110%,var(--red-soft),transparent 70%),var(--bg)}
+.bg-grid::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:44px 44px;opacity:.26;mask-image:radial-gradient(ellipse at 50% 0%,#000 10%,transparent 70%)}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;user-select:none}
+.logo .av{width:38px;height:38px;border-radius:12px;border:2px solid var(--red);overflow:hidden;box-shadow:0 0 14px var(--red-soft);transition:transform .25s}
+.logo:hover .av{transform:rotate(-8deg) scale(1.06)}
+.logo .av img{width:100%;height:100%;object-fit:cover;transform:scale(1.5) translateY(4%)}
+.logo b{font-family:var(--display);font-size:20px;font-weight:700}
+.logo b span{color:var(--red)}
+nav.top{margin-left:auto;display:flex;gap:2px}
+nav.top a{text-decoration:none;color:var(--muted);font-weight:600;font-size:14px;padding:8px 12px;border-radius:10px;transition:color .2s,background .2s}
+nav.top a:hover{color:var(--fg);background:var(--surface)}
+nav.top a.on{color:var(--red)}
+.icon-btn{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);cursor:pointer;flex:none}
+.icon-btn svg{width:19px;height:19px}
+.icon-btn:active,.btn:active,.soc:active{transform:scale(.97)}
+@media (max-width:860px){nav.top{display:none} header .icon-btn{margin-left:auto}}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:16px;border:1px solid var(--line);background:var(--surface);color:var(--fg);font:600 15px var(--body);text-decoration:none;cursor:pointer;transition:box-shadow .2s,border-color .2s,transform .1s}
+.btn svg{width:20px;height:20px}
+.btn:hover{border-color:var(--blue)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:var(--on-accent)}
+.btn.primary:hover{box-shadow:0 0 0 3px var(--blue-soft),0 0 26px var(--blue-soft)}
+.btn.red{border:1.5px solid var(--red)}
+.btn.red:hover{box-shadow:0 0 0 3px var(--red-soft),0 0 26px var(--red-soft)}
+.btn.discord{background:#5865f2;border-color:#5865f2;color:#fff}
+.btn.discord:hover{box-shadow:0 0 0 3px rgba(88,101,242,.25),0 0 30px rgba(88,101,242,.35)}
+
+/* ================= HERO ================= */
+.hero{min-height:100vh;display:flex;align-items:center;padding:110px 0 70px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(42px,6.6vw,84px);font-weight:700;margin:16px 0 18px}
+.glitch{position:relative;display:inline-block;color:var(--red)}
+.glitch::before,.glitch::after{content:attr(data-t);position:absolute;inset:0;pointer-events:none;opacity:0}
+.glitch::before{color:var(--blue);transform:translate(-3px,0)}
+.glitch::after{color:#fff;transform:translate(3px,0);mix-blend-mode:overlay}
+.glitch.on::before{opacity:.9;animation:gl1 .35s steps(2) 2}
+.glitch.on::after{opacity:.7;animation:gl2 .35s steps(2) 2}
+@keyframes gl1{0%{clip-path:inset(10% 0 60% 0)}50%{clip-path:inset(55% 0 15% 0)}100%{clip-path:inset(30% 0 40% 0)}}
+@keyframes gl2{0%{clip-path:inset(70% 0 5% 0)}50%{clip-path:inset(5% 0 75% 0)}100%{clip-path:inset(40% 0 30% 0)}}
+.trio{display:grid;gap:8px;margin:0 0 28px}
+.trio div{display:flex;align-items:center;gap:12px;font-size:18px;font-weight:500}
+.trio i{font-style:normal;width:34px;height:34px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--surface);flex:none}
+.trio div:nth-child(1) b{color:var(--red)}.trio div:nth-child(2) b{color:var(--blue)}.trio div:nth-child(3) b{color:var(--ok)}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.term{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font:500 13px/1.6 var(--mono);color:var(--muted);min-height:76px}
+.term .p{color:var(--ok)}.term .say{color:var(--fg)}
+.caret{display:inline-block;width:8px;height:15px;background:var(--red);vertical-align:-2px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* palco 3D */
+.stage{perspective:1100px;position:relative}
+.holo{position:relative;border-radius:26px;transform-style:preserve-3d;transition:transform .2s ease-out;will-change:transform}
+.holo .frame{border-radius:26px;overflow:hidden;border:1px solid var(--line);position:relative;aspect-ratio:1;background:#05070c;
+  box-shadow:0 40px 90px -40px rgba(255,46,69,.5),0 0 120px -40px rgba(58,168,255,.55)}
+.holo .frame img{width:100%;height:100%;object-fit:cover}
+.holo .frame::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 4px),linear-gradient(transparent 60%,rgba(3,5,10,.55));pointer-events:none}
+.holo .shine{position:absolute;inset:0;border-radius:26px;pointer-events:none;background:radial-gradient(circle at var(--mx,50%) var(--my,30%),rgba(255,255,255,.14),transparent 45%);mix-blend-mode:overlay}
+.chip{position:absolute;transform:translateZ(60px);background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px;white-space:nowrap;box-shadow:0 16px 40px -12px rgba(0,0,0,.6)}
+.chip small{display:block;font-size:11px;color:var(--muted);font-weight:500}
+.chip .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:16px;flex:none}
+.chip.c1{left:-26px;top:12%;animation:float 5s ease-in-out infinite}
+.chip.c1 .ic{background:var(--red-soft);border:1px solid var(--red)}
+.chip.c2{right:-22px;top:42%;animation:float 6s ease-in-out -2s infinite}
+.chip.c2 .ic{background:var(--blue-soft);border:1px solid var(--blue)}
+.chip.c3{left:8%;bottom:-22px;animation:float 5.5s ease-in-out -1s infinite}
+.chip.c3 .v{font:700 18px var(--mono);color:var(--ok)}
+@keyframes float{50%{translate:0 -8px}}
+.rec{position:absolute;left:16px;top:14px;z-index:3;font:700 11px var(--mono);letter-spacing:.08em;color:#c9d2e3;display:flex;align-items:center;gap:8px;transform:translateZ(30px)}
+.rec::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff2e45;box-shadow:0 0 10px #ff2e45;animation:blink 1.4s infinite}
+@media (max-width:960px){.hero .wrap{grid-template-columns:1fr}.stage{max-width:520px;width:100%;margin:10px auto 0}.chip.c1{left:-6px}.chip.c2{right:-6px}}
+
+/* letreiro */
+.ticker{border-block:1px solid var(--line);background:var(--surface);overflow:hidden;white-space:nowrap;padding:14px 0}
+.ticker .run{display:inline-flex;gap:38px;animation:tick 40s linear infinite;font:600 15px var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.ticker .run span::before{content:"✦";color:var(--red);margin-right:38px}
+.ticker .run span:nth-child(even)::before{color:var(--blue)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:36px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;position:relative;overflow:hidden}
+.stat .v{font:700 clamp(26px,3.4vw,38px) var(--mono);font-variant-numeric:tabular-nums;margin:6px 0 2px}
+.stat small{color:var(--muted);font-size:13px}
+.stat.ok .v{color:var(--ok)}.stat.bl .v{color:var(--blue)}.stat.rd .v{color:var(--red)}
+.stat.boleto{border-style:dashed;border-color:var(--red);background:linear-gradient(110deg,var(--red-soft),var(--blue-soft))}
+.stat.boleto .v{font-size:20px;font-family:var(--display);color:var(--fg)}
+.stamp{display:inline-block;margin-top:6px;font:700 12px var(--mono);color:var(--red);border:2px solid var(--red);border-radius:6px;padding:2px 8px;transform:rotate(-6deg);letter-spacing:.1em}
+@media (max-width:860px){.stats{grid-template-columns:1fr 1fr}}
+
+/* ================= DUPLA (ficha de personagem) ================= */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px}
+.card3d{perspective:1200px}
+.char{position:relative;border-radius:22px;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1);min-height:620px}
+.card3d.flip .char{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;overflow:hidden;background:var(--surface);border:1.5px solid var(--line);display:flex;flex-direction:column}
+.face.back{transform:rotateY(180deg)}
+.robin .face{border-color:color-mix(in srgb,var(--red) 45%,var(--line))}
+.bugz .face{border-color:color-mix(in srgb,var(--blue) 45%,var(--line))}
+.card3d:hover .face{box-shadow:0 0 40px -10px var(--glow)}
+.robin{--glow:var(--red)}.bugz{--glow:var(--blue)}
+.char .pic{height:300px;position:relative;overflow:hidden;background:#05070c;flex:none}
+.char .pic img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.card3d:hover .pic img{transform:scale(1.05)}
+.robin .pic img{object-position:50% 30%}
+.bugz .pic img{object-position:84% 32%;transform:scale(1.55);transform-origin:84% 32%}
+.card3d.bugz:hover .pic img{transform:scale(1.62)}
+.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,var(--surface))}
+.pic .id{position:absolute;left:16px;top:14px;z-index:2;font:700 11px var(--mono);letter-spacing:.1em;padding:4px 10px;border-radius:999px;background:rgba(5,7,12,.7);border:1px solid currentColor}
+.robin .pic .id{color:#ff4558}.bugz .pic .id{color:#5cb8ff}
+.char .body{padding:4px 22px 22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.char h3{font-size:30px}
+.robin h3 span{color:var(--red)} .bugz h3 span{color:var(--blue)}
+.char p{color:var(--muted)}
+.quote{margin-top:auto;padding:12px 14px;border-radius:12px;background:var(--surface2);font-family:var(--display);font-weight:600;font-size:16px;border-left:3px solid var(--glow)}
+.flipbtn{align-self:flex-start;margin-top:4px;background:transparent;border:1px solid var(--line);color:var(--fg);border-radius:12px;padding:8px 12px;font-weight:600;font-size:13px;cursor:pointer;display:inline-flex;gap:8px;align-items:center}
+.flipbtn:hover{border-color:var(--glow)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;border:1px solid currentColor;font-size:12px;font-weight:700}
+.badge.r{color:var(--red);background:var(--red-soft)}.badge.b{color:var(--blue);background:var(--blue-soft)}.badge.g{color:var(--ok);background:rgba(47,210,122,.12)}.badge.w{color:var(--warn);background:rgba(255,176,32,.12)}
+.badge.dot::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+/* ficha (verso) */
+.sheet{padding:22px;display:flex;flex-direction:column;gap:14px;height:100%}
+.sheet h3{font-size:24px}
+.attr{display:grid;gap:10px}
+.attr .row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:5px}
+.attr .row b{font-family:var(--mono);color:var(--fg)}
+.attr .trk{height:9px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
+.attr .trk i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--glow),color-mix(in srgb,var(--glow) 40%,#fff));width:0;transition:width 1s .3s cubic-bezier(.2,.9,.2,1)}
+.card3d.flip .attr .trk i{width:var(--w)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.facts div{background:var(--surface2);border-radius:10px;padding:10px 12px}
+.facts small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.facts b{font-size:14px}
+.qlist{list-style:none;display:grid;gap:6px}
+.qlist li{background:var(--surface2);border-radius:10px;padding:8px 12px;font-size:14px}
+@media (max-width:860px){.duo{grid-template-columns:1fr}.char{min-height:660px}}
+@media (max-width:420px){.char{min-height:720px}}
+
+/* ================= COMO FUNCIONA ================= */
+.how{display:grid;grid-template-columns:.95fr 1.05fr;gap:40px;align-items:center;margin-top:36px}
+.how .img{border-radius:22px;overflow:hidden;border:1px solid var(--line);position:relative;cursor:zoom-in}
+.how .img img{width:100%;aspect-ratio:1;object-fit:cover;transition:transform .8s}
+.how .img:hover img{transform:scale(1.04)}
+.how .img .hot{position:absolute;width:44px;height:44px;border-radius:12px;border:2px solid var(--blue);display:grid;place-items:center;font:700 16px var(--mono);color:#fff;background:rgba(5,7,12,.6);transition:all .3s;opacity:.0;transform:scale(.6)}
+.how .img .hot.on{opacity:1;transform:scale(1);box-shadow:0 0 0 6px var(--blue-soft),0 0 30px var(--blue)}
+.steps{display:grid;gap:12px}
+.step{background:var(--surface);border:1.5px solid var(--line);border-radius:16px;padding:20px;display:grid;grid-template-columns:auto 1fr;gap:16px;cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .25s}
+.step .n{width:48px;height:48px;border-radius:12px;border:2px solid var(--red);display:grid;place-items:center;font:700 20px var(--mono);color:var(--red)}
+.step:nth-child(2) .n{border-color:var(--blue);color:var(--blue)}
+.step:nth-child(3) .n{border-color:var(--ok);color:var(--ok)}
+.step h3{font-size:21px;margin-bottom:6px}
+.step p{color:var(--muted)}
+.step.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft),0 0 22px var(--blue-soft);transform:translateX(6px)}
+.how-foot{margin-top:16px;font-family:var(--display);font-size:20px;font-weight:600}
+.how-foot em{font-style:normal;color:var(--blue)}
+@media (max-width:900px){.how{grid-template-columns:1fr}}
+
+/* ================= CHAT ================= */
+.chat-shell{margin-top:36px;display:grid;grid-template-columns:1fr 320px;gap:14px}
+.chat{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;min-height:400px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.chat-top{display:flex;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:4px}
+.chat-top b{font-family:var(--display);font-size:16px}
+.chat-top small{color:var(--ok);font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px;margin-left:auto}
+.chat-top small::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.msg{display:flex;gap:10px;align-items:flex-end;max-width:86%;animation:pop .35s cubic-bezier(.2,1.4,.4,1) both}
+.msg .av{width:36px;height:36px;border-radius:11px;flex:none;overflow:hidden;border:1.5px solid var(--line);background:#05070c}
+.msg .av img{width:100%;height:100%;object-fit:cover}
+.msg.r .av{border-color:var(--red)} .msg.r .av img{transform:scale(1.5) translateY(4%)}
+.msg.b .av{border-color:var(--blue)} .msg.b .av img{object-position:84% 30%;transform:scale(3.2);transform-origin:84% 30%}
+.msg .bub{padding:10px 14px;border-radius:16px;background:var(--surface2);border:1px solid var(--line)}
+.msg .bub small{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.msg.r .bub{border-color:color-mix(in srgb,var(--red) 50%,var(--line));border-bottom-left-radius:4px}
+.msg.r .bub small{color:var(--red)}
+.msg.b{align-self:flex-end;flex-direction:row-reverse}
+.msg.b .bub{background:var(--blue-soft);border-color:color-mix(in srgb,var(--blue) 50%,var(--line));border-bottom-right-radius:4px}
+.msg.b .bub small{color:var(--blue)}
+.msg.y{align-self:center;max-width:100%}
+.msg.y .bub{background:transparent;border-style:dashed;color:var(--muted);font-size:13px;text-align:center}
+.typing{display:flex;gap:4px;padding:12px 14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:ty 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes ty{50%{transform:translateY(-4px);opacity:.4}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}}
+.chat-side{display:flex;flex-direction:column;gap:10px}
+.scene{width:100%;text-align:left;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:14px;color:var(--fg);cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.scene b{font-family:var(--display);font-size:17px;display:block}
+.scene small{color:var(--muted)}
+.scene:hover{border-color:var(--blue)}
+.scene.on{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft),0 0 22px var(--blue-soft)}
+@media (max-width:900px){.chat-shell{grid-template-columns:1fr}.chat-side{order:-1;flex-direction:row;overflow-x:auto;padding-bottom:4px}.scene{min-width:200px}}
+
+/* ================= ORIGEM ================= */
+.origin{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;margin-top:20px;align-items:start}
+.origin .sticky{position:sticky;top:96px}
+.origin .poster{margin-top:20px;border-radius:20px;overflow:hidden;border:1px solid var(--line);cursor:zoom-in;position:relative}
+.origin .poster img{width:100%;aspect-ratio:1;object-fit:cover}
+.tl{position:relative;padding-left:30px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .prog{position:absolute;left:9px;top:6px;width:2px;height:0;background:linear-gradient(var(--red),var(--blue));box-shadow:0 0 12px var(--blue)}
+.tl-item{position:relative;padding:0 0 30px;opacity:.35;transform:translateX(12px);transition:opacity .6s,transform .6s}
+.tl-item.seen{opacity:1;transform:none}
+.tl-item::before{content:"";position:absolute;left:-27px;top:6px;width:14px;height:14px;border-radius:5px;background:var(--bg);border:2px solid var(--red)}
+.tl-item:nth-child(odd)::before{border-color:var(--blue)}
+.tl-item.seen::before{box-shadow:0 0 14px currentColor;background:var(--red)}
+.tl-item.seen:nth-child(odd)::before{background:var(--blue)}
+.tl-item .t{font:700 12px var(--mono);color:var(--muted);letter-spacing:.06em}
+.tl-item h3{font-size:22px;margin:4px 0 6px}
+.tl-item p{color:var(--muted)}
+.tl-item blockquote{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-family:var(--display);font-weight:600;font-size:17px}
+.tl-item.big blockquote{border:1.5px dashed var(--red);background:linear-gradient(110deg,var(--red-soft),var(--blue-soft));font-size:20px}
+.fic{margin-top:14px}
+@media (max-width:900px){.origin{grid-template-columns:1fr}.origin .sticky{position:static}}
+
+/* ================= MISSÃO ================= */
+.gitlog{margin-top:36px;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.gitlog .bar{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface2)}
+.gitlog .bar i{width:11px;height:11px;border-radius:50%}
+.gitlog .bar i:nth-child(1){background:var(--red)}.gitlog .bar i:nth-child(2){background:var(--warn)}.gitlog .bar i:nth-child(3){background:var(--ok)}
+.gitlog .bar span{margin-left:8px;font:500 12px var(--mono);color:var(--muted)}
+.commit{display:grid;grid-template-columns:auto auto 1fr auto;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13.5px;transition:background .2s;opacity:0;transform:translateY(8px)}
+.gitlog.seen .commit{opacity:1;transform:none;transition:opacity .4s calc(var(--i)*.12s),transform .4s calc(var(--i)*.12s),background .2s}
+.commit:last-child{border-bottom:0}
+.commit:hover{background:var(--surface2)}
+.commit .h{color:var(--warn)}
+.commit .tp{font-weight:700;padding:2px 8px;border-radius:999px;font-size:11px;border:1px solid currentColor}
+.commit .tp.fix{color:var(--red);background:var(--red-soft)}
+.commit .tp.feat{color:var(--blue);background:var(--blue-soft)}
+.commit .tp.docs{color:var(--ok);background:rgba(47,210,122,.12)}
+.commit .m{font-family:var(--body);font-size:15px;font-weight:500;color:var(--fg)}
+.commit .ck{color:var(--ok);font-weight:700}
+@media (max-width:600px){.commit{grid-template-columns:auto 1fr auto}.commit .h{display:none}}
+.mission-txt{margin-top:22px;font-family:var(--display);font-size:clamp(20px,2.6vw,28px);font-weight:600;max-width:840px}
+.mission-txt em{font-style:normal;color:var(--blue)}
+
+/* crenças */
+.beliefs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:36px}
+.bel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;transition:border-color .2s,transform .2s}
+.bel:hover{border-color:var(--blue);transform:translateY(-3px)}
+.bel svg{width:26px;height:26px;color:var(--blue);margin-bottom:12px}
+.bel:nth-child(3n+2) svg{color:var(--red)}.bel:nth-child(3n) svg{color:var(--ok)}
+.bel h3{font-size:19px;margin-bottom:6px}
+.bel p{color:var(--muted);font-size:14.5px}
+@media (max-width:900px){.beliefs{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.beliefs{grid-template-columns:1fr}}
+
+/* vilão */
+.villain{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.vcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;position:relative;overflow:hidden}
+.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:4px;gap:4px;margin-bottom:18px}
+.seg button{border:0;background:transparent;color:var(--muted);font-weight:600;font-size:14px;padding:10px 16px;border-radius:10px;cursor:pointer}
+.seg button.on{background:var(--blue);color:var(--on-accent)}
+.seg button.on.r{background:var(--red);color:#fff}
+.vline{font-family:var(--display);font-size:clamp(22px,3vw,30px);font-weight:600;line-height:1.2;min-height:3.8em}
+.vline small{display:block;font-family:var(--body);font-size:13px;color:var(--muted);font-weight:500;margin-top:10px}
+.meter{margin-top:6px}
+.meter .row{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+.meter .row b{font-family:var(--mono);color:var(--fg)}
+.meter .trk{height:10px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
+.meter .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--red),var(--warn));transition:width 1s cubic-bezier(.2,.9,.2,1);width:0}
+.meter.m2 .fill{background:linear-gradient(90deg,var(--blue),var(--ok))}
+.vcard.real{display:flex;flex-direction:column;gap:14px}
+.vcard.real p{color:var(--muted)}
+@media (max-width:860px){.villain{grid-template-columns:1fr}}
+
+/* emojis */
+.stk-tabs{margin-top:30px}
+.stickers{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:16px}
+.stk{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 6px 6px;cursor:pointer;display:grid;justify-items:center;gap:2px;color:var(--fg);transition:transform .2s,border-color .2s,box-shadow .2s}
+.stk img{width:76px;height:76px;object-fit:contain;transition:transform .25s cubic-bezier(.2,1.6,.4,1)}
+.stk span{font-size:11.5px;color:var(--muted);font-weight:600}
+.stk:hover{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-soft)}
+.stk:hover img{transform:scale(1.18) rotate(-6deg)}
+.stk.r:hover{border-color:var(--red);box-shadow:0 0 0 3px var(--red-soft)}
+.stk-stage{margin-top:16px;display:flex;align-items:center;gap:16px;background:linear-gradient(110deg,var(--red-soft),var(--blue-soft));border:1.5px dashed var(--red);border-radius:16px;padding:14px 18px;min-height:110px}
+.stk-stage img{width:96px;height:96px;object-fit:contain;animation:pop .4s cubic-bezier(.2,1.6,.4,1)}
+.stk-stage b{font-family:var(--display);font-size:22px;display:block}
+.stk-stage small{color:var(--muted)}
+.msg.stick .bub{background:transparent;border:0;padding:0}
+.msg.stick .bub img{width:92px;height:92px;object-fit:contain}
+#guide .bot img{width:100%;height:100%;object-fit:contain;display:none}
+#guide.has-img .bot img{display:block}
+#guide.has-img .bot svg{display:none}
+.chip .ic img{width:28px;height:28px;object-fit:contain}
+
+/* faq */
+.faq{margin-top:36px;display:grid;gap:10px;max-width:860px}
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .2s}
+details[open]{border-color:var(--blue)}
+summary{list-style:none;cursor:pointer;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--display);font-size:19px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:700 22px var(--mono);color:var(--blue);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg);color:var(--red)}
+details .ans{padding:0 20px 18px;color:var(--muted);display:grid;gap:10px}
+
+/* ================= TOCA (final cinematográfico) ================= */
+.finale{padding:0;position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:flex-end}
+.finale .bgimg{position:absolute;inset:0;z-index:-1}
+.finale .bgimg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.08);transition:transform .1s linear}
+.finale .bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgba(7,9,15,.25) 25%,rgba(7,9,15,.35) 55%,rgba(7,9,15,.96) 85%,#07090f 100%)}
+.finale .wrap{padding-top:40vh;padding-bottom:80px;width:100%;color:#eaf0fa}
+.finale .label{color:#b4bfd4}
+.finale .lines{display:grid;gap:4px;font-family:var(--display);font-size:clamp(28px,5vw,58px);font-weight:700;margin-top:12px;text-shadow:0 4px 30px rgba(0,0,0,.7)}
+.finale .lines em{font-style:normal}
+.finale .lines span:nth-child(1) em{color:#ff4558}.finale .lines span:nth-child(2) em{color:#5cb8ff}.finale .lines span:nth-child(3) em{color:#2fd27a}
+.finale p{margin-top:18px;color:#c3cce0;font-size:18px;max-width:640px}
+.finale p b{color:#fff}
+.hi5{margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.hi5 .btn{background:rgba(14,19,30,.75);color:#eaf0fa;border-color:#2d3850;backdrop-filter:blur(6px)}
+.hi5 .count{font:600 13px var(--mono);color:#b4bfd4}
+.hi5 .count b{color:#2fd27a}
+.toca-box{margin-top:46px;border:1.5px dashed #ff2e45;border-radius:24px;padding:clamp(22px,4vw,40px);background:linear-gradient(110deg,rgba(255,46,69,.16),rgba(58,168,255,.16));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;grid-template-columns:1.4fr .6fr;gap:24px;align-items:center}
+.toca-box h3{font-size:clamp(24px,3.2vw,36px)}
+.toca-box h3 em{font-style:normal;color:#ff4558}
+.toca-box p{margin-top:10px;font-size:15.5px;color:#c3cce0}
+.toca-box .side{text-align:center;display:grid;gap:12px;justify-items:center}
+.toca-box .say{background:rgba(14,19,30,.85);border:1px solid #3aa8ff;border-radius:14px;padding:10px 14px;font-weight:600;font-size:14px}
+@media (max-width:860px){.toca-box{grid-template-columns:1fr}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:120}
+
+/* Robin Bug — Canais */
+.brand-wrap{padding:30px 0 50px}
+.brand{border-top:1px solid var(--line);padding-block:28px 8px;max-width:760px;margin-inline:auto}
+.brand-banner{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;max-width:100%;background:#05070c;border:1px solid var(--line)}
+.brand-banner img{width:100%;height:100%;object-fit:cover;object-position:72% 50%;display:block}
+.brand-banner .cap{position:absolute;inset:auto 0 0 0;padding:40px 14px 12px;background:linear-gradient(transparent,rgba(3,5,10,.92));color:#f2f5fb}
+.brand-banner .cap b{font-family:var(--display);font-size:20px;display:block;line-height:1.15}
+.brand-banner .cap b em{font-style:normal;color:#ff4558}
+.brand-banner .cap span{font-size:13px;color:#9fb6d6}
+.socials{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.soc{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);text-decoration:none;color:var(--fg);font-size:12px;font-weight:600;min-width:0;transition:border-color .2s}
+.soc:hover{border-color:var(--blue)}
+.soc i{font-style:normal;font-family:var(--mono);font-size:9px;font-weight:700;width:20px;height:20px;border-radius:7px;display:grid;place-items:center;flex:none;color:#fff}
+.soc span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.soc-group{margin-top:12px}
+.brand .sig{margin-top:14px;text-align:center;font-size:12px;color:var(--muted)}
+@media (max-width:360px){.socials{grid-template-columns:1fr 1fr}}
+
+/* ================= BUGZINHO GUIA (flutuante) ================= */
+#guide{position:fixed;right:18px;bottom:18px;z-index:90;display:flex;align-items:flex-end;gap:8px;transition:transform .4s cubic-bezier(.2,1.3,.4,1),opacity .3s}
+#guide.hide{transform:translateY(140%);opacity:0}
+#guide .say{max-width:250px;background:var(--surface);border:1px solid var(--blue);border-radius:16px 16px 4px 16px;padding:10px 14px;font-size:13.5px;box-shadow:0 0 0 3px var(--blue-soft),0 16px 40px -10px rgba(0,0,0,.6);transition:opacity .25s,transform .25s;transform-origin:100% 100%}
+#guide .say b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:2px}
+#guide .say.off{opacity:0;transform:scale(.85);pointer-events:none}
+#guide .bot{width:84px;height:96px;cursor:pointer;background:none;border:0;padding:0;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+#guide .bot svg{width:100%;height:100%;overflow:visible}
+#guide .bot:hover .gb{animation:wiggle .5s}
+.gb{transform-origin:50% 90%;animation:bob 3.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes wiggle{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+#gAnt{animation:blink 2.4s ease-in-out infinite}
+#gEyes{transition:transform .12s ease-out}
+@media (max-width:520px){#guide .say{max-width:190px;font-size:12.5px}#guide .bot{width:66px;height:76px}}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:150;background:rgba(2,3,6,.92);display:grid;place-items:center;padding:20px;opacity:0;visibility:hidden;transition:.3s;cursor:zoom-out}
+#lb.on{opacity:1;visibility:visible}
+#lb img{max-width:min(92vw,900px);max-height:84vh;border-radius:18px;border:1px solid var(--line);box-shadow:0 0 120px -30px var(--blue)}
+#lb p{margin-top:12px;text-align:center;color:#c3cce0;font-weight:600}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,40px);opacity:0;background:var(--fg);color:var(--bg);border-radius:12px;padding:12px 18px;font-weight:600;font-size:14px;z-index:160;transition:all .3s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+body.bugged{animation:shake .5s 2}
+body.bugged main{filter:hue-rotate(180deg) saturate(1.4)}
+@keyframes shake{20%{transform:translate(-4px,2px) skewX(1deg)}40%{transform:translate(4px,-2px)}60%{transform:translate(-2px,0) skewX(-1deg)}80%{transform:translate(2px,1px)}}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.rv.seen{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv,.tl-item,.commit{opacity:1!important;transform:none!important}
+}
+
+/* ================= APLICATIVOS ================= */
+.apps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px}
+.app-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 24px 60px -42px rgba(0,0,0,.8)}
+.app-card .tag{display:inline-block;border:1px solid var(--blue);color:var(--blue);border-radius:999px;padding:5px 12px;font:700 12px var(--body);letter-spacing:.04em;text-transform:uppercase;margin-bottom:16px}
+.app-card h3{font-size:34px;margin-bottom:10px}
+.app-card p{color:var(--muted);font-size:16px;margin-bottom:20px}
+.app-actions{display:grid;gap:10px}
+.app-actions .btn{width:100%}
+.apps-note{margin-top:18px;background:var(--blue-soft);border:1px solid var(--line);border-radius:18px;padding:18px 20px;color:var(--muted)}
+.apps-note b{color:var(--fg)}
+@media (max-width:820px){.apps-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="booting">
+
+<!-- ============ BOOT ============ -->
+<div id="boot" role="dialog" aria-label="Abertura">
+  <div class="box"><div id="bootLog"></div><div class="bar"><i id="bootBar"></i></div></div>
+  <button class="skip" id="skip">Pular abertura ⏭</button>
+</div>
+
+<div class="bg-grid" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap">
+    <a class="logo" id="logo" href="#topo" aria-label="Robin Bug — início">
+      <span class="av"><img src="img/robin-avatar.png" alt=""></span>
+      <b>Robin<span>Bug</span></b>
+    </a>
+    <nav class="top" aria-label="Seções">
+      <a href="#aplicativos">Aplicativos</a>
+      <a href="#dupla">A dupla</a>
+      <a href="#como">Como funciona</a>
+      <a href="#origem">Origem</a>
+      <a href="#missao">Missão</a>
+      <a href="#gratis">É de graça?</a>
+      <a href="#toca">A Toca</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" aria-label="Alternar Modo Sol"></button>
+  </div>
+</header>
+
+<main id="topo">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="label"><b>ROBIN BUG</b> · Aplicativos gratuitos para todos</div>
+      <h1>Nós viemos causar um <span class="glitch" id="glitch" data-t="BUG.">BUG.</span><br>Dos bons. <span aria-hidden="true">🎭🤖</span></h1>
+      <div class="trio">
+        <div><i>🎭</i><span>O <b>Robin Bug</b> cria.</span></div>
+        <div><i>🤖</i><span>O <b>Bugzinho</b> explica.</span></div>
+        <div><i>💻</i><span><b>Você</b> usa de graça.</span></div>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="#aplicativos">Ver aplicativos grátis</a>
+        <a class="btn discord" href="https://discord.gg/3BNthUm4b" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          Entrar na Toca
+        </a>
+        <a class="btn red" href="#dupla">Conhecer a dupla
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </a>
+      </div>
+      <div class="term" aria-live="polite"><span class="p">robin@toca:~$</span> <span class="say" id="typed"></span><span class="caret"></span></div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="holo" id="holo">
+        <div class="frame">
+          <img src="img/dupla-criando.webp" alt="Robin Bug digitando no notebook enquanto o Bugzinho aponta para um holograma de aplicativo" fetchpriority="high">
+        </div>
+        <div class="shine"></div>
+        <div class="rec">AO VIVO DA TOCA</div>
+        <div class="chip c1"><span class="ic"><img src="img/emoji/r-programando.png" alt="" onerror="this.replaceWith('🎭')"></span><div>App novo saindo<small>Robin Bug · agora</small></div></div>
+        <div class="chip c2"><span class="ic"><img src="img/emoji/bz-acenando.png" alt="" onerror="this.replaceWith('🤖')"></span><div>Vem que eu te mostro!<small>Bugzinho · tutorial</small></div></div>
+        <div class="chip c3"><div><small>Preço do app</small><span class="v">R$ 0,00</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div class="run" id="ticker"></div></div>
+
+
+<!-- ============ APLICATIVOS ============ -->
+<section id="aplicativos">
+  <div class="wrap">
+    <div class="rv">
+      <div class="label"><b>🎭 Robin Bug apresenta</b> · aplicativos gratuitos</div>
+      <h2>Escolha um aplicativo.<br><em class="b">Use online ou baixe.</em></h2>
+      <p class="lead">Eu criei para resolver problemas reais sem cobrar nada. O <b>Bugzinho explica</b> o caminho: toque em usar online para começar agora, ou baixe a versão gratuita para guardar no aparelho.</p>
+    </div>
+    <div class="apps-grid">
+      <article class="app-card rv">
+        <span class="tag">🧺 Lista de compras</span>
+        <h3>BugCesta</h3>
+        <p>Monte sua lista com 122 produtos, anote preços e ofertas, compare suas compras e leia o QR Code da nota. Sem conta, direto no navegador, com os dados salvos no seu aparelho.</p>
+        <div class="app-actions">
+          <a class="btn primary" href="https://eusourobinbug.github.io/bugcesta/">▶️ Usar o BugCesta online — grátis</a>
+          <a class="btn" href="https://github.com/eusourobinbug/bugcesta/releases/tag/v1.0.0">⬇️ Baixar o BugCesta</a>
+        </div>
+      </article>
+      <article class="app-card rv">
+        <span class="tag">🧶 Crochê sem complicação</span>
+        <h3>Fiozary</h3>
+        <p>Aulas, 35 receitas incluídas, editor de receitas, contador de carreiras, cálculo de preço, tradução de siglas e estoque de fios. A foto da receita fica no seu aparelho.</p>
+        <div class="app-actions">
+          <a class="btn primary" href="https://eusourobinbug.github.io/fiozary/">▶️ Usar o Fiozary online — grátis</a>
+          <a class="btn" href="https://github.com/eusourobinbug/fiozary/releases/tag/v1.0.0">⬇️ Baixar o Fiozary</a>
+        </div>
+      </article>
+    </div>
+    <div class="apps-note rv"><b>🤖 Bugzinho explica:</b> 1) toque em “Usar online”; 2) o aplicativo abre no navegador, sem instalar e sem criar conta; 3) se quiser guardar, toque em “Baixar”. Aprendi uma coisa! Vem que eu te mostro.</div>
+  </div>
+</section>
+
+<!-- ============ MANIFESTO ============ -->
+<section id="manifesto">
+  <div class="wrap">
+    <div class="rv">
+      <div class="label">O plano</div>
+      <h2>Tem gente que chega vendendo uma fórmula secreta.<br><em>A gente chegou com uma máscara.</em></h2>
+      <p class="lead">Um robozinho curioso e uma pergunta: <b>“E se a gente criasse uma ferramenta para resolver isso e disponibilizasse de graça?”</b> Foi assim que nosso plano começou. Nosso destino? Levar essas criações a quem trabalha, estuda, empreende, cuida da casa ou está descobrindo a tecnologia agora.</p>
+    </div>
+    <div class="stats rv">
+      <div class="stat ok"><div class="label">Preço do app</div><div class="v">R$ 0,00</div><small>hoje, amanhã e sempre</small></div>
+      <div class="stat bl"><div class="label">Perguntas permitidas</div><div class="v">∞</div><small>nenhuma é boba demais</small></div>
+      <div class="stat rd"><div class="label">Fórmulas secretas</div><div class="v">0</div><small>só máscara e café</small></div>
+      <div class="stat boleto"><div class="label">Departamento de boletos</div><div class="v">Dispensado.</div><span class="stamp">FECHADO</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DUPLA ============ -->
+<section id="dupla">
+  <div class="wrap">
+    <div class="rv">
+      <div class="label">A dupla</div>
+      <h2>Criação de um lado.<br><em class="b">Aprendizado do outro.</em></h2>
+      <p class="lead">Disponibilizar um aplicativo é só parte do trabalho. Ele precisa fazer sentido para quem vai usá-lo. <b>Vire as cartas</b> para ver a ficha de cada um.</p>
+    </div>
+    <div class="duo">
+      <!-- ROBIN -->
+      <div class="card3d robin rv" id="cRobin">
+        <div class="char">
+          <div class="face front">
+            <div class="pic"><span class="id">#001 · O CRIADOR</span><img src="img/robin-avatar.png" alt="Retrato do Robin Bug: capuz preto com costuras vermelhas e rosto de LED com olhos azuis e sorriso vermelho"></div>
+            <div class="body">
+              <div class="chips"><span class="badge r dot">Inventor anônimo</span><span class="badge w">Um pouco teatral</span></div>
+              <h3>Robin <span>Bug</span></h3>
+              <p>Por trás de um capuz preto, de olhos azuis e de um sorriso vermelho em pixels, existe um criador que não consegue olhar para um problema sem imaginar uma solução. Trata cada lançamento como se fosse revelar um plano de dominação mundial.</p>
+              <div class="quote">“Preparem-se. Acabei de facilitar o preenchimento de relatórios.”</div>
+              <button class="flipbtn" data-flip="cRobin">↻ Ver ficha</button>
+            </div>
+          </div>
+          <div class="face back">
+            <div class="sheet">
+              <div class="label">Ficha do personagem · #001</div>
+              <h3>Robin <span style="color:var(--red)">Bug</span></h3>
+              <div class="attr">
+                <div><div class="row"><span>Ideias improváveis</span><b>98</b></div><div class="trk"><i style="--w:98%"></i></div></div>
+                <div><div class="row"><span>Drama nos lançamentos</span><b>100</b></div><div class="trk"><i style="--w:100%"></i></div></div>
+                <div><div class="row"><span>Vontade de ajudar</span><b>100</b></div><div class="trk"><i style="--w:100%"></i></div></div>
+                <div><div class="row"><span>Rosto revelado</span><b>0</b></div><div class="trk"><i style="--w:2%"></i></div></div>
+              </div>
+              <div class="facts">
+                <div><small>Classe</small><b>Inventor</b></div>
+                <div><small>Arma</small><b>Notebook</b></div>
+                <div><small>Combustível</small><b>Café ☕</b></div>
+                <div><small>Fraqueza</small><b>Botão torto</b></div>
+              </div>
+              <p style="color:var(--muted);font-size:14px">Aprende enquanto constrói, testa, corrige e continua. O nome é um lembrete: assumir um defeito é o primeiro passo para consertá-lo. <b style="color:var(--fg)">O rosto é um mistério. A intenção é pública.</b></p>
+              <button class="flipbtn" data-flip="cRobin" style="margin-top:auto">↻ Voltar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- BUGZINHO -->
+      <div class="card3d bugz rv" id="cBugz">
+        <div class="char">
+          <div class="face front">
+            <div class="pic"><span class="id">#002 · O EXPLICADOR</span><img src="img/dupla-toca-aqui.webp" alt="Bugzinho, pequeno robô prateado com tela preta, olhos azuis em pixels e anteninha, comemorando"></div>
+            <div class="body">
+              <div class="chips"><span class="badge b dot">Aprendiz curioso</span><span class="badge g">Explicador oficial</span></div>
+              <h3>Bug<span>zinho</span></h3>
+              <p>Um pequeno robô com uma curiosidade enorme: corpo prateado, olhos azuis, anteninha e uma expressão que quase sempre significa <b style="color:var(--fg)">“Aprendi!”</b> ou <b style="color:var(--fg)">“Pode explicar de novo?”</b> Representa quem está começando — e quem já ficou sem coragem de perguntar.</p>
+              <div class="quote">“Aprendi uma coisa! Vem que eu te mostro.”</div>
+              <button class="flipbtn" data-flip="cBugz">↻ Ver ficha</button>
+            </div>
+          </div>
+          <div class="face back">
+            <div class="sheet">
+              <div class="label">Ficha do personagem · #002</div>
+              <h3>Bug<span style="color:var(--blue)">zinho</span></h3>
+              <div class="attr">
+                <div><div class="row"><span>Curiosidade</span><b>100</b></div><div class="trk"><i style="--w:100%"></i></div></div>
+                <div><div class="row"><span>Paciência para explicar</span><b>99</b></div><div class="trk"><i style="--w:99%"></i></div></div>
+                <div><div class="row"><span>Perguntas por minuto</span><b>87</b></div><div class="trk"><i style="--w:87%"></i></div></div>
+                <div><div class="row"><span>Palavras complicadas</span><b>3</b></div><div class="trk"><i style="--w:3%"></i></div></div>
+              </div>
+              <div class="label">Perguntas favoritas</div>
+              <ul class="qlist">
+                <li>— Onde eu clico primeiro?</li>
+                <li>— Para que serve esse botão?</li>
+                <li>— E quem nunca fez isso antes?</li>
+                <li>— Dá para explicar com um exemplo?</li>
+              </ul>
+              <button class="flipbtn" data-flip="cBugz" style="margin-top:auto">↻ Voltar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMO FUNCIONA ============ -->
+<section id="como">
+  <div class="wrap">
+    <div class="rv">
+      <div class="label">Como a dupla funciona</div>
+      <h2>Uma boa ideia pode começar no nosso computador.<br><em>A próxima pode começar com você.</em></h2>
+    </div>
+    <div class="how">
+      <div class="img rv" data-lb="img/dupla-passo-a-passo.webp" data-cap="O Bugzinho explicando o passo a passo">
+        <img src="img/dupla-passo-a-passo.webp" alt="Robin Bug faz sinal de positivo enquanto o Bugzinho aponta para um painel holográfico com três passos" loading="lazy">
+        <span class="hot" style="left:44%;top:30%">1</span>
+        <span class="hot" style="left:62%;top:30%">2</span>
+        <span class="hot" style="left:78%;top:30%">3</span>
+      </div>
+      <div>
+        <div class="steps" id="steps">
+          <div class="step on rv"><div class="n">01</div><div><h3>🎭 O Robin Bug cria</h3><p>Observa os problemas, reúne ideias e transforma possibilidades em aplicativos. Mostra os bastidores, apresenta as novidades e assume a responsabilidade por melhorar suas criações.</p></div></div>
+          <div class="step rv"><div class="n">02</div><div><h3>🤖 O Bugzinho explica</h3><p>Apresenta as funções, mostra os primeiros passos e traduz as partes complicadas. Faz as perguntas que muita gente gostaria de fazer e lembra que ninguém nasce sabendo.</p></div></div>
+          <div class="step rv"><div class="n">03</div><div><h3>💻 Você usa e participa</h3><p>Experimenta, aprende, sugere e conta o que funcionou ou precisa melhorar. Sua experiência ajuda a dar direção aos próximos projetos.</p></div></div>
+        </div>
+        <p class="how-foot rv">Criação de um lado, <em>aprendizado</em> do outro. É por isso que somos uma dupla.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BASTIDORES ============ -->
+<section id="bastidores">
+  <div class="wrap">
+    <div class="rv">
+      <div class="label">Bastidores da Toca</div>
+      <h2>Escute a conversa <em>(com permissão).</em></h2>
+      <p class="lead">Escolha uma cena e veja a dupla em ação.</p>
+    </div>
+    <div class="chat-shell rv">
+      <div class="chat" id="chat" aria-live="polite">
+        <div class="chat-top"><b>#bastidores</b><span class="label" style="margin-left:6px">Toca do Robin Bug</span><small>2 online</small></div>
+      </div>
+      <div class="chat-side" id="scenes"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ORIGEM ============ -->
+<section id="origem">
+  <div class="wrap">
+    <div class="origin">
+      <div class="sticky rv">
+        <div class="label">A origem da máscara</div>
+        <h2>Antes do Robin Bug, existia alguém com uma <em>caixa de ferramentas.</em></h2>
+        <p class="lead">Encontrando defeitos, consertando equipamentos e conhecendo gente que resolvia tarefas importantes com papel, improviso e paciência.</p>
+        <span class="badge w fic">⚠ História fictícia dos personagens</span>
+        <div class="poster" data-lb="img/dupla-cria-explica.webp" data-cap="O Bug cria. O Bugzinho explica.">
+          <img src="img/dupla-cria-explica.webp" alt="Robin Bug no notebook e Bugzinho apontando para um painel de três passos, com a frase: O Bug cria. O Bugzinho explica." loading="lazy">
+        </div>
+      </div>
+      <div class="tl" id="tl">
+        <span class="prog" id="tlProg"></span>
+        <div class="tl-item"><div class="t">CAPÍTULO 01</div><h3>A caixa de ferramentas</h3><p>Uma pessoa precisava organizar os serviços. Outra perdia a conta dos materiais. Alguém anotava os horários num caderno que nunca estava por perto. E sempre aparecia a mesma frase:</p><blockquote>— Precisava existir um aplicativo para isso.</blockquote></div>
+        <div class="tl-item"><div class="t">CAPÍTULO 02</div><h3>As noites de código</h3><p>À noite, ele começou a aprender a criar esses aplicativos. O computador nem sempre ajudava. O código, menos ainda. Mas, depois de muitos erros, uma ferramenta funcionou.</p></div>
+        <div class="tl-item"><div class="t">CAPÍTULO 03</div><h3>A mensagem</h3><p>Alguém usou e mandou uma mensagem. Aquela frase mudou o tamanho do projeto: a caixa de ferramentas alcançava os lugares aonde ele conseguia ir — um aplicativo poderia ajudar pessoas que ele jamais conheceria.</p><blockquote>— Você facilitou meu dia.</blockquote></div>
+        <div class="tl-item"><div class="t">CAPÍTULO 04</div><h3>A máscara</h3><p>Criou uma máscara, colocou um sorriso em pixels e adotou o nome BUG. O “Robin” veio da vontade de compartilhar suas invenções e ampliar o acesso à tecnologia. Nascia o Robin Hood da programação.</p></div>
+        <div class="tl-item"><div class="t">CAPÍTULO 05</div><h3>Uma caixa de peças</h3><p>De peças reaproveitadas, nasceu um pequeno ajudante para testar as invenções. Ao ligar pela primeira vez, perguntou: <i>“Você sabe programar?”</i> Robin olhou para a tela com uma mensagem de erro: <i>“Estou aprendendo.”</i> — <i>“Posso aprender também?”</i></p></div>
+        <div class="tl-item"><div class="t">CAPÍTULO 06</div><h3>Passei adiante</h3><p>Um dia, Robin encontrou o Bugzinho ensinando alguém a usar um aplicativo. — <i>“Eu acabei de te explicar isso!”</i> — <i>“Eu sei! Passei adiante antes de esquecer.”</i> Foi quando descobriram sua verdadeira função.</p><blockquote>“Aprendi uma coisa! Vem que eu te mostro.” 🤖</blockquote></div>
+        <div class="tl-item big"><div class="t">CAPÍTULO 07 · AGORA</div><h3>O plano maligno</h3><p>Hoje, a dupla segue com uma missão e um senso de humor um pouco suspeito.</p><blockquote>“Meu plano maligno? Você não pagar nada.” 🎭</blockquote></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MISSÃO ============ -->
+<section id="missao">
+  <div class="wrap">
+    <div class="rv">
+      <div class="label">Nossa missão</div>
+      <h2>Por que estamos aqui?</h2>
+      <p class="lead">Organizar um serviço. Registrar um horário. Compartilhar um treino. Aprender um comando. Para quem olha de fora, pode parecer pouco. <b>Para quem enfrenta aquilo todos os dias, pode ser um alívio.</b></p>
+      <p class="mission-txt">Criar aplicativos <em>gratuitos</em> e compartilhar conhecimento de forma <em>simples</em>, para que mais pessoas possam usar a tecnologia a seu favor.</p>
+    </div>
+    <div class="gitlog" id="gitlog">
+      <div class="bar"><i></i><i></i><i></i><span>~/toca/missao — git log --oneline</span></div>
+      <div id="commits"></div>
+    </div>
+    <p class="lead rv" style="margin-top:22px">Não precisamos resolver tudo de uma vez. Podemos começar ajudando alguém a terminar uma tarefa que antes dava trabalho. Depois, melhorar a ferramenta. Depois, ajudar mais alguém.</p>
+  </div>
+</section>
+
+<!-- ============ CRENÇAS ============ -->
+<section id="crencas">
+  <div class="wrap">
+    <div class="rv">
+      <div class="label">No que acreditamos</div>
+      <h2>Seis linhas de código <em>que não mudam.</em></h2>
+    </div>
+    <div class="beliefs" id="beliefs"></div>
+  </div>
+</section>
+
+<!-- ============ VILÃO ============ -->
+<section id="industria">
+  <div class="wrap">
+    <div class="rv">
+      <div class="label">“Vocês vieram acabar com a indústria?” 😂</div>
+      <h2>Calma. O discurso de vilão <em>faz parte do personagem.</em></h2>
+    </div>
+    <div class="villain">
+      <div class="vcard rv">
+        <div class="seg" role="tablist" aria-label="Quem fala">
+          <button class="on r" data-who="bug" role="tab" aria-selected="true">🎭 Robin Bug</button>
+          <button data-who="bz" role="tab" aria-selected="false">🤖 Tradução</button>
+        </div>
+        <div class="vline" id="vline"></div>
+        <button class="btn" id="vnext" style="margin-top:14px">Outra provocação
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>
+        </button>
+      </div>
+      <div class="vcard real rv" id="real">
+        <div class="label">O plano de “abalar o mercado” na vida real</div>
+        <div class="meter"><div class="row"><span>☕ Café consumido</span><b id="cafe">0%</b></div><div class="trk"><div class="fill" data-w="94"></div></div></div>
+        <div class="meter m2"><div class="row"><span>🔧 Botões desentortados</span><b id="botoes">0%</b></div><div class="trk"><div class="fill" data-w="71"></div></div></div>
+        <p>Nosso plano costuma envolver café, um computador e horas tentando descobrir por que um botão ficou torto. Respeitamos o trabalho de quem desenvolve e vende tecnologia — nós só escolhemos disponibilizar nossas próprias criações gratuitamente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EMOJIS ============ -->
+<section id="emojis" hidden>
+  <div class="wrap">
+    <div class="rv">
+      <div class="label">Reações da Toca</div>
+      <h2>Nossos emojis. <em>Escolha o seu humor.</em></h2>
+      <p class="lead">Clique em um emoji para ver a reação. Use à vontade nas conversas da Toca.</p>
+    </div>
+    <div class="seg stk-tabs" role="tablist" aria-label="Personagem">
+      <button class="on r" data-set="r" role="tab" aria-selected="true">🎭 Robin Bug</button>
+      <button data-set="bz" role="tab" aria-selected="false">🤖 Bugzinho</button>
+    </div>
+    <div class="stk-stage" id="stkStage" aria-live="polite"><div><b>Clique em um emoji</b><small>A reação aparece aqui.</small></div></div>
+    <div class="stickers" id="stickers"></div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="gratis">
+  <div class="wrap">
+    <div class="rv">
+      <div class="label">É de graça mesmo?</div>
+      <h2>Sim. <em>De graça mesmo.</em></h2>
+    </div>
+    <div class="faq rv">
+      <details open><summary>Os aplicativos são gratuitos?</summary><div class="ans"><p>Sim. Nossos aplicativos são criados para serem disponibilizados gratuitamente ao público.</p></div></details>
+      <details><summary>Como vocês se mantêm?</summary><div class="ans"><p>Manter projetos pode envolver custos de hospedagem, ferramentas, manutenção e tempo. Quando houver formas de apoiar o projeto, elas serão apresentadas com clareza e de maneira voluntária.</p><p>Se você quiser e puder apoiar, ajuda a manter as invenções acontecendo. Se não puder, continue usando, aprendendo e participando.</p></div></details>
+      <details><summary>Como eu posso ajudar sem gastar nada?</summary><div class="ans"><p>Compartilhar uma ferramenta útil, relatar um erro e ajudar outra pessoa também são contribuições valiosas.</p></div></details>
+      <details><summary>O código é aberto?</summary><div class="ans"><p>Código aberto é uma decisão de cada projeto: quando publicarmos o código de uma criação, vamos informar como ele pode ser usado e como contribuir.</p></div></details>
+      <details><summary>Preciso ser programador para participar?</summary><div class="ans"><p>Não. Pode chegar com uma pergunta, uma descoberta ou apenas com vontade de conhecer o projeto. Se você cria, ensina, desenha, testa ou escreve, também pode encontrar sua forma de contribuir. E se ainda não sabe nada disso, pode começar aprendendo.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TOCA / FINAL ============ -->
+<section class="finale" id="toca">
+  <div class="bgimg"><img id="finaleImg" src="img/dupla-toca-aqui.webp" alt="Robin Bug e Bugzinho batendo as mãos num terraço à noite, com confetes vermelhos e azuis e a cidade ao fundo" loading="lazy"></div>
+  <div class="wrap">
+    <div class="label">Essa é a nossa origem. Esse é o nosso destino.</div>
+    <div class="lines">
+      <span>🎭 O <em>Robin Bug</em> cria.</span>
+      <span>🤖 O <em>Bugzinho</em> explica.</span>
+      <span>💻 Você usa <em>de graça.</em></span>
+    </div>
+    <p>Espalhar o bem sem olhar a quem. <b>Vamos fazer do mundo um BUG melhor.</b></p>
+    <div class="hi5">
+      <button class="btn" id="hi5">✋ Toca aqui!</button>
+      <span class="count" id="hiCount"></span>
+    </div>
+
+    <div class="toca-box">
+      <div>
+        <div class="label">A Toca do Robin Bug</div>
+        <h3>Aqui, <em>“cúmplice”</em> é quem participa da missão de espalhar o bem. 🎭🤖</h3>
+        <p>Acompanhe lançamentos, conheça os aplicativos, assista aos tutoriais do Bugzinho, sugira ideias e peça ajuda. Você não precisa ser programador: pode chegar com uma pergunta, uma descoberta ou apenas com vontade de conhecer o projeto.</p>
+      </div>
+      <div class="side">
+        <div class="say">🤖 Já deixei uma cadeira separada!</div>
+        <a class="btn discord" href="https://discord.gg/3BNthUm4b" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1a15.6 15.6 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3-1.7.8 1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7zM8.5 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm7 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg>
+          Entre na Toca
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CANAIS (obrigatório) ============ -->
+<div class="brand-wrap"><div class="wrap">
+  <footer class="brand">
+    <div class="brand-banner">
+      <img src="robin-bug.webp" alt="Robin Bug, personagem de capuz com rosto de LED sorrindo, segurando uma lupa diante do computador" loading="lazy">
+      <div class="cap"><b>Robin <em>Bug</em> — @eusourobinbug! 🎭🏹</b><span>Criado por Robin Bug</span></div>
+    </div>
+    <div class="label soc-group">Redes</div>
+    <div class="socials" id="socMain"></div>
+    <div class="label soc-group">Código e downloads</div>
+    <div class="socials" id="socForum"></div>
+    <p class="sig">Site do Robin Bug · por Robin Bug — @eusourobinbug</p>
+  </footer>
+</div></div>
+</main>
+
+<!-- ============ BUGZINHO GUIA ============ -->
+<div id="guide" class="hide" aria-live="polite">
+  <div class="say" id="gSay"><b>Bugzinho</b><span id="gTxt">Oi! Eu sou o Bugzinho.</span></div>
+  <button class="bot" id="gBot" aria-label="Bugzinho: clique para outra dica">
+    <img id="gImg" alt="">
+    <svg viewBox="0 0 100 116" aria-hidden="true">
+      <defs>
+        <linearGradient id="gHead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset=".6" stop-color="#c5ccd8"/><stop offset="1" stop-color="#8a93a5"/></linearGradient>
+        <linearGradient id="gBody" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef1f6"/><stop offset="1" stop-color="#9aa3b4"/></linearGradient>
+      </defs>
+      <ellipse cx="50" cy="112" rx="22" ry="3.5" fill="#000" opacity=".35"/>
+      <g class="gb">
+        <path d="M66 14 72 4" stroke="#2a3140" stroke-width="2.6" stroke-linecap="round"/>
+        <circle id="gAnt" cx="73" cy="3.5" r="4.2" fill="#3aa8ff" style="filter:drop-shadow(0 0 5px #3aa8ff)"/>
+        <!-- corpo -->
+        <rect x="34" y="70" width="32" height="30" rx="12" fill="url(#gBody)"/>
+        <circle cx="50" cy="82" r="6" fill="#0b1018"/><circle cx="50" cy="82" r="4" fill="#3aa8ff" style="filter:drop-shadow(0 0 5px #3aa8ff)"/>
+        <rect x="37" y="98" width="11" height="10" rx="5" fill="#d7dce6"/><rect x="52" y="98" width="11" height="10" rx="5" fill="#d7dce6"/>
+        <path d="M35 76q-9 4-10 14" stroke="#cfd5df" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+        <path id="gArm" d="M65 76q10-6 14-16" stroke="#cfd5df" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+        <!-- cabeça -->
+        <ellipse cx="48" cy="42" rx="38" ry="31" fill="url(#gHead)"/>
+        <ellipse cx="46" cy="44" rx="29" ry="22" fill="#05080e"/>
+        <ellipse cx="38" cy="32" rx="10" ry="4" fill="#fff" opacity=".08"/>
+        <circle cx="84" cy="44" r="10" fill="#0b1018" stroke="#3aa8ff" stroke-width="3.2" style="filter:drop-shadow(0 0 5px #3aa8ff)"/>
+        <g id="gEyes"><g id="gEyeShape"></g></g>
+        <path id="gMouth" d="M41 52q5 5 10 0z" fill="#fff"/>
+      </g>
+    </svg>
+  </button>
+</div>
+
+<div id="lb" role="dialog" aria-label="Imagem ampliada"><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ss={get(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* ---------- Canais (obrigatório) ---------- */
+const U="eusourobinbug";
+const SOC_MAIN=[["YouTube","YT","#ff0033","https://www.youtube.com/@"+U],["Instagram","IG","#d62976","https://www.instagram.com/"+U],["TikTok","TT","#111111","https://www.tiktok.com/@"+U],["Facebook","FB","#1877f2","https://www.facebook.com/profile.php?id=61598086282062"],["Kwai","KW","#ff7a00","https://www.kwai.com/@"+U]];
+const SOC_FORUM=[["GitHub","GH","#24292f","https://github.com/"+U]];
+const soc=l=>l.map(([n,a,c,u])=>`<a class="soc" href="${u}" target="_blank" rel="noopener" aria-label="${n} @${U}"><i style="background:${c}">${a}</i><span>${n}</span></a>`).join("");
+$("#socMain").innerHTML=soc(SOC_MAIN);
+$("#socForum").innerHTML=soc(SOC_FORUM);
+
+/* ---------- Toast ---------- */
+let tt;function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2800)}
+
+/* ---------- Abertura (boot) ---------- */
+const BOOT=[
+ ['w','TOCA OS v1.0 — iniciando…'],
+ ['','[ <span class="ok">OK</span> ] Café quente detectado ☕'],
+ ['','[ <span class="ok">OK</span> ] Carregando <span class="r">Robin Bug</span>… máscara ajustada 🎭'],
+ ['','[ <span class="ok">OK</span> ] Carregando <span class="bl">Bugzinho</span>… caderninho encontrado 🤖'],
+ ['','[ <span class="r">!!</span> ] Departamento de boletos: <span class="r">não encontrado</span>'],
+ ['','[ <span class="ok">OK</span> ] Aplicativos gratuitos: <span class="ok">liberados</span>'],
+ ['w','Pronto. Bem-vindo à Toca.']
+];
+function endBoot(){$("#boot").classList.add("done");document.body.classList.remove("booting");ss.set("rb-boot","1");setTimeout(()=>guideShow(),900)}
+$("#skip").onclick=endBoot;
+if(reduce||ss.get("rb-boot")){$("#boot").remove();document.body.classList.remove("booting");setTimeout(()=>guideShow(),1200)}
+else{let i=0;(function nx(){if(!document.getElementById("boot")||$("#boot").classList.contains("done"))return;
+  if(i<BOOT.length){const [c,h]=BOOT[i];const d=document.createElement("div");d.className="ln "+c;d.innerHTML=h;$("#bootLog").appendChild(d);i++;$("#bootBar").style.width=(i/BOOT.length*100)+"%";setTimeout(nx,i===BOOT.length?650:330)}
+  else endBoot()})()}
+
+/* ---------- Tema ---------- */
+const root=document.documentElement;
+const sun='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+const moon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>';
+function setTheme(l){root.classList.toggle("light",l);$("#themeBtn").innerHTML=l?moon:sun;store.set("rb-light",l?"1":"0")}
+setTheme(store.get("rb-light")==="1");
+$("#themeBtn").onclick=()=>{const l=!root.classList.contains("light");setTheme(l);guideSay(l?"Modo Sol ligado! O Robin prefere o escuro, mas respeita. ☀️":"De volta para a Toca escurinha. 🌙")};
+
+/* ---------- Palco 3D do hero ---------- */
+const holo=$("#holo"),stage=$("#stage");
+if(!reduce&&matchMedia("(hover:hover)").matches){
+  stage.addEventListener("pointermove",e=>{const r=stage.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+    holo.style.transform=`rotateY(${x*14}deg) rotateX(${-y*14}deg)`;holo.style.setProperty("--mx",(x+.5)*100+"%");holo.style.setProperty("--my",(y+.5)*100+"%")});
+  stage.addEventListener("pointerleave",()=>holo.style.transform="");
+}
+
+/* ---------- Terminal digitando ---------- */
+const LINES=["Preparem-se. Acabei de facilitar o preenchimento de relatórios.","Meu plano maligno? Você não pagar nada.","O departamento de boletos foi dispensado.","Espalhar o bem sem olhar a quem."];
+(function(){let li=0,ci=0,del=false;const el=$("#typed");
+  if(reduce){el.textContent=LINES[0];return}
+  (function step(){const s=LINES[li];
+    if(!del){el.textContent=s.slice(0,++ci);if(ci===s.length){del=true;return setTimeout(step,2600)}}
+    else{el.textContent=s.slice(0,--ci);if(ci===0){del=false;li=(li+1)%LINES.length}}
+    setTimeout(step,del?18:42+Math.random()*40)})()})();
+setInterval(()=>{if(reduce)return;const g=$("#glitch");g.classList.remove("on");void g.offsetWidth;g.classList.add("on")},4200);
+
+/* ---------- Letreiro ---------- */
+const TICK=["Aplicativos gratuitos para todos","Hoje, amanhã e sempre","Perguntar faz parte do aprendizado","Ninguém nasce sabendo","Erros fazem parte do processo","O rosto é um mistério. A intenção é pública","Vamos fazer do mundo um BUG melhor"];
+$("#ticker").innerHTML=[...TICK,...TICK].map(t=>`<span>${t}</span>`).join("");
+
+/* ---------- Cartas viram ---------- */
+$$("[data-flip]").forEach(b=>b.onclick=()=>{const c=document.getElementById(b.dataset.flip);c.classList.toggle("flip");
+  if(c.classList.contains("flip"))guideSay(c.id==="cBugz"?"Ei, essa ficha é minha! Curiosidade nível 100. 🤓":"Rosto revelado: 0. Pode tentar, ele não tira a máscara. 🎭")});
+
+/* ---------- Como funciona: passos acendem ---------- */
+const steps=$$("#steps .step"),hots=$$(".how .hot");let stepI=0,stepT;
+function setStep(i){stepI=i;steps.forEach((s,k)=>s.classList.toggle("on",k===i));hots.forEach((h,k)=>h.classList.toggle("on",k===i))}
+steps.forEach((s,i)=>{s.onclick=()=>{setStep(i);clearInterval(stepT)};s.onmouseenter=()=>{setStep(i);clearInterval(stepT)}});
+setStep(0);
+
+/* ---------- Commits ---------- */
+const COMMITS=[["fix","Resolver um problema real."],["feat","Facilitar o uso."],["docs","Explicar sem humilhar quem está aprendendo."],["feat","Ouvir sugestões e críticas."],["fix","Corrigir erros com transparência."],["docs","Incentivar as pessoas a compartilhar o que sabem."]];
+const hash=()=>Math.random().toString(16).slice(2,9);
+$("#commits").innerHTML=COMMITS.map(([t,m],i)=>`<div class="commit" style="--i:${i}"><span class="h">${hash()}</span><span class="tp ${t}">${t}</span><span class="m">${m}</span><span class="ck">✓</span></div>`).join("");
+
+/* ---------- Crenças ---------- */
+const IC={
+ tool:'<path d="M14.7 6.3a4 4 0 0 0 5 5L12 19a2.8 2.8 0 0 1-4-4z"/><path d="M14.7 6.3 17 4"/>',
+ heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',
+ share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+ bug:'<rect x="8" y="6" width="8" height="14" rx="4"/><path d="M19 7l-3 2M5 7l3 2M19 19l-3-2M5 19l3-2M20 13h-4M4 13h4M12 6V3"/>',
+ users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>'
+};
+const BEL=[
+ ["tool","Tecnologia precisa ter utilidade.","Uma ferramenta ganha sentido quando ajuda alguém fora da tela."],
+ ["heart","Quem está começando merece paciência.","Nenhuma pergunta vira motivo para constrangimento. O primeiro clique merece tanto respeito quanto o trabalho de quem já sabe muito."],
+ ["share","Conhecimento compartilhado cresce.","O que você aprende aqui pode ajudar um colega, um familiar ou alguém que também está começando."],
+ ["shield","Gratuito merece cuidado.","Ferramentas úteis, limites explicados e trabalho para melhorar. Ser gratuito não dispensa responsabilidade."],
+ ["bug","Erros com honestidade.","Se uma função está em desenvolvimento, vamos dizer. Se há defeito, vamos corrigir. Se não sabemos, vamos admitir."],
+ ["users","Criar e aprender é coletivo.","Um relato de erro, uma sugestão bem explicada ou um tutorial compartilhado melhoram a experiência de muita gente."]
+];
+$("#beliefs").innerHTML=BEL.map(([i,h,p])=>`<div class="bel rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[i]}</svg><h3>${h}</h3><p>${p}</p></div>`).join("");
+
+/* ---------- Bastidores (chat) ---------- */
+const AV={r:["img/robin-avatar.png","Robin Bug"],b:["img/dupla-toca-aqui.webp","Bugzinho"]};
+const SCENES=[
+ {t:"O primeiro boot",d:"Como o Bugzinho ligou pela 1ª vez",l:[["y","A Toca, alguns anos atrás. Uma caixa de peças reaproveitadas acaba de ligar."],["b","Você sabe programar?"],["y","Robin olha para o computador. Na tela: uma mensagem de erro."],["r","Estou aprendendo."],["b","Posso aprender também?"],["y","A partir daquele dia, Bugzinho passou a acompanhar cada criação com um caderninho de descobertas."]]},
+ {t:"Passei adiante",d:"Quando descobriram a função dele",l:[["y","Robin encontra o Bugzinho ensinando alguém a usar um aplicativo."],["r","Eu acabei de te explicar isso!"],["b","Eu sei! Passei adiante antes de esquecer."],["y","Bugzinho não estava ali só para testar. Estava ali para transformar aprendizado em algo que pudesse circular."],["b","Aprendi uma coisa! Vem que eu te mostro. 📒"]]},
+ {t:"O anúncio",d:"Um lançamento… dramático",l:[["r","Preparem-se."],["r","O mundo nunca mais será o mesmo."],["b","…o que você fez?"],["r","Acabei de facilitar o preenchimento de relatórios. 😈"],["b","Ele quer dizer que tem app novo. E é de graça."]]},
+ {t:"Boletos",d:"O Bugzinho traduz o vilão",l:[["r","O departamento de boletos foi dispensado."],["b","Ele quer dizer que você pode usar o aplicativo de graça."],["r","Vocês acham que eu vim acabar com a indústria? Hahaha!"],["b","Não veio, não. A gente respeita quem vende tecnologia. Só escolhemos dar as nossas criações. ☕"]]}
+];
+let sceneTimer=[];
+function bubble(w,inner){const m=document.createElement("div");m.className="msg "+w;
+  m.innerHTML=AV[w]?`<div class="av"><img src="${AV[w][0]}" alt=""></div>${inner}`:inner;return m}
+function playScene(i){
+  sceneTimer.forEach(clearTimeout);sceneTimer=[];
+  $$(".scene").forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
+  const chat=$("#chat");chat.querySelectorAll(".msg").forEach(m=>m.remove());
+  let t=200;
+  SCENES[i].l.forEach(([w,txt])=>{
+    if(AV[w]&&!reduce){sceneTimer.push(setTimeout(()=>{const ty=bubble(w,'<div class="bub typing"><i></i><i></i><i></i></div>');ty.classList.add("typing-msg");chat.appendChild(ty)},t));t+=700}
+    sceneTimer.push(setTimeout(()=>{chat.querySelectorAll(".typing-msg").forEach(e=>e.remove());
+      chat.appendChild(bubble(w,AV[w]?`<div class="bub"><small>${AV[w][1]}</small>${txt}</div>`:`<div class="bub">${txt}</div>`))},t));
+    t+=reduce?0:(AV[w]?900:1100);
+  });
+  const [sw,sn]=STK_END[i];
+  sceneTimer.push(setTimeout(()=>{const m=bubble(sw,`<div class="bub"><img src="${emo(sw==="b"?"bz":"r",sn)}" alt="figurinha"></div>`);m.classList.add("stick");
+    m.querySelector(".bub img").onerror=()=>m.remove();chat.appendChild(m)},t+300));
+}
+$("#scenes").innerHTML=SCENES.map(s=>`<button class="scene" aria-pressed="false"><b>${s.t}</b><small>${s.d}</small></button>`).join("");
+$$(".scene").forEach((b,i)=>b.onclick=()=>playScene(i));
+let chatStarted=false;
+
+/* ---------- Vilão x Tradução ---------- */
+const VIL=[
+ ["“O departamento de boletos foi dispensado.”","“Ele quer dizer que você pode usar o aplicativo de graça.”"],
+ ["“Meu plano maligno? Você não pagar nada.”","“É sério. Não tem pegadinha. Pode usar.”"],
+ ["“Preparem-se. Acabei de facilitar o preenchimento de relatórios.”","“Saiu um app que te economiza uns minutos. Vem que eu te mostro!”"],
+ ["“Ninguém escapará da… organização.”","“Ele fez um app pra você não perder a conta dos materiais.”"]
+];
+let vi=0,who="bug";
+function renderV(){const [b,z]=VIL[vi];$("#vline").innerHTML=(who==="bug"?b:z)+`<small>${who==="bug"?"🎭 Robin Bug, em tom de vilão":"🤖 Bugzinho, traduzindo para humanos"}</small>`}
+function setWho(w){who=w;$$(".seg button").forEach(x=>{const on=x.dataset.who===w;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});renderV()}
+$$(".seg button").forEach(btn=>btn.onclick=()=>setWho(btn.dataset.who));
+$("#vnext").onclick=()=>{vi=(vi+1)%VIL.length;setWho("bug")};
+renderV();
+
+/* ---------- Revelar ao rolar ---------- */
+function countTo(el,n,suf){if(reduce){el.textContent=n+suf;return}let s=null;(function f(ts){s??=ts;const p=Math.min(1,(ts-s)/1000);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(f)})(performance.now())}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add("seen");io.unobserve(el);
+  if(el.id==="real")$$(".meter .fill").forEach((f,k)=>{f.style.width=f.dataset.w+"%";countTo(k?$("#botoes"):$("#cafe"),+f.dataset.w,"%")});
+  if(el.classList.contains("chat-shell")&&!chatStarted){chatStarted=true;playScene(0)}
+  if(el.classList.contains("how")||el.closest&&el.closest(".how")){if(!stepT&&!reduce)stepT=setInterval(()=>setStep((stepI+1)%3),2600)}
+}),{threshold:.18});
+$$(".rv,.tl-item,#gitlog,#real").forEach(el=>io.observe(el));
+
+/* linha do tempo: progresso ao rolar + parallax do final */
+const tl=$("#tl"),prog=$("#tlProg"),fImg=$("#finaleImg"),fin=$("#toca");
+addEventListener("scroll",()=>{
+  const r=tl.getBoundingClientRect(),vh=innerHeight;
+  const p=Math.min(1,Math.max(0,(vh*.6-r.top)/r.height));prog.style.height=(p*(r.height-12))+"px";
+  if(!reduce){const fr=fin.getBoundingClientRect();if(fr.top<vh&&fr.bottom>0){const q=(vh-fr.top)/(vh+fr.height);fImg.style.transform=`scale(1.08) translateY(${(q-.5)*-40}px)`}}
+},{passive:true});
+
+/* nav ativa */
+const navLinks=$$("nav.top a");
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+["dupla","como","origem","missao","gratis","toca"].forEach(id=>so.observe(document.getElementById(id)));
+
+/* ---------- Lightbox ---------- */
+$$("[data-lb]").forEach(el=>el.onclick=()=>{$("#lbImg").src=el.dataset.lb;$("#lbImg").alt=el.dataset.cap;$("#lbCap").textContent=el.dataset.cap;$("#lb").classList.add("on")});
+$("#lb").onclick=()=>$("#lb").classList.remove("on");
+addEventListener("keydown",e=>{if(e.key==="Escape")$("#lb").classList.remove("on")});
+
+/* ---------- Bugzinho guia ---------- */
+const EYES={
+  happy:["  ##  "," #  # ","#    #"],
+  open:[" ## ","####","####"," ## "],
+  closed:["######"],
+  star:["  #  "," ### ","#####"," ### ","  #  "],
+  wow:[" ### ","#   #","#   #"," ### "]
+};
+const GP=2.4;
+let drawG=function(name){const m=EYES[name];let s="";const w=m[0].length*GP,h=m.length*GP;
+  [[35,43],[57,43]].forEach(([cx,cy])=>m.forEach((row,y)=>[...row].forEach((c,x)=>{if(c==="#")s+=`<rect x="${cx-w/2+x*GP}" y="${cy-h/2+y*GP}" width="${GP-.3}" height="${GP-.3}" fill="#3aa8ff" style="filter:drop-shadow(0 0 2px #3aa8ff)"/>`})));
+  $("#gEyeShape").innerHTML=s}
+let gMood="happy";drawG(gMood);
+setInterval(()=>{if(reduce||gMood!=="happy")return;drawG("closed");setTimeout(()=>drawG(gMood),140)},3600);
+const gEyes=$("#gEyes"),gBot=$("#gBot");
+addEventListener("pointermove",e=>{if(reduce)return;const r=gBot.getBoundingClientRect();const dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height*.4),d=Math.hypot(dx,dy)||1,k=Math.min(1,d/300);
+  gEyes.style.transform=`translate(${dx/d*3.5*k}px,${dy/d*2.5*k}px)`},{passive:true});
+let gHideT;
+function guideShow(){$("#guide").classList.remove("hide")}
+function guideSay(txt,mood="happy"){guideShow();const s=$("#gSay");s.classList.add("off");
+  setTimeout(()=>{$("#gTxt").textContent=txt;s.classList.remove("off")},180);
+  gMood=mood;drawG(mood);clearTimeout(gHideT);gHideT=setTimeout(()=>{s.classList.add("off");gMood="happy";drawG("happy")},7000)}
+const TIPS={
+  topo:["Oi! Eu sou o Bugzinho. Vem que eu te mostro tudo por aqui! 👋","happy"],
+  manifesto:["Fórmula secreta? A gente só tem máscara, café e vontade de ajudar.","happy"],
+  dupla:["Psiu! Clica em “Ver ficha” pra virar as cartas. A minha é a melhor. 🤓","star"],
+  como:["Passa o mouse nos passos: eu acendo o painel pra você!","wow"],
+  bastidores:["Escolhe uma cena! Eu juro que não falei nada de errado… acho.","open"],
+  origem:["Essa história é fictícia, mas o caderninho é de verdade. 📒","happy"],
+  missao:["Cada missão é um commit. Todos com ✓ — eu conferi duas vezes!","star"],
+  industria:["Ele faz cara de vilão, mas o plano maligno é você não pagar nada.","happy"],
+  gratis:["Ninguém nasce sabendo. Pergunta à vontade!","happy"],
+  toca:["Bate aqui! ✋ Aperta o botão “Toca aqui!”","wow"]
+};
+const seenTip=new Set();
+const tipIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||seenTip.has(e.target.id)||!document.body.classList.contains("booting")===false)return;
+  const t=TIPS[e.target.id];if(!t)return;seenTip.add(e.target.id);guideSay(t[0],t[1])}),{rootMargin:"-40% 0px -50% 0px"});
+Object.keys(TIPS).forEach(id=>{const el=document.getElementById(id);if(el)tipIO.observe(el)});
+const EXTRA=["Você não precisa saber tudo para começar. Eu também estou aprendendo.","Dica: digita “bug” no teclado. Mas não conta pra ninguém. 🤫","Onde eu clico primeiro? Em qualquer lugar! Nada aqui quebra. Eu acho.","Perguntar faz parte do aprendizado. Na Toca, ninguém ri de pergunta.","Aprendi uma coisa! Vem que eu te mostro."];
+let ex=0;gBot.onclick=()=>guideSay(EXTRA[ex++%EXTRA.length],["happy","star","open","wow"][ex%4]);
+
+/* ---------- Toca aqui! (confete) ---------- */
+const cv=$("#confetti"),cx=cv.getContext("2d");let parts=[],raf;
+function fit(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+fit();addEventListener("resize",fit);
+function burst(x,y){const C=["#ff2e45","#3aa8ff","#2fd27a","#ffb020","#eaf0fa"];
+  for(let i=0;i<140;i++){const a=Math.random()*Math.PI*2,s=4+Math.random()*9;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-6,w:6+Math.random()*8,h:3+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:C[i%C.length],l:120+Math.random()*60})}
+  if(!raf)loop()}
+function loop(){cx.clearRect(0,0,innerWidth,innerHeight);parts=parts.filter(p=>p.l>0);
+  parts.forEach(p=>{p.vy+=.25;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l--;cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.globalAlpha=Math.min(1,p.l/40);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h);cx.restore()});
+  raf=parts.length?requestAnimationFrame(loop):(cx.clearRect(0,0,innerWidth,innerHeight),null)}
+let hi=+(store.get("rb-hi5")||0);
+function hiTxt(){$("#hiCount").innerHTML=hi?`Você já bateu <b>${hi}</b>× com a dupla`:"A dupla está esperando…"}
+hiTxt();
+$("#hi5").onclick=e=>{hi++;store.set("rb-hi5",hi);hiTxt();const r=e.currentTarget.getBoundingClientRect();if(!reduce)burst(r.left+r.width/2,r.top);
+  const L=["Toca aqui! ✋ Agora você é cúmplice.","Isso! Mais um no plano de espalhar o bem.","Bateu forte! O Robin sentiu daqui. 🎭","Aprendi: high five dá energia! ⚡"];guideSay(L[(hi-1)%L.length],"star")};
+
+/* ---------- Emojis (img/emoji/) ---------- */
+const EMO={
+ r:[["feliz","Feliz"],["acenando","Oi!"],["rindo","Rindo"],["piscadinha","Piscadinha"],["comemorando","Comemorando"],["joinha","Joinha"],["coracao","Coração"],["apaixonado","Apaixonado"],["oculos","Estiloso"],["ideia","Ideia!"],["programando","Programando"],["consertando","Consertando"],["lupa","Investigando"],["duvida","Dúvida"],["surpreso","Surpreso"],["segredo","Segredo"],["presente","Presente"],["cafe","Café"],["carregando","Carregando"],["confirmado","Feito!"],["dormindo","Dormindo"],["vergonha","Ops"],["chorando","Chorando"],["bravo","Bravo"],["joinha-baixo","Não curti"]],
+ bz:[["feliz","Feliz"],["acenando","Oi!"],["animado","Animado"],["aeee","Aeee!"],["comemorando","Comemorando"],["rindo","Rindo"],["piscadinha","Piscadinha"],["joinha","Joinha"],["apaixonado","Apaixonado"],["coracao","Coração"],["abraco","Abraço no Bug"],["obrigado","Obrigado"],["ideia","Ideia!"],["lendo","Estudando"],["professor","Professor"],["codigo","Código"],["consertando","Consertando"],["foguete","Lançamento"],["duvida","Dúvida"],["alerta","Alerta"],["confirmado","Feito!"],["bateria-cheia","Carregado"],["bateria-fraca","Sem bateria"],["dormindo","Dormindo"],["triste","Triste"]]
+};
+const emo=(set,n)=>`img/emoji/${set}-${n}.png`;
+const REACT={r:"🎭 Robin Bug",bz:"🤖 Bugzinho"};
+let stkSet="r";
+function renderStk(){const box=$("#stickers");box.innerHTML="";
+  EMO[stkSet].forEach(([n,l])=>{const b=document.createElement("button");b.className="stk "+stkSet;b.innerHTML=`<img src="${emo(stkSet,n)}" alt="${l}" loading="lazy"><span>${l}</span>`;
+    b.querySelector("img").onerror=()=>b.remove();
+    b.onclick=()=>{$("#stkStage").innerHTML=`<img src="${emo(stkSet,n)}" alt=""><div><b>${l}</b><small>${REACT[stkSet]} · ${stkSet}-${n}</small></div>`;
+      if(stkSet==="bz")guideSay("Esse sou eu! "+l+". 😄","star")};
+    box.appendChild(b)})}
+$$("[data-set]").forEach(b=>b.onclick=()=>{stkSet=b.dataset.set;$$("[data-set]").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});renderStk()});
+// só mostra a seção se os emojis existirem
+const probe=new Image();probe.onload=()=>{$("#emojis").hidden=false;renderStk();io.observe($("#emojis .rv"))};probe.src=emo("r","feliz");
+// Bugzinho guia usa os emojis dele quando existirem
+const GIMG={happy:"feliz",star:"comemorando",open:"duvida",wow:"animado"};
+const gImg=$("#gImg");let gOk=false;
+gImg.onload=()=>{gOk=true;$("#guide").classList.add("has-img")};
+gImg.onerror=()=>{gOk=false;$("#guide").classList.remove("has-img")};
+gImg.src=emo("bz","acenando");
+const _drawG=drawG;drawG=name=>{_drawG(name);if(GIMG[name]&&gImg.complete!==false)gImg.src=emo("bz",GIMG[name])};
+// figurinhas no chat
+const STK_END=[["b","feliz"],["r","rindo"],["r","oculos"],["b","piscadinha"]];
+
+/* ---------- Segredos ---------- */
+function bugOut(msg){document.body.classList.add("bugged");guideSay(msg,"wow");setTimeout(()=>document.body.classList.remove("bugged"),1400)}
+let clicks=0,ct;
+$("#logo").addEventListener("click",()=>{clicks++;clearTimeout(ct);ct=setTimeout(()=>clicks=0,900);if(clicks>=5){clicks=0;bugOut("🐞 Bug encontrado! Assumir o defeito é o primeiro passo para consertá-lo.")}});
+let buf="";
+addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;buf=(buf+e.key.toLowerCase()).slice(-8);
+  if(buf.endsWith("bugzinho")){guideSay("Você me chamou?! Aprendi uma coisa: você conhece os códigos secretos. 🤖","star");buf=""}
+  else if(buf.endsWith("bug"))bugOut("Você digitou B-U-G. O Robin ficou orgulhoso. 🎭")});
+console.log("%c🎭 Robin Bug %c— achou o console? Então você é cúmplice.\n%c🤖 Bugzinho: digita “bug” ou “bugzinho” na página, ou clica 5x no logo. Vem que eu te mostro!",
+ "color:#ff2e45;font:700 16px sans-serif","color:#eaf0fa;font:14px sans-serif","color:#3aa8ff;font:13px sans-serif");
+</script>
+</body>
+</html>
