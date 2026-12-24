@@ -44,6 +44,20 @@ footer{border-top:1px solid var(--line);padding:36px 0;color:var(--muted)}
 <div id="layerDemo"><div class="ball"></div><p style="color:var(--muted);margin-top:10px" id="layerText">Toque numa camada: cada ferramenta cuida de uma parte do clipe, igual uma equipe.</p></div>
 </div><div class="duo"><img src="https://eusourobinbug.github.io/img/dupla-cria-explica.webp" alt="Robin Bug encapuzado e mascarado com o Bugzinho, robozinho prateado de detalhes azuis"></div></div></section>
 
+<section id="pegue" style="padding:28px 0"><div class="wrap"><div style="border:2px solid var(--red);border-radius:20px;padding:26px;background:var(--surface)">
+<div class="label"><b>ÁREA DO CÚMPLICE</b> · PEGUE GRÁTIS, FÁCIL DE PEGAR 🎁</div>
+<h2 style="font-size:clamp(26px,4vw,40px)">Skill, prompts e vídeos.<br><em>Tudo num lugar só.</em></h2>
+<p class="lead">Um toque e você pega: a skill do Bug, os 18 prompts de uma vez, o arquivo .md para salvar no projeto e os vídeos originais creditados. Sem cadastro e sem pagar nada.</p>
+<div class="row" style="margin-top:18px">
+<button class="btn red" id="pegueSkill">📋 Copiar a skill</button>
+<button class="btn primary" id="pegueAll">📋 Copiar os 18 prompts</button>
+<button class="btn" id="pegueDl">⬇️ Baixar SKILL.md</button>
+<a class="btn" href="https://www.senyo-labs.xyz/motion-studio#clips" target="_blank" rel="noopener">▶ Vídeos originais (Senyo Labs)</a>
+<a class="btn" href="#bibliotecas">🎬 Vídeo de cada ferramenta</a>
+</div>
+<p class="credit" style="margin-top:14px">Créditos e licença: a skill original do Motion Studio é da <a href="https://www.senyo-labs.xyz/motion-studio" target="_blank" rel="noopener">Senyo Labs</a>, declarada sob licença MIT; a versão desta página é escrita pela dupla no mesmo espírito, com crédito. Vídeos e prompts de terceiros ficam na fonte original, com crédito visível aos autores — aqui você pega os nossos prompts e o caminho para os vídeos.</p>
+</div></div></section>
+
 <section id="videos" style="padding-top:10px"><div class="wrap"><div class="label"><b>VÍDEOS EXPLICANDO</b> · FONTE ORIGINAL CREDITADA</div>
 <div class="featurevid"><a class="vid" href="https://www.senyo-labs.xyz/motion-studio#clips" target="_blank" rel="noopener" aria-label="Assistir aos 18 clipes originais no Motion Studio da Senyo Labs"><span class="play"><span>▶</span></span><span class="vlabel">▶ Assistir aos 18 clipes originais — Motion Studio</span></a>
 <div><h2>Veja o movimento<br><em>acontecendo</em>.</h2>
@@ -131,6 +145,9 @@ document.getElementById('mClose').onclick=()=>modal.close();
 document.getElementById('copySkill').onclick=()=>copyText(SKILL,'Skill do Bug copiada! ✅');
 document.getElementById('dlSkill').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([SKILL],{type:'text/markdown'}));a.download='SKILL.md';a.click()};
 const ALL=LIBS.map((l,i)=>'## '+(i+1)+'. '+l.name+'\n\n'+l.prompt).join('\n\n---\n\n');
+document.getElementById('pegueSkill').onclick=()=>copyText(SKILL,'Skill do Bug copiada! ✅');
+document.getElementById('pegueAll').onclick=()=>copyText(ALL,'18 prompts copiados, cúmplice! ✅');
+document.getElementById('pegueDl').onclick=()=>document.getElementById('dlSkill').click();
 document.getElementById('copyAll').onclick=()=>copyText(ALL,'18 prompts copiados, cúmplice! ✅');
 document.getElementById('copyAll2').onclick=()=>copyText(ALL,'18 prompts copiados, cúmplice! ✅');
 const LT=["LYGIA tempera a imagem: cor, ruído e distorção.","Three.js cria o mundo 3D onde a cena acontece.","GSAP move cada elemento com precisão de cinema.","HyperFrames transforma a página em vídeo para postar.","Tone.js faz a música em código, no ritmo da cena."];
