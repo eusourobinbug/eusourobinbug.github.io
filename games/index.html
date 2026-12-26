@@ -19,7 +19,52 @@ header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(7,9,15,.9);backd
 .showcase{display:grid;grid-template-columns:1fr 1fr;gap:16px}.show{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px}.show h3{font-family:var(--display);font-size:24px;margin:8px 0}.show p{color:var(--muted)}.show .embed{margin:14px 0;border-radius:16px;overflow:hidden;background:#05070c;min-height:180px;display:grid;place-items:center}.show blockquote{margin:0!important;width:100%!important;min-width:0!important}
 footer{border-top:1px solid var(--line);padding:30px 18px;color:var(--muted);text-align:center}#toast{position:fixed;left:50%;top:82px;transform:translate(-50%,-16px);z-index:80;background:var(--ok);color:#04150b;font-weight:800;border-radius:999px;padding:11px 18px;opacity:0;pointer-events:none;transition:.25s}#toast.show{opacity:1;transform:translate(-50%,0)}#sideToggle{display:none}
 @media(max-width:920px){nav.top a:not(.on){display:none}.layout{grid-template-columns:1fr;padding-top:84px}#sideToggle{display:block;position:fixed;left:14px;bottom:16px;z-index:60;background:var(--red);color:#fff;border:0;border-radius:999px;padding:13px 18px;font-weight:800;box-shadow:0 14px 34px rgba(0,0,0,.45)}.sidebar{position:fixed;left:12px;right:12px;bottom:70px;top:auto;z-index:59;max-height:68vh;display:none}.sidebar.open{display:block}.steps,.showcase{grid-template-columns:1fr}.hero{padding:24px}}
-</style></head><body>
+</style>
+
+<style id="rb-unified-nav-css">/* Navegação única Robin Bug — auditoria UX 25/12/2026: voltar sempre visível, menu fácil de achar */
+:root{--rb-nav-h:58px}
+html{scroll-padding-top:calc(var(--rb-nav-h) + 84px)}
+body{font-size:16px}
+[id]{scroll-margin-top:calc(var(--rb-nav-h) + 84px)}
+#rbNav{position:fixed;top:0;left:0;right:0;height:var(--rb-nav-h);z-index:150;display:flex;align-items:stretch;gap:4px;padding:6px 10px;background:#0b101c;border-bottom:2px solid #3aa8ff;box-shadow:0 8px 28px rgba(0,0,0,.45);font-family:Inter,system-ui,sans-serif}
+#rbNav a,#rbNav button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:46px;padding:4px 6px;border-radius:12px;border:1px solid transparent;background:transparent;color:#dbe7f7;text-decoration:none;font:600 13px/1.15 Inter,system-ui,sans-serif;cursor:pointer;text-align:center}
+#rbNav .ic{font-size:19px;line-height:1}
+#rbNav a:hover,#rbNav button:hover{background:#182238;border-color:#2b3a58;color:#fff}
+#rbNav a[aria-current="page"]{background:#ff2e45;color:#fff;border-color:#ff8091}
+#rbNav .rb-back{background:#182238;border-color:#3aa8ff;color:#fff}
+#rbNav :focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+#rbWhere{display:none;align-items:center;padding:0 10px;color:#9aa7bd;font:600 13px Inter,system-ui,sans-serif;white-space:nowrap}
+#rbWhere b{color:#fff}
+@media(min-width:921px){body{padding-top:var(--rb-nav-h)!important}header{top:var(--rb-nav-h)!important}#rbWhere{display:flex}#rbNav a,#rbNav button{flex:0 1 132px;flex-direction:row;gap:7px;font-size:14px}#rbNav .rb-spacer{flex:1}}
+@media(max-width:920px){
+ #rbNav{top:auto;bottom:0;height:calc(66px + env(safe-area-inset-bottom));padding:5px 4px calc(5px + env(safe-area-inset-bottom));border-bottom:0;border-top:2px solid #3aa8ff}
+ #rbNav a,#rbNav button{font-size:11.5px;padding:3px 1px}
+ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+ header nav.top,header nav{display:none!important}
+ #sideToggle,#rbMenuBtn{display:none!important}
+ #guide{bottom:calc(84px + env(safe-area-inset-bottom))!important;right:10px!important}
+ .sidebar,#rbSidebar{z-index:145!important}
+ .sidebar{top:auto!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;max-height:72vh!important}
+}
+#rbOverlay{position:fixed;inset:0;background:rgba(2,3,6,.62);z-index:140;display:none}
+#rbOverlay.on{display:block}
+.rb-side-close{position:sticky;top:0;float:right;z-index:2;width:44px;height:44px;border-radius:12px;border:1px solid #3aa8ff;background:#182238;color:#fff;font-size:20px;cursor:pointer}
+.rb-side-home{display:flex;align-items:center;min-height:48px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#ff2e45;color:#fff!important;font-weight:800;text-decoration:none}
+@media(prefers-reduced-motion:reduce){#rbNav *{transition:none!important}}
+</style>
+</head><body>
+<nav id="rbNav" aria-label="Navegação principal do site">
+ <a class="rb-back" href="../" data-rb-back aria-label="Voltar para a página anterior"><span class="ic" aria-hidden="true">←</span><span>Voltar</span></a>
+ <button type="button" id="rbNavMenu" aria-expanded="false" aria-label="Abrir categorias"><span class="ic" aria-hidden="true">☰</span><span>Categorias</span></button>
+ <span id="rbWhere">Você está em:&nbsp;<b>Games</b></span><span class="rb-spacer"></span>
+ <a href="../"><span class="ic" aria-hidden="true">🏠</span><span>Início</span></a>
+ <a href="../games/" aria-current="page"><span class="ic" aria-hidden="true">🎮</span><span>Games</span></a>
+ <a href="../motion/"><span class="ic" aria-hidden="true">🎬</span><span>Movimento</span></a>
+ <a href="../links/"><span class="ic" aria-hidden="true">🔗</span><span>Apps e links</span></a>
+</nav>
+<div id="rbOverlay" aria-hidden="true"></div>
+
+
 <header><div class="hbar"><img src="../img/robin-avatar.png" alt="Robin Bug"><b>Robin<span>Bug</span> · Games</b><nav class="top"><a href="../">Início</a><a href="../motion/">🎬 Movimento</a><a class="on" href="./">🎮 Games</a><a href="../links/#pegue">🎁 Pegue grátis</a></nav></div></header>
 <button id="sideToggle" aria-expanded="false">☰ Categorias</button>
 <div class="layout"><aside class="sidebar" id="sidebar"><h2>🎮 Games</h2><p class="sub">Toque numa categoria: a página rola até o script pronto para copiar.</p><input id="buscaGames" type="search" placeholder="🔎 Buscar script: chefão, save, carro…" aria-label="Buscar script" style="width:100%;margin:10px 0;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:inherit;font:inherit"><a class="btn red" href="#vitrine" style="width:100%">▶ Ver os exemplos</a><h3>🧭 Guia completo por gênero</h3>
@@ -551,4 +596,33 @@ document.querySelectorAll('.card').forEach(c=>obs.observe(c));
 inp.addEventListener('input',function(){var q=inp.value.trim().toLowerCase();
 document.querySelectorAll('.side-link').forEach(function(a){a.style.display=(!q||a.textContent.toLowerCase().includes(q))?'':'none';});
 document.querySelectorAll('article.card').forEach(function(c){c.style.display=(!q||c.textContent.toLowerCase().includes(q))?'':'none';});});})();
-</script></body></html>
+</script>
+
+<script id="rb-unified-nav-js">
+(function(){
+ var home="../";
+ var back=document.querySelector("[data-rb-back]");
+ back.addEventListener("click",function(e){try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch(_){}});
+ var side=document.getElementById("rbSidebar")||document.getElementById("sidebar");
+ var btn=document.getElementById("rbNavMenu"),ov=document.getElementById("rbOverlay");
+ function isOpen(){return side&&(side.classList.contains("open")||document.body.classList.contains("side-open")||getComputedStyle(side).display!=="none"&&innerWidth<=860&&side.dataset.rbOpen==="1");}
+ function setOpen(open){
+   if(!side){var pn=document.getElementById("rbMenuPanel");if(!pn){pn=document.createElement("div");pn.id="rbMenuPanel";pn.setAttribute("role","menu");pn.innerHTML='<a href="#aplicativos">💻 Aplicativos grátis</a><a href="#pegue">🎁 Pegue grátis</a><a href="../games/">🎮 Games</a><a href="../motion/">🎬 Movimento</a><a href="../">← Voltar ao início</a>';pn.style.cssText="position:fixed;left:12px;right:12px;bottom:84px;z-index:145;background:#0e131e;border:1px solid #3aa8ff;border-radius:18px;padding:12px;display:grid;gap:8px;box-shadow:0 24px 60px rgba(0,0,0,.55)";pn.querySelectorAll("a").forEach(function(x){x.style.cssText="display:flex;align-items:center;min-height:50px;padding:10px 12px;border-radius:12px;background:#182238;color:#fff;text-decoration:none;font-weight:700"});document.body.appendChild(pn);pn.addEventListener("click",function(){pn.style.display="none";ov.classList.remove("on");btn.setAttribute("aria-expanded","false");});}pn.style.display=open?"grid":"none";btn.setAttribute("aria-expanded",open);ov.classList.toggle("on",open);return;}
+   if(innerWidth>1100){side.scrollIntoView({behavior:"smooth",block:"start"});side.setAttribute("tabindex","-1");side.focus({preventScroll:true});return;}
+   var t=document.getElementById("sideToggle");
+   if(t&&side.id==="sidebar"){if((side.dataset.rbOpen==="1")!==open)t.click();}
+   else side.classList.toggle("open",open);
+   side.dataset.rbOpen=open?"1":"0";btn.setAttribute("aria-expanded",open);ov.classList.toggle("on",open);
+ }
+ btn.addEventListener("click",function(){var pn=document.getElementById("rbMenuPanel");setOpen(side?side.dataset.rbOpen!=="1":!(pn&&pn.style.display==="grid"));});
+ ov.addEventListener("click",function(){setOpen(false);});
+ addEventListener("keydown",function(e){if(e.key==="Escape")setOpen(false);});
+ if(side){
+   var close=document.createElement("button");close.className="rb-side-close";close.type="button";close.textContent="✕";close.setAttribute("aria-label","Fechar menu");
+   close.addEventListener("click",function(){setOpen(false);btn.focus();});side.prepend(close);
+   var a=document.createElement("a");a.className="rb-side-home";a.href=home;a.textContent="← Voltar ao início";side.prepend(a);
+   side.addEventListener("click",function(e){if(e.target.closest("a")&&innerWidth<=1100)setTimeout(function(){setOpen(false);},60);});
+ }
+})();
+</script>
+</body></html>

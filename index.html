@@ -497,8 +497,53 @@ body.bugged main{filter:hue-rotate(180deg) saturate(1.4)}
 @keyframes rbFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media(min-width:900px){#vitrineApps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+
+
+<style id="rb-unified-nav-css">/* Navegação única Robin Bug — auditoria UX 25/12/2026: voltar sempre visível, menu fácil de achar */
+:root{--rb-nav-h:58px}
+html{scroll-padding-top:calc(var(--rb-nav-h) + 84px)}
+body{font-size:16px}
+[id]{scroll-margin-top:calc(var(--rb-nav-h) + 84px)}
+#rbNav{position:fixed;top:0;left:0;right:0;height:var(--rb-nav-h);z-index:150;display:flex;align-items:stretch;gap:4px;padding:6px 10px;background:#0b101c;border-bottom:2px solid #3aa8ff;box-shadow:0 8px 28px rgba(0,0,0,.45);font-family:Inter,system-ui,sans-serif}
+#rbNav a,#rbNav button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:46px;padding:4px 6px;border-radius:12px;border:1px solid transparent;background:transparent;color:#dbe7f7;text-decoration:none;font:600 13px/1.15 Inter,system-ui,sans-serif;cursor:pointer;text-align:center}
+#rbNav .ic{font-size:19px;line-height:1}
+#rbNav a:hover,#rbNav button:hover{background:#182238;border-color:#2b3a58;color:#fff}
+#rbNav a[aria-current="page"]{background:#ff2e45;color:#fff;border-color:#ff8091}
+#rbNav .rb-back{background:#182238;border-color:#3aa8ff;color:#fff}
+#rbNav :focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+#rbWhere{display:none;align-items:center;padding:0 10px;color:#9aa7bd;font:600 13px Inter,system-ui,sans-serif;white-space:nowrap}
+#rbWhere b{color:#fff}
+@media(min-width:921px){body{padding-top:var(--rb-nav-h)!important}header{top:var(--rb-nav-h)!important}#rbWhere{display:flex}#rbNav a,#rbNav button{flex:0 1 132px;flex-direction:row;gap:7px;font-size:14px}#rbNav .rb-spacer{flex:1}}
+@media(max-width:920px){
+ #rbNav{top:auto;bottom:0;height:calc(66px + env(safe-area-inset-bottom));padding:5px 4px calc(5px + env(safe-area-inset-bottom));border-bottom:0;border-top:2px solid #3aa8ff}
+ #rbNav a,#rbNav button{font-size:11.5px;padding:3px 1px}
+ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+ header nav.top,header nav{display:none!important}
+ #sideToggle,#rbMenuBtn{display:none!important}
+ #guide{bottom:calc(84px + env(safe-area-inset-bottom))!important;right:10px!important}
+ .sidebar,#rbSidebar{z-index:145!important}
+ .sidebar{top:auto!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;max-height:72vh!important}
+}
+#rbOverlay{position:fixed;inset:0;background:rgba(2,3,6,.62);z-index:140;display:none}
+#rbOverlay.on{display:block}
+.rb-side-close{position:sticky;top:0;float:right;z-index:2;width:44px;height:44px;border-radius:12px;border:1px solid #3aa8ff;background:#182238;color:#fff;font-size:20px;cursor:pointer}
+.rb-side-home{display:flex;align-items:center;min-height:48px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#ff2e45;color:#fff!important;font-weight:800;text-decoration:none}
+@media(prefers-reduced-motion:reduce){#rbNav *{transition:none!important}}
+</style>
 </head>
 <body class="booting">
+<nav id="rbNav" aria-label="Navegação principal do site">
+ <a class="rb-back" href="./" data-rb-back aria-label="Voltar para a página anterior"><span class="ic" aria-hidden="true">←</span><span>Voltar</span></a>
+ <button type="button" id="rbNavMenu" aria-expanded="false" aria-label="Abrir menu"><span class="ic" aria-hidden="true">☰</span><span>Menu</span></button>
+ <span id="rbWhere">Você está em:&nbsp;<b>Início</b></span><span class="rb-spacer"></span>
+ <a href="./" aria-current="page"><span class="ic" aria-hidden="true">🏠</span><span>Início</span></a>
+ <a href="games/"><span class="ic" aria-hidden="true">🎮</span><span>Games</span></a>
+ <a href="motion/"><span class="ic" aria-hidden="true">🎬</span><span>Movimento</span></a>
+ <a href="links/"><span class="ic" aria-hidden="true">🔗</span><span>Apps e links</span></a>
+</nav>
+<div id="rbOverlay" aria-hidden="true"></div>
+
+
 
 <!-- ============ BOOT ============ -->
 <div id="boot" role="dialog" aria-label="Abertura">
@@ -611,12 +656,12 @@ body.bugged main{filter:hue-rotate(180deg) saturate(1.4)}
     <div class="stage" id="stage">
       <div class="holo" id="holo">
         <div class="frame">
-          <img src="img/dupla-criando.webp" alt="Robin Bug digitando no notebook enquanto o Bugzinho aponta para um holograma de aplicativo" fetchpriority="high">
+          <img loading="lazy" decoding="async" src="img/dupla-criando.webp" alt="Robin Bug digitando no notebook enquanto o Bugzinho aponta para um holograma de aplicativo" fetchpriority="high">
         </div>
         <div class="shine"></div>
         <div class="rec">AO VIVO DA TOCA</div>
-        <div class="chip c1"><span class="ic"><img src="img/emoji/r-programando.png" alt="" onerror="this.replaceWith('🎭')"></span><div>App novo saindo<small>Robin Bug · agora</small></div></div>
-        <div class="chip c2"><span class="ic"><img src="img/emoji/bz-acenando.png" alt="" onerror="this.replaceWith('🤖')"></span><div>Vem que eu te mostro!<small>Bugzinho · tutorial</small></div></div>
+        <div class="chip c1"><span class="ic"><img loading="lazy" decoding="async" src="img/emoji/r-programando.png" alt="" onerror="this.replaceWith('🎭')"></span><div>App novo saindo<small>Robin Bug · agora</small></div></div>
+        <div class="chip c2"><span class="ic"><img loading="lazy" decoding="async" src="img/emoji/bz-acenando.png" alt="" onerror="this.replaceWith('🤖')"></span><div>Vem que eu te mostro!<small>Bugzinho · tutorial</small></div></div>
         <div class="chip c3"><div><small>Preço do app</small><span class="v">R$ 0,00</span></div></div>
       </div>
     </div>
@@ -710,7 +755,7 @@ body.bugged main{filter:hue-rotate(180deg) saturate(1.4)}
       <div class="card3d robin rv" id="cRobin">
         <div class="char">
           <div class="face front">
-            <div class="pic"><span class="id">#001 · O CRIADOR</span><img src="img/robin-avatar.png" alt="Retrato do Robin Bug: capuz preto com costuras vermelhas e rosto de LED com olhos azuis e sorriso vermelho"></div>
+            <div class="pic"><span class="id">#001 · O CRIADOR</span><img loading="lazy" decoding="async" src="img/robin-avatar.png" alt="Retrato do Robin Bug: capuz preto com costuras vermelhas e rosto de LED com olhos azuis e sorriso vermelho"></div>
             <div class="body">
               <div class="chips"><span class="badge r dot">Inventor anônimo</span><span class="badge w">Um pouco teatral</span></div>
               <h3>Robin <span>Bug</span></h3>
@@ -745,7 +790,7 @@ body.bugged main{filter:hue-rotate(180deg) saturate(1.4)}
       <div class="card3d bugz rv" id="cBugz">
         <div class="char">
           <div class="face front">
-            <div class="pic"><span class="id">#002 · O EXPLICADOR</span><img src="img/dupla-toca-aqui.webp" alt="Bugzinho, pequeno robô prateado com tela preta, olhos azuis em pixels e anteninha, comemorando"></div>
+            <div class="pic"><span class="id">#002 · O EXPLICADOR</span><img loading="lazy" decoding="async" src="img/dupla-toca-aqui.webp" alt="Bugzinho, pequeno robô prateado com tela preta, olhos azuis em pixels e anteninha, comemorando"></div>
             <div class="body">
               <div class="chips"><span class="badge b dot">Aprendiz curioso</span><span class="badge g">Explicador oficial</span></div>
               <h3>Bug<span>zinho</span></h3>
@@ -1004,7 +1049,7 @@ body.bugged main{filter:hue-rotate(180deg) saturate(1.4)}
 <div id="guide" class="hide" aria-live="polite">
   <div class="say" id="gSay"><b>Bugzinho</b><span id="gTxt">Oi! Eu sou o Bugzinho.</span></div>
   <button class="bot" id="gBot" aria-label="Bugzinho: clique para outra dica">
-    <img id="gImg" alt="">
+    <img loading="lazy" decoding="async" id="gImg" alt="">
     <svg viewBox="0 0 100 116" aria-hidden="true">
       <defs>
         <linearGradient id="gHead" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fa"/><stop offset=".6" stop-color="#c5ccd8"/><stop offset="1" stop-color="#8a93a5"/></linearGradient>
@@ -1032,7 +1077,7 @@ body.bugged main{filter:hue-rotate(180deg) saturate(1.4)}
   </button>
 </div>
 
-<div id="lb" role="dialog" aria-label="Imagem ampliada"><div><img id="lbImg" alt=""><p id="lbCap"></p></div></div>
+<div id="lb" role="dialog" aria-label="Imagem ampliada"><div><img loading="lazy" decoding="async" id="lbImg" alt=""><p id="lbCap"></p></div></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div class="toast" id="toast" role="status"></div>
 
@@ -1067,7 +1112,7 @@ function endBoot(){$("#boot").classList.add("done");document.body.classList.remo
 $("#skip").onclick=endBoot;
 if(reduce||ss.get("rb-boot")){$("#boot").remove();document.body.classList.remove("booting");setTimeout(()=>guideShow(),1200)}
 else{let i=0;(function nx(){if(!document.getElementById("boot")||$("#boot").classList.contains("done"))return;
-  if(i<BOOT.length){const [c,h]=BOOT[i];const d=document.createElement("div");d.className="ln "+c;d.innerHTML=h;$("#bootLog").appendChild(d);i++;$("#bootBar").style.width=(i/BOOT.length*100)+"%";setTimeout(nx,i===BOOT.length?650:330)}
+  if(i<BOOT.length){const [c,h]=BOOT[i];const d=document.createElement("div");d.className="ln "+c;d.innerHTML=h;$("#bootLog").appendChild(d);i++;$("#bootBar").style.width=(i/BOOT.length*100)+"%";setTimeout(nx,i===BOOT.length?300:140)}
   else endBoot()})()}
 
 /* ---------- Tema ---------- */
@@ -1144,7 +1189,7 @@ const SCENES=[
 ];
 let sceneTimer=[];
 function bubble(w,inner){const m=document.createElement("div");m.className="msg "+w;
-  m.innerHTML=AV[w]?`<div class="av"><img src="${AV[w][0]}" alt=""></div>${inner}`:inner;return m}
+  m.innerHTML=AV[w]?`<div class="av"><img loading="lazy" decoding="async" src="${AV[w][0]}" alt=""></div>${inner}`:inner;return m}
 function playScene(i){
   sceneTimer.forEach(clearTimeout);sceneTimer=[];
   $$(".scene").forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-pressed",k===i)});
@@ -1157,7 +1202,7 @@ function playScene(i){
     t+=reduce?0:(AV[w]?900:1100);
   });
   const [sw,sn]=STK_END[i];
-  sceneTimer.push(setTimeout(()=>{const m=bubble(sw,`<div class="bub"><img src="${emo(sw==="b"?"bz":"r",sn)}" alt="figurinha"></div>`);m.classList.add("stick");
+  sceneTimer.push(setTimeout(()=>{const m=bubble(sw,`<div class="bub"><img loading="lazy" decoding="async" src="${emo(sw==="b"?"bz":"r",sn)}" alt="figurinha"></div>`);m.classList.add("stick");
     m.querySelector(".bub img").onerror=()=>m.remove();chat.appendChild(m)},t+300));
 }
 $("#scenes").innerHTML=SCENES.map(s=>`<button class="scene" aria-pressed="false"><b>${s.t}</b><small>${s.d}</small></button>`).join("");
@@ -1273,7 +1318,7 @@ let stkSet="r";
 function renderStk(){const box=$("#stickers");box.innerHTML="";
   EMO[stkSet].forEach(([n,l])=>{const b=document.createElement("button");b.className="stk "+stkSet;b.innerHTML=`<img src="${emo(stkSet,n)}" alt="${l}" loading="lazy"><span>${l}</span>`;
     b.querySelector("img").onerror=()=>b.remove();
-    b.onclick=()=>{$("#stkStage").innerHTML=`<img src="${emo(stkSet,n)}" alt=""><div><b>${l}</b><small>${REACT[stkSet]} · ${stkSet}-${n}</small></div>`;
+    b.onclick=()=>{$("#stkStage").innerHTML=`<img loading="lazy" decoding="async" src="${emo(stkSet,n)}" alt=""><div><b>${l}</b><small>${REACT[stkSet]} · ${stkSet}-${n}</small></div>`;
       if(stkSet==="bz")guideSay("Esse sou eu! "+l+". 😄","star")};
     box.appendChild(b)})}
 $$("[data-set]").forEach(b=>b.onclick=()=>{stkSet=b.dataset.set;$$("[data-set]").forEach(x=>{const on=x===b;x.classList.toggle("on",on);x.setAttribute("aria-selected",on)});renderStk()});
@@ -1299,6 +1344,35 @@ addEventListener("keydown",e=>{if(e.target.matches("input,textarea"))return;buf=
   else if(buf.endsWith("bug"))bugOut("Você digitou B-U-G. O Robin ficou orgulhoso. 🎭")});
 console.log("%c🎭 Robin Bug %c— achou o console? Então você é cúmplice.\n%c🤖 Bugzinho: digita “bug” ou “bugzinho” na página, ou clica 5x no logo. Vem que eu te mostro!",
  "color:#ff2e45;font:700 16px sans-serif","color:#eaf0fa;font:14px sans-serif","color:#3aa8ff;font:13px sans-serif");
+</script>
+
+
+<script id="rb-unified-nav-js">
+(function(){
+ var home="./";
+ var back=document.querySelector("[data-rb-back]");
+ back.addEventListener("click",function(e){try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch(_){}});
+ var side=document.getElementById("rbSidebar")||document.getElementById("sidebar");
+ var btn=document.getElementById("rbNavMenu"),ov=document.getElementById("rbOverlay");
+ function isOpen(){return side&&(side.classList.contains("open")||document.body.classList.contains("side-open")||getComputedStyle(side).display!=="none"&&innerWidth<=860&&side.dataset.rbOpen==="1");}
+ function setOpen(open){
+   if(!side){var pn=document.getElementById("rbMenuPanel");if(!pn){pn=document.createElement("div");pn.id="rbMenuPanel";pn.setAttribute("role","menu");pn.innerHTML='<a href="#aplicativos">💻 Aplicativos grátis</a><a href="#pegue">🎁 Pegue grátis</a><a href="../games/">🎮 Games</a><a href="../motion/">🎬 Movimento</a><a href="../">← Voltar ao início</a>';pn.style.cssText="position:fixed;left:12px;right:12px;bottom:84px;z-index:145;background:#0e131e;border:1px solid #3aa8ff;border-radius:18px;padding:12px;display:grid;gap:8px;box-shadow:0 24px 60px rgba(0,0,0,.55)";pn.querySelectorAll("a").forEach(function(x){x.style.cssText="display:flex;align-items:center;min-height:50px;padding:10px 12px;border-radius:12px;background:#182238;color:#fff;text-decoration:none;font-weight:700"});document.body.appendChild(pn);pn.addEventListener("click",function(){pn.style.display="none";ov.classList.remove("on");btn.setAttribute("aria-expanded","false");});}pn.style.display=open?"grid":"none";btn.setAttribute("aria-expanded",open);ov.classList.toggle("on",open);return;}
+   if(innerWidth>1100){side.scrollIntoView({behavior:"smooth",block:"start"});side.setAttribute("tabindex","-1");side.focus({preventScroll:true});return;}
+   var t=document.getElementById("sideToggle");
+   if(t&&side.id==="sidebar"){if((side.dataset.rbOpen==="1")!==open)t.click();}
+   else side.classList.toggle("open",open);
+   side.dataset.rbOpen=open?"1":"0";btn.setAttribute("aria-expanded",open);ov.classList.toggle("on",open);
+ }
+ btn.addEventListener("click",function(){var pn=document.getElementById("rbMenuPanel");setOpen(side?side.dataset.rbOpen!=="1":!(pn&&pn.style.display==="grid"));});
+ ov.addEventListener("click",function(){setOpen(false);});
+ addEventListener("keydown",function(e){if(e.key==="Escape")setOpen(false);});
+ if(side){
+   var close=document.createElement("button");close.className="rb-side-close";close.type="button";close.textContent="✕";close.setAttribute("aria-label","Fechar menu");
+   close.addEventListener("click",function(){setOpen(false);btn.focus();});side.prepend(close);
+   var a=document.createElement("a");a.className="rb-side-home";a.href=home;a.textContent="← Voltar ao início";side.prepend(a);
+   side.addEventListener("click",function(e){if(e.target.closest("a")&&innerWidth<=1100)setTimeout(function(){setOpen(false);},60);});
+ }
+})();
 </script>
 </body>
 </html>

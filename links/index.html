@@ -132,8 +132,53 @@ footer .plan em{font-style:normal;color:var(--red)}
 @media (max-width:520px){#guide .say{max-width:195px;font-size:12.5px}#guide .bot{width:66px;height:76px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+
+
+<style id="rb-unified-nav-css">/* Navegação única Robin Bug — auditoria UX 25/12/2026: voltar sempre visível, menu fácil de achar */
+:root{--rb-nav-h:58px}
+html{scroll-padding-top:calc(var(--rb-nav-h) + 84px)}
+body{font-size:16px}
+[id]{scroll-margin-top:calc(var(--rb-nav-h) + 84px)}
+#rbNav{position:fixed;top:0;left:0;right:0;height:var(--rb-nav-h);z-index:150;display:flex;align-items:stretch;gap:4px;padding:6px 10px;background:#0b101c;border-bottom:2px solid #3aa8ff;box-shadow:0 8px 28px rgba(0,0,0,.45);font-family:Inter,system-ui,sans-serif}
+#rbNav a,#rbNav button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:46px;padding:4px 6px;border-radius:12px;border:1px solid transparent;background:transparent;color:#dbe7f7;text-decoration:none;font:600 13px/1.15 Inter,system-ui,sans-serif;cursor:pointer;text-align:center}
+#rbNav .ic{font-size:19px;line-height:1}
+#rbNav a:hover,#rbNav button:hover{background:#182238;border-color:#2b3a58;color:#fff}
+#rbNav a[aria-current="page"]{background:#ff2e45;color:#fff;border-color:#ff8091}
+#rbNav .rb-back{background:#182238;border-color:#3aa8ff;color:#fff}
+#rbNav :focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+#rbWhere{display:none;align-items:center;padding:0 10px;color:#9aa7bd;font:600 13px Inter,system-ui,sans-serif;white-space:nowrap}
+#rbWhere b{color:#fff}
+@media(min-width:921px){body{padding-top:var(--rb-nav-h)!important}header{top:var(--rb-nav-h)!important}#rbWhere{display:flex}#rbNav a,#rbNav button{flex:0 1 132px;flex-direction:row;gap:7px;font-size:14px}#rbNav .rb-spacer{flex:1}}
+@media(max-width:920px){
+ #rbNav{top:auto;bottom:0;height:calc(66px + env(safe-area-inset-bottom));padding:5px 4px calc(5px + env(safe-area-inset-bottom));border-bottom:0;border-top:2px solid #3aa8ff}
+ #rbNav a,#rbNav button{font-size:11.5px;padding:3px 1px}
+ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+ header nav.top,header nav{display:none!important}
+ #sideToggle,#rbMenuBtn{display:none!important}
+ #guide{bottom:calc(84px + env(safe-area-inset-bottom))!important;right:10px!important}
+ .sidebar,#rbSidebar{z-index:145!important}
+ .sidebar{top:auto!important;bottom:calc(76px + env(safe-area-inset-bottom))!important;max-height:72vh!important}
+}
+#rbOverlay{position:fixed;inset:0;background:rgba(2,3,6,.62);z-index:140;display:none}
+#rbOverlay.on{display:block}
+.rb-side-close{position:sticky;top:0;float:right;z-index:2;width:44px;height:44px;border-radius:12px;border:1px solid #3aa8ff;background:#182238;color:#fff;font-size:20px;cursor:pointer}
+.rb-side-home{display:flex;align-items:center;min-height:48px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#ff2e45;color:#fff!important;font-weight:800;text-decoration:none}
+@media(prefers-reduced-motion:reduce){#rbNav *{transition:none!important}}
+</style>
 </head>
 <body>
+<nav id="rbNav" aria-label="Navegação principal do site">
+ <a class="rb-back" href="../" data-rb-back aria-label="Voltar para a página anterior"><span class="ic" aria-hidden="true">←</span><span>Voltar</span></a>
+ <button type="button" id="rbNavMenu" aria-expanded="false" aria-label="Abrir menu"><span class="ic" aria-hidden="true">☰</span><span>Menu</span></button>
+ <span id="rbWhere">Você está em:&nbsp;<b>Apps e links</b></span><span class="rb-spacer"></span>
+ <a href="../"><span class="ic" aria-hidden="true">🏠</span><span>Início</span></a>
+ <a href="../games/"><span class="ic" aria-hidden="true">🎮</span><span>Games</span></a>
+ <a href="../motion/"><span class="ic" aria-hidden="true">🎬</span><span>Movimento</span></a>
+ <a href="../links/" aria-current="page"><span class="ic" aria-hidden="true">🔗</span><span>Apps e links</span></a>
+</nav>
+<div id="rbOverlay" aria-hidden="true"></div>
+
+
 <div class="bg-grid" aria-hidden="true"></div>
 
 <header>
@@ -158,7 +203,7 @@ footer .plan em{font-style:normal;color:var(--red)}
       </div>
       <div class="stage">
         <div class="frame">
-          <img src="https://eusourobinbug.github.io/img/dupla-cria-explica.webp" alt="Robin Bug no notebook e Bugzinho apontando para um painel de três passos, com a frase: O Bug cria. O Bugzinho explica." fetchpriority="high">
+          <img loading="lazy" decoding="async" src="https://eusourobinbug.github.io/img/dupla-cria-explica.webp" alt="Robin Bug no notebook e Bugzinho apontando para um painel de três passos, com a frase: O Bug cria. O Bugzinho explica." fetchpriority="high">
           <div class="rec">AO VIVO DA TOCA</div>
         </div>
         <div class="chip c1"><div><small>Preço de todos os apps</small><span class="v">R$ 0,00</span></div></div>
@@ -195,7 +240,7 @@ footer .plan em{font-style:normal;color:var(--red)}
             <a class="btn red" data-tip="Download do BugCesta: na página que abrir, baixe a versão 1.0.0. É grátis, sem pegadinha! ⬇️" href="https://github.com/eusourobinbug/bugcesta/releases/tag/v1.0.0">⬇️ Baixar o BugCesta</a>
           </div>
           <div class="tip">
-            <span class="face"><img src="https://eusourobinbug.github.io/img/dupla-toca-aqui.webp" alt=""></span>
+            <span class="face"><img loading="lazy" decoding="async" src="https://eusourobinbug.github.io/img/dupla-toca-aqui.webp" alt=""></span>
             <p><b>Bugzinho explica:</b> quer só testar? Toque em <b>“Usar online”</b>. Quer guardar no celular ou computador? Toque em <b>“Baixar”</b>. Nos dois casos: R$ 0,00.</p>
           </div>
         </article>
@@ -209,7 +254,7 @@ footer .plan em{font-style:normal;color:var(--red)}
             <a class="btn red" data-tip="Download do Fiozary: na página que abrir, baixe a versão 1.0.0. Suas receitas ficam no seu aparelho! ⬇️" href="https://github.com/eusourobinbug/fiozary/releases/tag/v1.0.0">⬇️ Baixar o Fiozary</a>
           </div>
           <div class="tip">
-            <span class="face"><img src="https://eusourobinbug.github.io/img/dupla-toca-aqui.webp" alt=""></span>
+            <span class="face"><img loading="lazy" decoding="async" src="https://eusourobinbug.github.io/img/dupla-toca-aqui.webp" alt=""></span>
             <p><b>Bugzinho explica:</b> o download é <b>grátis e sem conta</b>. Baixou, guardou: o Fiozary fica seu, com as receitas salvas no seu aparelho.</p>
           </div>
         </article>
@@ -222,7 +267,7 @@ footer .plan em{font-style:normal;color:var(--red)}
             <a class="btn primary" data-tip="BUGjoy: o código já está aberto no GitHub! O instalador vem depois dos testes. 🎮" href="https://github.com/eusourobinbug/bugjoy">🎮 Ver o BUGjoy no GitHub — grátis</a>
           </div>
           <div class="tip">
-            <span class="face"><img src="https://eusourobinbug.github.io/img/dupla-toca-aqui.webp" alt=""></span>
+            <span class="face"><img loading="lazy" decoding="async" src="https://eusourobinbug.github.io/img/dupla-toca-aqui.webp" alt=""></span>
             <p><b>Bugzinho explica:</b> por enquanto dá para <b>ver o código</b> e acompanhar. Quando o instalador estiver testado, o botão de baixar aparece aqui.</p>
           </div>
         </article>
@@ -494,6 +539,35 @@ $$("[data-tip]").forEach(a=>{
   a.addEventListener("mouseenter",show);
   a.addEventListener("focus",show);
 });
+</script>
+
+
+<script id="rb-unified-nav-js">
+(function(){
+ var home="../";
+ var back=document.querySelector("[data-rb-back]");
+ back.addEventListener("click",function(e){try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch(_){}});
+ var side=document.getElementById("rbSidebar")||document.getElementById("sidebar");
+ var btn=document.getElementById("rbNavMenu"),ov=document.getElementById("rbOverlay");
+ function isOpen(){return side&&(side.classList.contains("open")||document.body.classList.contains("side-open")||getComputedStyle(side).display!=="none"&&innerWidth<=860&&side.dataset.rbOpen==="1");}
+ function setOpen(open){
+   if(!side){var pn=document.getElementById("rbMenuPanel");if(!pn){pn=document.createElement("div");pn.id="rbMenuPanel";pn.setAttribute("role","menu");pn.innerHTML='<a href="#aplicativos">💻 Aplicativos grátis</a><a href="#pegue">🎁 Pegue grátis</a><a href="../games/">🎮 Games</a><a href="../motion/">🎬 Movimento</a><a href="../">← Voltar ao início</a>';pn.style.cssText="position:fixed;left:12px;right:12px;bottom:84px;z-index:145;background:#0e131e;border:1px solid #3aa8ff;border-radius:18px;padding:12px;display:grid;gap:8px;box-shadow:0 24px 60px rgba(0,0,0,.55)";pn.querySelectorAll("a").forEach(function(x){x.style.cssText="display:flex;align-items:center;min-height:50px;padding:10px 12px;border-radius:12px;background:#182238;color:#fff;text-decoration:none;font-weight:700"});document.body.appendChild(pn);pn.addEventListener("click",function(){pn.style.display="none";ov.classList.remove("on");btn.setAttribute("aria-expanded","false");});}pn.style.display=open?"grid":"none";btn.setAttribute("aria-expanded",open);ov.classList.toggle("on",open);return;}
+   if(innerWidth>1100){side.scrollIntoView({behavior:"smooth",block:"start"});side.setAttribute("tabindex","-1");side.focus({preventScroll:true});return;}
+   var t=document.getElementById("sideToggle");
+   if(t&&side.id==="sidebar"){if((side.dataset.rbOpen==="1")!==open)t.click();}
+   else side.classList.toggle("open",open);
+   side.dataset.rbOpen=open?"1":"0";btn.setAttribute("aria-expanded",open);ov.classList.toggle("on",open);
+ }
+ btn.addEventListener("click",function(){var pn=document.getElementById("rbMenuPanel");setOpen(side?side.dataset.rbOpen!=="1":!(pn&&pn.style.display==="grid"));});
+ ov.addEventListener("click",function(){setOpen(false);});
+ addEventListener("keydown",function(e){if(e.key==="Escape")setOpen(false);});
+ if(side){
+   var close=document.createElement("button");close.className="rb-side-close";close.type="button";close.textContent="✕";close.setAttribute("aria-label","Fechar menu");
+   close.addEventListener("click",function(){setOpen(false);btn.focus();});side.prepend(close);
+   var a=document.createElement("a");a.className="rb-side-home";a.href=home;a.textContent="← Voltar ao início";side.prepend(a);
+   side.addEventListener("click",function(e){if(e.target.closest("a")&&innerWidth<=1100)setTimeout(function(){setOpen(false);},60);});
+ }
+})();
 </script>
 </body>
 </html>
