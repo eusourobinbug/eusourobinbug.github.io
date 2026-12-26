@@ -184,9 +184,11 @@ body[data-motion-view="garimpo"] [data-motion-cat]:not([data-motion-cat="garimpo
 .motion-home-head .lead{margin-top:8px}
 .motion-badges{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
 .motion-badges span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 11px;font-size:13px;font-weight:700;color:var(--fg)}
-.motion-cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:16px;margin-top:24px}
-.motion-cat-card{display:flex;flex-direction:column;text-align:left;width:100%;min-width:0;padding:0;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:18px;color:var(--fg);cursor:pointer;font:inherit}
-.motion-cat-card:hover,.motion-cat-card:focus-visible{border-color:var(--blue);outline:3px solid rgba(58,168,255,.35);outline-offset:2px}
+.motion-cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px;margin:18px 0}
+.motion-cat-card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--fg);cursor:pointer;font:inherit;min-width:0;overflow-wrap:break-word}
+.motion-cat-card b{display:block;font-size:18px;line-height:1.25;overflow-wrap:break-word}
+.motion-cat-card small{display:block;color:var(--muted);margin-top:4px;overflow-wrap:break-word}
+.motion-cat-card:hover,.motion-cat-card:focus-visible{border-color:var(--red);background:var(--surface2);outline:3px solid rgba(255,46,69,.35);outline-offset:2px}
 .motion-cat-media{display:block;width:100%;aspect-ratio:16/9;background:#04060b;overflow:hidden}
 .motion-cat-media img,.motion-cat-media video{width:100%;height:100%;object-fit:cover;display:block}
 .motion-cat-body{display:flex;flex-direction:column;gap:7px;padding:16px;flex:1}
@@ -204,9 +206,11 @@ body[data-motion-view="garimpo"] [data-motion-cat]:not([data-motion-cat="garimpo
 .motion-subcats{margin:22px 0 4px}
 .motion-subcats h3{font-size:24px;margin-bottom:6px}
 .motion-subcats>p{color:var(--muted)}
-.motion-subcat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin-top:16px}
-.motion-subcat-card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;color:var(--fg);padding:16px;cursor:pointer;font:inherit;min-width:0}
-.motion-subcat-card:hover,.motion-subcat-card:focus-visible{border-color:var(--blue);outline:3px solid rgba(58,168,255,.35);outline-offset:2px}
+.motion-subcat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:12px;margin:18px 0}
+.motion-subcat-card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;color:var(--fg);cursor:pointer;font:inherit;min-width:0;overflow-wrap:break-word}
+.motion-subcat-card b{display:block;font-size:18px;line-height:1.25;overflow-wrap:break-word}
+.motion-subcat-card small{display:block;color:var(--muted);margin-top:4px;overflow-wrap:break-word}
+.motion-subcat-card:hover,.motion-subcat-card:focus-visible{border-color:var(--red);background:var(--surface2);outline:3px solid rgba(255,46,69,.35);outline-offset:2px}
 .motion-subcat-card strong{display:block;font-family:var(--display);font-size:19px;line-height:1.2;overflow-wrap:break-word}
 .motion-subcat-card span{display:block;color:var(--muted);margin-top:6px;overflow-wrap:break-word}
 .motion-subcat-card .motion-cat-count{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
@@ -235,14 +239,7 @@ section[data-motion-subview="show"] .motion-subcat-bar{display:flex}
  .motion-badges{margin:12px 0 0;gap:6px}
  .motion-badges span{font-size:12px;padding:5px 9px}
  .motion-cat-title{font-size:26px;margin:20px 0 0}
- .motion-cat-grid{grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
- .motion-cat-media{aspect-ratio:16/10}
- .motion-cat-body{padding:12px;gap:5px}
- .motion-cat-head{padding-bottom:10px}
- .motion-cat-body strong{font-size:20px}
- .motion-cat-body span:not(.motion-cat-count):not(.motion-cat-go){display:none}
- .motion-cat-body .motion-cat-go{font-size:14px}
- .motion-subcat-grid{grid-template-columns:1fr}
+ .motion-cat-grid,.motion-subcat-grid{grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
  .motion-cat-bar-inner .btn,.motion-subcat-bar .btn{flex:1 1 100%}
 }
 </style>
@@ -276,45 +273,11 @@ section[data-motion-subview="show"] .motion-subcat-bar{display:flex}
 </div></div></div>
 <section id="motion-home" aria-label="Categorias do Estúdio de Movimento"><div class="wrap">
 <div class="motion-home-head">
-<div class="label"><b>ESTÚDIO DE MOVIMENTO DO BUG</b> · AO VIVO DA TOCA 🔴</div>
-<h1>Site parado? Meu plano maligno é ele <em>se mexer</em> — de graça.</h1>
-<p class="lead">Skill, vídeos, ferramentas e prompts de movimento num lugar só, para você não procurar feito louco. <b>Escolha uma categoria: aparece só ela.</b></p>
-<div class="motion-badges"><span>📸 Foto ou vídeo real</span><span>📋 Prompt pronto para copiar</span><span>🎭 Crédito de quem fez</span></div>
+<div class="label"><b>Comece aqui</b></div>
+<h2>🎬 O que o Bug está fazendo aqui</h2>
+<p class="lead">Reunimos skill, vídeos, ferramentas e prompts de movimento num lugar só, para você não procurar feito louco em mil lugares. Escolha uma categoria abaixo: clicou nela, aparece só ela. Clicou numa subcategoria, aparece só ela. Cada cartão dentro da categoria tem foto ou vídeo real, prompt nosso pronto para copiar e crédito de quem fez. <b>Regra permanente: sempre com foto e vídeo reais.</b> Se não conseguirmos ainda, a gente diz que não conseguiu e só publica quando achar ou gerar foto/vídeo — foto sozinha já vale, vídeo é melhor. Nunca cartão só ilustrado.</p>
 </div>
-<h2 class="motion-cat-title">Escolha uma categoria 👇</h2>
-<div class="motion-cat-grid" aria-label="Escolha uma categoria">
-<button type="button" class="motion-cat-card" data-motion-open="comecar">
-<span class="motion-cat-body motion-cat-head"><span class="motion-cat-count">Comece por aqui</span><strong>🚀 Comece aqui</strong></span>
-<span class="motion-cat-media"><img loading="lazy" decoding="async" src="../img/dupla-cria-explica.webp" alt="Robin Bug encapuzado e mascarado com o Bugzinho"></span>
-<span class="motion-cat-body"><span>Pegue a skill e os prompts grátis e veja o passo a passo do Bugzinho.</span><span class="motion-cat-go">Ver só começar →</span></span>
-</button>
-<button type="button" class="motion-cat-card" data-motion-open="videos">
-<span class="motion-cat-body motion-cat-head"><span class="motion-cat-count">Vídeo real · @Avenoxai</span><strong>🎬 Vídeos explicando</strong></span>
-<span class="motion-cat-media"><video src="https://www.senyo-labs.xyz/motion-studio/clips/hole.mp4" poster="https://raw.githubusercontent.com/seeconever/motion-studio/main/assets/cards/hole.webp" muted loop playsinline preload="metadata" aria-label="Vídeo real de @Avenoxai, via Senyo Labs"></video></span>
-<span class="motion-cat-body"><span>Veja o movimento acontecendo aqui na página, com crédito da fonte.</span><span class="motion-cat-go">Ver só vídeos →</span></span>
-</button>
-<button type="button" class="motion-cat-card" data-motion-open="skill">
-<span class="motion-cat-body motion-cat-head"><span class="motion-cat-count">Método em 10 etapas</span><strong>📋 Skill do Bug</strong></span>
-<span class="motion-cat-media"><video src="https://www.senyo-labs.xyz/motion-studio/clips/ticket.mp4" poster="https://raw.githubusercontent.com/seeconever/motion-studio/main/assets/cards/ticket.webp" muted loop playsinline preload="metadata" aria-label="Vídeo real de @atlastwts, via Senyo Labs"></video></span>
-<span class="motion-cat-body"><span>O método completo para copiar, salvar no projeto e usar com qualquer prompt.</span><span class="motion-cat-go">Ver só a skill →</span></span>
-</button>
-<button type="button" class="motion-cat-card" data-motion-open="ferramentas">
-<span class="motion-cat-body motion-cat-head"><span class="motion-cat-count">18 ferramentas</span><strong>🧰 Ferramentas e clipes</strong></span>
-<span class="motion-cat-media"><video src="https://www.senyo-labs.xyz/motion-studio/clips/surf.mp4" poster="https://raw.githubusercontent.com/seeconever/motion-studio/main/assets/cards/surf.webp" muted loop playsinline preload="metadata" aria-label="Vídeo real de @Leo_Elory, via Senyo Labs"></video></span>
-<span class="motion-cat-body"><span>Escolha a subcategoria e veja só as ferramentas dela, com vídeo tocando aqui.</span><span class="motion-cat-go">Ver só ferramentas →</span></span>
-</button>
-<button type="button" class="motion-cat-card" data-motion-open="prompts">
-<span class="motion-cat-body motion-cat-head"><span class="motion-cat-count">18 prompts prontos</span><strong>📝 Prompts prontos</strong></span>
-<span class="motion-cat-media"><video src="https://www.senyo-labs.xyz/motion-studio/clips/wave.mp4" poster="https://raw.githubusercontent.com/seeconever/motion-studio/main/assets/cards/wave.webp" muted loop playsinline preload="metadata" aria-label="Vídeo real de @whothefukboris, via Senyo Labs"></video></span>
-<span class="motion-cat-body"><span>Copie o prompt da subcategoria escolhida e cole na sua IA.</span><span class="motion-cat-go">Ver só prompts →</span></span>
-</button>
-<button type="button" class="motion-cat-card" data-motion-open="garimpo">
-<span class="motion-cat-body motion-cat-head"><span class="motion-cat-count">6 achados novos</span><strong>🔎 Garimpo da semana</strong></span>
-<span class="motion-cat-media"><video src="https://docs.manim.community/en/preview/_manim/SquareToCircle2-5c4f732aad5c48e9.mp4" muted loop playsinline preload="metadata" aria-label="Vídeo real da documentação do Manim Community"></video></span>
-<span class="motion-cat-body"><span>Prompts e skills grátis achados na internet, creditados e mastigadinhos.</span><span class="motion-cat-go">Ver só o garimpo →</span></span>
-</button>
-</div>
-<p class="motion-cat-credit">🎬 Vídeos e fotos reais das fontes, com crédito completo dentro de cada categoria. Link para fora só no crédito de quem fez.</p>
+<div class="motion-cat-grid" aria-label="Escolha uma categoria"><button type="button" class="motion-cat-card" data-motion-open="comecar"><b>🚀 Comece aqui</b><small>Ver só comece aqui</small></button><button type="button" class="motion-cat-card" data-motion-open="videos"><b>🎬 Vídeos explicando</b><small>Ver só vídeos explicando</small></button><button type="button" class="motion-cat-card" data-motion-open="skill"><b>📋 Skill do Bug</b><small>Ver só skill do bug</small></button><button type="button" class="motion-cat-card" data-motion-open="ferramentas"><b>🧰 Ferramentas e clipes</b><small>Ver só ferramentas e clipes</small></button><button type="button" class="motion-cat-card" data-motion-open="prompts"><b>📝 Prompts prontos</b><small>Ver só prompts prontos</small></button><button type="button" class="motion-cat-card" data-motion-open="garimpo"><b>🔎 Garimpo da semana</b><small>Ver só garimpo da semana</small></button></div>
 </div></section>
 <section data-motion-cat="comecar"><div class="wrap hero"><div>
 <div class="label"><b>ESTÚDIO DE MOVIMENTO DO BUG</b> · AO VIVO DA TOCA 🔴</div>
@@ -656,7 +619,7 @@ var f=b.dataset.f;document.querySelectorAll('.garimpo-card').forEach(function(c)
     SUBS.forEach(function(s){
       var b=document.createElement('button');
       b.type='button';b.className='motion-subcat-card';b.dataset.motionSub=s.id;
-      b.innerHTML='<span class="motion-cat-count">'+s.items.length+' itens</span><strong>'+s.name+'</strong><span>'+s.desc+'</span><span>Ver só esta subcategoria →</span>';
+      b.innerHTML='<b>'+s.name+'</b><small>Ver só '+s.name.replace(/^[^ ]+ /,'').toLowerCase()+'</small>';
       b.addEventListener('click',function(){showSub(sec,s.id,true);});
       sg.appendChild(b);
     });
