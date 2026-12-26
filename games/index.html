@@ -14,7 +14,7 @@ header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(7,9,15,.9);backd
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);font-weight:700;text-decoration:none;cursor:pointer}.btn:hover{border-color:var(--blue)}.btn.primary{background:var(--blue);border-color:var(--blue);color:#05070c}.btn.red{border-color:var(--red)}.btn.ghost{font-size:13px;min-height:42px}
 .group-head{margin:42px 0 16px}.group-head span{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}.group-head h2{font-family:var(--display);font-size:clamp(28px,4vw,42px)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:20px}.card-body{padding:22px}.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.tag,.ai{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:4px 10px}.tag{color:var(--red);border-color:rgba(255,46,69,.55)}.ai{color:var(--ok);border-color:rgba(47,210,122,.5)}.card h3{font-family:var(--display);font-size:28px;line-height:1.15;margin-bottom:8px}.card p{color:var(--muted)}details{margin-top:16px}summary{cursor:pointer;font-weight:700;color:var(--blue)}pre{margin-top:10px;white-space:pre-wrap;word-break:break-word;background:#05070c;border:1px solid var(--line);border-radius:16px;padding:16px;font:500 13px/1.65 var(--mono);color:#dbe7f7;max-height:360px;overflow:auto}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.credit{font-size:12.5px;margin-top:12px}
-.scene{height:190px;position:relative;overflow:hidden;background:linear-gradient(#274b8f,#7cc7ff 55%,#2f9e63 56%)}.scene .sun{position:absolute;right:9%;top:24px;width:54px;height:54px;border-radius:50%;background:#ffd94d;box-shadow:0 0 35px #ffd94d}.hill{position:absolute;bottom:-55px;width:65%;height:150px;border-radius:50%;background:#247a4b}.h1{left:-18%}.h2{right:-20%;background:#1d633d}.hero{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:76px;filter:drop-shadow(0 12px 12px rgba(0,0,0,.35))}.spark{position:absolute;color:#fff;font-size:24px}.spark.a{left:12%;top:28px}.spark.b{right:24%;top:70px}
+.scene{height:190px;position:relative;overflow:hidden;background:linear-gradient(#274b8f,#7cc7ff 55%,#2f9e63 56%)}.scene .sun{position:absolute;right:9%;top:24px;width:54px;height:54px;border-radius:50%;background:#ffd94d;box-shadow:0 0 35px #ffd94d}.hill{position:absolute;bottom:-55px;width:65%;height:150px;border-radius:50%;background:#247a4b}.h1{left:-18%}.h2{right:-20%;background:#1d633d}.scene .hero{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font-size:76px;filter:drop-shadow(0 12px 12px rgba(0,0,0,.35))}.spark{position:absolute;color:#fff;font-size:24px}.spark.a{left:12%;top:28px}.spark.b{right:24%;top:70px}
 .s3d,.smodel,.smap{background:linear-gradient(#101a3d,#3157a4 55%,#17351f 56%)}.sreal{background:linear-gradient(#2b3448,#8b6a55 52%,#20251f 53%)}.sanime,.sskill,.ssword{background:linear-gradient(#3b1d63,#c94f8d 55%,#26351f 56%)}.sdraw,.sadv,.squest{background:linear-gradient(#7ed6ff,#c9f3ff 55%,#62c370 56%)}.ssport{background:linear-gradient(#2d7dd2,#9fdcff 45%,#2e9e57 46%)}.srace,.saction,.smove{background:linear-gradient(#15152e,#5b2a86 55%,#24242c 56%)}.srpg{background:linear-gradient(#1d2b53,#7e2553 55%,#234d2c 56%)}.squase{background:linear-gradient(#1a2338,#c97b4a 48%,#2c3a2a 52%)}.sluz{background:linear-gradient(#0e1a33,#e8a34d 55%,#26301f 56%)}.spele{background:linear-gradient(#241a2e,#8a5a6b 55%,#2b2118 56%)}.sfloresta{background:linear-gradient(#0d2b1f,#3f7d4e 50%,#142a18 51%)}.scidade{background:linear-gradient(#0a0f1e,#33415e 52%,#14161c 53%)}.scamera{background:linear-gradient(#191426,#6b4a8a 52%,#1c1a24 53%)}.sperf{background:linear-gradient(#0c1f2e,#2e7d8a 52%,#16241c 53%)}
 .showcase{display:grid;grid-template-columns:1fr 1fr;gap:16px}.show{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px}.show h3{font-family:var(--display);font-size:24px;margin:8px 0}.show p{color:var(--muted)}.show .embed{margin:14px 0;border-radius:16px;overflow:hidden;background:#05070c;min-height:180px;display:grid;place-items:center}.show blockquote{margin:0!important;width:100%!important;min-width:0!important}
 footer{border-top:1px solid var(--line);padding:30px 18px;color:var(--muted);text-align:center}#toast{position:fixed;left:50%;top:82px;transform:translate(-50%,-16px);z-index:80;background:var(--ok);color:#04150b;font-weight:800;border-radius:999px;padding:11px 18px;opacity:0;pointer-events:none;transition:.25s}#toast.show{opacity:1;transform:translate(-50%,0)}#sideToggle{display:none}
@@ -51,8 +51,38 @@ body{font-size:16px}
 .rb-side-close{position:sticky;top:0;float:right;z-index:2;width:44px;height:44px;border-radius:12px;border:1px solid #3aa8ff;background:#182238;color:#fff;font-size:20px;cursor:pointer}
 .rb-side-home{display:flex;align-items:center;min-height:48px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#ff2e45;color:#fff!important;font-weight:800;text-decoration:none}
 @media(prefers-reduced-motion:reduce){#rbNav *{transition:none!important}}
+section.hero{font-size:16px;position:relative}
 </style>
-</head><body>
+<style id="rb-mobile-fix-v2">
+/* Correcao 25/12: estouro mobile + barra fixa sempre visivel */
+html,body{max-width:100%;overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
+img,video,iframe,svg,canvas{max-width:100%}
+main,.layout,.wrap,.card,.hero,section{min-width:0;max-width:100%}
+.layout>*,.grid>*,.steps>*,.showcase>*{min-width:0}
+h1,h2,h3,h4,p,a,button,summary{overflow-wrap:break-word}
+.btn{font-size:16px;line-height:1.3;max-width:100%;white-space:normal;text-align:center;overflow-wrap:break-word}
+.actions,.row{max-width:100%}
+.actions .btn,.row .btn{flex:1 1 150px;min-width:0}
+pre,code{max-width:100%}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(255px,100%),1fr))}
+.steps{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}
+#rbNav{position:fixed!important;z-index:1000!important;visibility:visible!important;opacity:1!important}
+@media(max-width:920px){
+ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+ #rbNav{top:auto!important;bottom:0!important;left:0!important;right:0!important}
+}
+@media(min-width:921px){#rbNav{top:0!important;bottom:auto!important;left:0!important;right:0!important}}
+[id]{scroll-margin-top:84px}
+@media(max-width:640px){
+ h1{font-size:clamp(29px,9vw,40px)!important;line-height:1.08!important}
+ h2{font-size:clamp(24px,7vw,34px)!important}
+ .card h3,.show h3{font-size:clamp(21px,6vw,27px)!important}
+ section.hero,.hero{padding-left:18px;padding-right:18px}
+ .actions .btn{flex:1 1 100%}
+ .lead{font-size:16px}
+}
+</style></head><body>
 <nav id="rbNav" aria-label="Navegação principal do site">
  <a class="rb-back" href="../" data-rb-back aria-label="Voltar para a página anterior"><span class="ic" aria-hidden="true">←</span><span>Voltar</span></a>
  <button type="button" id="rbNavMenu" aria-expanded="false" aria-label="Abrir categorias"><span class="ic" aria-hidden="true">☰</span><span>Categorias</span></button>
