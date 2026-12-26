@@ -178,6 +178,12 @@ body[data-motion-view="skill"] [data-motion-cat]:not([data-motion-cat="skill"]),
 body[data-motion-view="ferramentas"] [data-motion-cat]:not([data-motion-cat="ferramentas"]),
 body[data-motion-view="prompts"] [data-motion-cat]:not([data-motion-cat="prompts"]),
 body[data-motion-view="garimpo"] [data-motion-cat]:not([data-motion-cat="garimpo"]){display:none!important}
+body[data-motion-view="tempo"] [data-motion-cat]:not([data-motion-cat="tempo"]){display:none!important}
+body[data-motion-view="vegetacao"] [data-motion-cat]:not([data-motion-cat="vegetacao"]){display:none!important}
+body[data-motion-view="fps"] [data-motion-cat]:not([data-motion-cat="fps"]){display:none!important}
+body[data-motion-view="magia"] [data-motion-cat]:not([data-motion-cat="magia"]){display:none!important}
+body[data-motion-view="carros"] [data-motion-cat]:not([data-motion-cat="carros"]){display:none!important}
+body[data-motion-view="vestindo"] [data-motion-cat]:not([data-motion-cat="vestindo"]){display:none!important}
 #motion-home{padding:34px 0 54px}
 .motion-home-head{max-width:760px}
 .motion-home-head h1{font-size:clamp(34px,6vw,58px)}
@@ -242,6 +248,22 @@ section[data-motion-subview="show"] .motion-subcat-bar{display:flex}
  .motion-cat-grid,.motion-subcat-grid{grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
  .motion-cat-bar-inner .btn,.motion-subcat-bar .btn{flex:1 1 100%}
 }
+
+/* Prateleiras de Movimentos (26/12/2026): estrutura pronta mesmo sem script;
+   script so entra com foto/video real, credito e prompt pronto. */
+.motion-shelf-head{margin:34px 0 0}
+.motion-shelf-head h3{font-family:var(--display);font-size:24px;margin:0 0 6px}
+.motion-shelf-head p{color:var(--muted);max-width:760px}
+.shelf-panel{display:none;margin:18px 0}
+.shelf-panel.on{display:block}
+.shelf-empty{border:1px dashed var(--line);background:var(--surface);border-radius:16px;padding:20px;overflow-wrap:break-word}
+.shelf-empty>b{display:block;font-size:18px;margin-bottom:6px}
+.shelf-empty p{color:var(--muted)}
+.shelf-bar{display:none;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 2px}
+.shelf-bar.on{display:flex}
+.shelf-bar p{color:var(--muted);font-weight:700;overflow-wrap:break-word}
+.shelf-bar p b{color:var(--fg)}
+@media(max-width:640px){.shelf-bar .btn{flex:1 1 100%}}
 </style>
 </head><body data-motion-view="home">
 <nav id="rbNav" aria-label="Navegação principal do site">
@@ -264,6 +286,12 @@ section[data-motion-subview="show"] .motion-subcat-bar{display:flex}
 <button type="button" data-motion-open="ferramentas">🧰 Ferramentas e clipes</button>
 <button type="button" data-motion-open="prompts">📝 Prompts prontos</button>
 <button type="button" data-motion-open="garimpo">🔎 Garimpo da semana</button>
+<button type="button" data-motion-open="tempo">🌦️ Tempo</button>
+<button type="button" data-motion-open="vegetacao">🌳 Vegetação</button>
+<button type="button" data-motion-open="fps">🔫 FPS</button>
+<button type="button" data-motion-open="magia">✨ Magia</button>
+<button type="button" data-motion-open="carros">🚗 Carros</button>
+<button type="button" data-motion-open="vestindo">👕 Personagem vestindo roupa</button>
 </div><nav><a class="side-link" href="#lygia" data-topic="lygia"><span class="n">01</span><span><b>LYGIA</b><small>Shaders prontos</small></span></a><a class="side-link" href="#mcp-blender" data-topic="mcp-blender"><span class="n">02</span><span><b>MCP for Blender</b><small>Blender por IA</small></span></a><a class="side-link" href="#three-quarks" data-topic="three-quarks"><span class="n">03</span><span><b>three.quarks</b><small>Partículas 3D</small></span></a><a class="side-link" href="#cesiumjs" data-topic="cesiumjs"><span class="n">04</span><span><b>CesiumJS</b><small>Mapa 3D do mundo</small></span></a><a class="side-link" href="#blender-skills" data-topic="blender-skills"><span class="n">05</span><span><b>Blender Skills</b><small>Receitas de Blender</small></span></a><a class="side-link" href="#unreal-mcp" data-topic="unreal-mcp"><span class="n">06</span><span><b>Unreal MCP</b><small>Unreal por IA</small></span></a><a class="side-link" href="#threejs" data-topic="threejs"><span class="n">07</span><span><b>Three.js</b><small>Mundo 3D no navegador</small></span></a><a class="side-link" href="#genesis" data-topic="genesis"><span class="n">08</span><span><b>Genesis</b><small>Física realista</small></span></a><a class="side-link" href="#infinigen" data-topic="infinigen"><span class="n">09</span><span><b>Infinigen</b><small>Natureza gerada</small></span></a><a class="side-link" href="#rapier" data-topic="rapier"><span class="n">10</span><span><b>Rapier</b><small>Física rápida</small></span></a><a class="side-link" href="#postprocessing" data-topic="postprocessing"><span class="n">11</span><span><b>Postprocessing</b><small>Acabamento de cinema</small></span></a><a class="side-link" href="#unirig" data-topic="unirig"><span class="n">12</span><span><b>UniRig</b><small>Esqueleto automático</small></span></a><a class="side-link" href="#gpu-pathtracer" data-topic="gpu-pathtracer"><span class="n">13</span><span><b>GPU Pathtracer</b><small>Luz fotorrealista</small></span></a><a class="side-link" href="#meshoptimizer" data-topic="meshoptimizer"><span class="n">14</span><span><b>meshoptimizer</b><small>Modelos leves</small></span></a><a class="side-link" href="#gsap" data-topic="gsap"><span class="n">15</span><span><b>GSAP</b><small>Movimento preciso</small></span></a><a class="side-link" href="#lottie" data-topic="lottie"><span class="n">16</span><span><b>Lottie</b><small>Animação leve</small></span></a><a class="side-link" href="#hyperframes" data-topic="hyperframes"><span class="n">17</span><span><b>HyperFrames</b><small>Página vira vídeo</small></span></a><a class="side-link" href="#tonejs" data-topic="tonejs"><span class="n">18</span><span><b>Tone.js</b><small>Música em código</small></span></a></nav><p class="sub" style="margin-top:14px">Crédito: vídeos e ideia original do Motion Studio, Senyo Labs e autores de cada clipe.</p></aside><main>
 <main>
 
@@ -278,6 +306,8 @@ section[data-motion-subview="show"] .motion-subcat-bar{display:flex}
 <p class="lead">Reunimos skill, vídeos, ferramentas e prompts de movimento num lugar só, para você não procurar feito louco em mil lugares. Escolha uma categoria abaixo: clicou nela, aparece só ela. Clicou numa subcategoria, aparece só ela. Cada cartão dentro da categoria tem foto ou vídeo real, prompt nosso pronto para copiar e crédito de quem fez. <b>Regra permanente: sempre com foto e vídeo reais.</b> Se não conseguirmos ainda, a gente diz que não conseguiu e só publica quando achar ou gerar foto/vídeo — foto sozinha já vale, vídeo é melhor. Nunca cartão só ilustrado.</p>
 </div>
 <div class="motion-cat-grid" aria-label="Escolha uma categoria"><button type="button" class="motion-cat-card" data-motion-open="comecar"><b>🚀 Comece aqui</b><small>Ver só comece aqui</small></button><button type="button" class="motion-cat-card" data-motion-open="videos"><b>🎬 Vídeos explicando</b><small>Ver só vídeos explicando</small></button><button type="button" class="motion-cat-card" data-motion-open="skill"><b>📋 Skill do Bug</b><small>Ver só skill do bug</small></button><button type="button" class="motion-cat-card" data-motion-open="ferramentas"><b>🧰 Ferramentas e clipes</b><small>Ver só ferramentas e clipes</small></button><button type="button" class="motion-cat-card" data-motion-open="prompts"><b>📝 Prompts prontos</b><small>Ver só prompts prontos</small></button><button type="button" class="motion-cat-card" data-motion-open="garimpo"><b>🔎 Garimpo da semana</b><small>Ver só garimpo da semana</small></button></div>
+<div class="motion-shelf-head"><h3>🌬️ Movimentos que deixam qualquer jogo vivo</h3><p>Prateleiras prontas, separadas por categoria e subcategoria. Clicou numa categoria, aparece só ela. Clicou numa subcategoria, aparece só ela. Script só entra aqui com foto ou vídeo real — se ainda não conseguimos, a prateleira diz isso, sem fingir.</p></div>
+<div class="motion-cat-grid" aria-label="Categorias de Movimentos"><button type="button" class="motion-cat-card" data-motion-open="tempo"><b>🌦️ Tempo</b><small>Ver só tempo</small></button><button type="button" class="motion-cat-card" data-motion-open="vegetacao"><b>🌳 Vegetação</b><small>Ver só vegetação</small></button><button type="button" class="motion-cat-card" data-motion-open="fps"><b>🔫 FPS</b><small>Ver só fps</small></button><button type="button" class="motion-cat-card" data-motion-open="magia"><b>✨ Magia</b><small>Ver só magia</small></button><button type="button" class="motion-cat-card" data-motion-open="carros"><b>🚗 Carros</b><small>Ver só carros</small></button><button type="button" class="motion-cat-card" data-motion-open="vestindo"><b>👕 Personagem vestindo roupa</b><small>Ver só personagem vestindo roupa</small></button></div>
 </div></section>
 <section data-motion-cat="comecar"><div class="wrap hero"><div>
 <div class="label"><b>ESTÚDIO DE MOVIMENTO DO BUG</b> · AO VIVO DA TOCA 🔴</div>
@@ -377,6 +407,166 @@ REGRA PARA ECONOMIZAR: antes de indicar qualquer ferramenta, modelo, som ou paco
 Minha história: [troque aqui: ex. o Bugzinho aprendendo a criar uma pasta e comemorando].
 Personagens originais do Robin Bug, sem rosto humano, sem copiar cena ou personagem de filme existente. Antes de gerar, me diga quanto tempo e quanto do meu plano isso deve consumir, e me mostre um teste curto primeiro.
 REGRA PARA ECONOMIZAR: antes de indicar qualquer ferramenta, modelo, som ou pacote pago, apresente primeiro a opção grátis que resolve, com link oficial e licença. Só sugira algo pago se valer muito a pena, dizendo preço aproximado, o que eu ganho a mais e qual é a alternativa grátis. Nunca me faça gastar para testar a primeira versão.</pre></details><div class="row" style="margin-top:12px"><button class="btn primary garimpo-copy" data-target="prompt-garimpo-lemo">📋 Copiar prompt</button><a class="btn ghost" href="https://lemomo-ai.github.io/lemo-opuscar/" target="_blank" rel="noopener">Galeria com os 99 estilos ↗</a><a class="btn ghost" href="https://github.com/lemomo-ai/lemo-opuscar" target="_blank" rel="noopener">GitHub ↗</a></div><p class="credit">Crédito: LEMO-OPUSCAR, de lemomo-ai (código MIT; prompts CC BY-NC 4.0; demonstrações CC BY 4.0). Prompt acima: versão própria do Robin Bug, sem copiar os prompts da fonte.</p></article></div></div></section>
+
+<section data-motion-cat="tempo" id="tempo" style="padding:28px 0"><div class="wrap">
+<div class="label"><b>MOVIMENTOS</b> · PRATELEIRA PRONTA</div>
+<h2>🌦️ Tempo</h2>
+<p class="lead">Tudo que é tempo e elemento da natureza reagindo no jogo: fogo, ar, terra, vento, água e flora. Serve para qualquer jogo que quer parecer vivo.</p>
+<div class="motion-subcats" data-shelf-choose="tempo"><h3>Escolha uma subcategoria</h3><p>Clicou numa subcategoria, aparece só ela. Nada embolado.</p>
+<div class="motion-subcat-grid"><button type="button" class="motion-subcat-card" data-shelf-open="tempo/fogo"><b>🔥 Fogo</b><small>Ver só fogo</small></button><button type="button" class="motion-subcat-card" data-shelf-open="tempo/ar"><b>💨 Ar</b><small>Ver só ar</small></button><button type="button" class="motion-subcat-card" data-shelf-open="tempo/terra"><b>🪨 Terra</b><small>Ver só terra</small></button><button type="button" class="motion-subcat-card" data-shelf-open="tempo/vento"><b>🌬️ Vento</b><small>Ver só vento</small></button><button type="button" class="motion-subcat-card" data-shelf-open="tempo/agua"><b>💧 Água</b><small>Ver só água</small></button><button type="button" class="motion-subcat-card" data-shelf-open="tempo/flora"><b>🌸 Flora</b><small>Ver só flora</small></button></div></div>
+<div class="shelf-bar" data-shelf-bar="tempo"><button type="button" class="btn primary" data-shelf-back="tempo">← Trocar subcategoria</button><p></p></div>
+
+<div class="shelf-panel" data-shelf-panel="tempo/fogo">
+<!-- PRATELEIRA tempo/fogo: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>🔥 Fogo</b><p>Chama, brasa, fumaça e luz tremendo.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+<div class="shelf-panel" data-shelf-panel="tempo/ar">
+<!-- PRATELEIRA tempo/ar: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>💨 Ar</b><p>Ar se mexendo, poeira no ar e respiração do cenário.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+<div class="shelf-panel" data-shelf-panel="tempo/terra">
+<!-- PRATELEIRA tempo/terra: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>🪨 Terra</b><p>Terra, areia, pedra e chão reagindo.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+<div class="shelf-panel" data-shelf-panel="tempo/vento">
+<!-- PRATELEIRA tempo/vento: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>🌬️ Vento</b><p>Vento empurrando grama, roupa, nuvem e partícula.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+<div class="shelf-panel" data-shelf-panel="tempo/agua">
+<!-- PRATELEIRA tempo/agua: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>💧 Água</b><p>Água correndo, respingo, onda e flutuação.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+<div class="shelf-panel" data-shelf-panel="tempo/flora">
+<!-- PRATELEIRA tempo/flora: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>🌸 Flora</b><p>Planta, flor e folha se mexendo com o tempo.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+</div></section>
+
+<section data-motion-cat="vegetacao" id="vegetacao" style="padding:28px 0"><div class="wrap">
+<div class="label"><b>MOVIMENTOS</b> · PRATELEIRA PRONTA</div>
+<h2>🌳 Vegetação</h2>
+<p class="lead">Árvore, mato e montanha com vida, para o cenário não ficar parado igual foto.</p>
+<div class="motion-subcats" data-shelf-choose="vegetacao"><h3>Escolha uma subcategoria</h3><p>Clicou numa subcategoria, aparece só ela. Nada embolado.</p>
+<div class="motion-subcat-grid"><button type="button" class="motion-subcat-card" data-shelf-open="vegetacao/arvores"><b>🌳 Árvores</b><small>Ver só árvores</small></button><button type="button" class="motion-subcat-card" data-shelf-open="vegetacao/mato"><b>🌿 Mato e grama</b><small>Ver só mato e grama</small></button><button type="button" class="motion-subcat-card" data-shelf-open="vegetacao/montanha"><b>⛰️ Montanha se mexendo</b><small>Ver só montanha se mexendo</small></button></div></div>
+<div class="shelf-bar" data-shelf-bar="vegetacao"><button type="button" class="btn primary" data-shelf-back="vegetacao">← Trocar subcategoria</button><p></p></div>
+
+<div class="shelf-panel" data-shelf-panel="vegetacao/arvores">
+<!-- PRATELEIRA vegetacao/arvores: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>🌳 Árvores</b><p>Copa balançando, galho e folha caindo.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+<div class="shelf-panel" data-shelf-panel="vegetacao/mato">
+<!-- PRATELEIRA vegetacao/mato: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>🌿 Mato e grama</b><p>Grama abrindo quando o personagem passa.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+<div class="shelf-panel" data-shelf-panel="vegetacao/montanha">
+<!-- PRATELEIRA vegetacao/montanha: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>⛰️ Montanha se mexendo</b><p>Montanha, pedra e cenário grande com movimento.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+</div></section>
+
+<section data-motion-cat="fps" id="fps" style="padding:28px 0"><div class="wrap">
+<div class="label"><b>MOVIMENTOS</b> · PRATELEIRA PRONTA</div>
+<h2>🔫 FPS</h2>
+<p class="lead">Movimentação de arma em primeira pessoa: sombra, mão pegando, troca, mira e recarga.</p>
+<div class="motion-subcats" data-shelf-choose="fps"><h3>Escolha uma subcategoria</h3><p>Clicou numa subcategoria, aparece só ela. Nada embolado.</p>
+<div class="motion-subcat-grid"><button type="button" class="motion-subcat-card" data-shelf-open="fps/sombra-arma"><b>🌑 Sombreamento da arma</b><small>Ver só sombreamento da arma</small></button><button type="button" class="motion-subcat-card" data-shelf-open="fps/pegando-arma"><b>✋ Pegando na arma</b><small>Ver só pegando na arma</small></button><button type="button" class="motion-subcat-card" data-shelf-open="fps/trocando-arma"><b>🔁 Trocando de arma</b><small>Ver só trocando de arma</small></button><button type="button" class="motion-subcat-card" data-shelf-open="fps/mirando-recarregando"><b>🎯 Mirando e recarregando</b><small>Ver só mirando e recarregando</small></button></div></div>
+<div class="shelf-bar" data-shelf-bar="fps"><button type="button" class="btn primary" data-shelf-back="fps">← Trocar subcategoria</button><p></p></div>
+
+<div class="shelf-panel" data-shelf-panel="fps/sombra-arma">
+<!-- PRATELEIRA fps/sombra-arma: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>🌑 Sombreamento da arma</b><p>Sombra e luz na arma combinando com o cenário.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+<div class="shelf-panel" data-shelf-panel="fps/pegando-arma">
+<!-- PRATELEIRA fps/pegando-arma: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>✋ Pegando na arma</b><p>Mão pegando, levantando e segurando a arma.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+<div class="shelf-panel" data-shelf-panel="fps/trocando-arma">
+<!-- PRATELEIRA fps/trocando-arma: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>🔁 Trocando de arma</b><p>Guardar uma arma e puxar outra sem corte seco.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+<div class="shelf-panel" data-shelf-panel="fps/mirando-recarregando">
+<!-- PRATELEIRA fps/mirando-recarregando: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>🎯 Mirando e recarregando</b><p>Mira, recarga e baixar/levantar a arma andando.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+</div></section>
+
+<section data-motion-cat="magia" id="magia" style="padding:28px 0"><div class="wrap">
+<div class="label"><b>MOVIMENTOS</b> · PRATELEIRA PRONTA</div>
+<h2>✨ Magia</h2>
+<p class="lead">Efeito de magia do começo ao acerto: brilho, explosão, encantamento e luz.</p>
+<div class="motion-subcats" data-shelf-choose="magia"><h3>Escolha uma subcategoria</h3><p>Clicou numa subcategoria, aparece só ela. Nada embolado.</p>
+<div class="motion-subcat-grid"><button type="button" class="motion-subcat-card" data-shelf-open="magia/efeitos"><b>✨ Efeitos de magia</b><small>Ver só efeitos de magia</small></button><button type="button" class="motion-subcat-card" data-shelf-open="magia/explosao"><b>💥 Explosão</b><small>Ver só explosão</small></button><button type="button" class="motion-subcat-card" data-shelf-open="magia/encantamento"><b>🔮 Encantamento</b><small>Ver só encantamento</small></button><button type="button" class="motion-subcat-card" data-shelf-open="magia/iluminacao"><b>💡 Iluminação mágica</b><small>Ver só iluminação mágica</small></button></div></div>
+<div class="shelf-bar" data-shelf-bar="magia"><button type="button" class="btn primary" data-shelf-back="magia">← Trocar subcategoria</button><p></p></div>
+
+<div class="shelf-panel" data-shelf-panel="magia/efeitos">
+<!-- PRATELEIRA magia/efeitos: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>✨ Efeitos de magia</b><p>Magia saindo da mão com rastro e brilho.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+<div class="shelf-panel" data-shelf-panel="magia/explosao">
+<!-- PRATELEIRA magia/explosao: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>💥 Explosão</b><p>Explosão, onda de impacto e pedaço voando.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+<div class="shelf-panel" data-shelf-panel="magia/encantamento">
+<!-- PRATELEIRA magia/encantamento: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>🔮 Encantamento</b><p>Círculo, runa e brilho de encantamento.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+<div class="shelf-panel" data-shelf-panel="magia/iluminacao">
+<!-- PRATELEIRA magia/iluminacao: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>💡 Iluminação mágica</b><p>Luz da magia iluminando personagem e cenário.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+</div></section>
+
+<section data-motion-cat="carros" id="carros" style="padding:28px 0"><div class="wrap">
+<div class="label"><b>MOVIMENTOS</b> · PRATELEIRA PRONTA</div>
+<h2>🚗 Carros</h2>
+<p class="lead">Carro com vida: luz, pneu virando, derrapagem e drift.</p>
+<div class="motion-subcats" data-shelf-choose="carros"><h3>Escolha uma subcategoria</h3><p>Clicou numa subcategoria, aparece só ela. Nada embolado.</p>
+<div class="motion-subcat-grid"><button type="button" class="motion-subcat-card" data-shelf-open="carros/iluminacao"><b>💡 Iluminação do carro</b><small>Ver só iluminação do carro</small></button><button type="button" class="motion-subcat-card" data-shelf-open="carros/pneu-virando"><b>🛞 Pneu virando</b><small>Ver só pneu virando</small></button><button type="button" class="motion-subcat-card" data-shelf-open="carros/derrapando"><b>💨 Derrapando</b><small>Ver só derrapando</small></button><button type="button" class="motion-subcat-card" data-shelf-open="carros/drift"><b>🏎️ Drift</b><small>Ver só drift</small></button></div></div>
+<div class="shelf-bar" data-shelf-bar="carros"><button type="button" class="btn primary" data-shelf-back="carros">← Trocar subcategoria</button><p></p></div>
+
+<div class="shelf-panel" data-shelf-panel="carros/iluminacao">
+<!-- PRATELEIRA carros/iluminacao: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>💡 Iluminação do carro</b><p>Farol, lanterna e reflexo na lataria.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+<div class="shelf-panel" data-shelf-panel="carros/pneu-virando">
+<!-- PRATELEIRA carros/pneu-virando: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>🛞 Pneu virando</b><p>Pneu virando para esquerda e direita com a direção.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+<div class="shelf-panel" data-shelf-panel="carros/derrapando">
+<!-- PRATELEIRA carros/derrapando: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>💨 Derrapando</b><p>Derrapagem com fumaça, marca no chão e perda de aderência.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+<div class="shelf-panel" data-shelf-panel="carros/drift">
+<!-- PRATELEIRA carros/drift: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>🏎️ Drift</b><p>Drift controlado, contra-esterço e fumaça no pneu.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+</div></section>
+
+<section data-motion-cat="vestindo" id="vestindo" style="padding:28px 0"><div class="wrap">
+<div class="label"><b>MOVIMENTOS</b> · PRATELEIRA PRONTA</div>
+<h2>👕 Personagem vestindo roupa</h2>
+<p class="lead">Equipamento aparecendo no personagem: tirou a bota, fica descalço; colocou a luva, aparece a luva.</p>
+<div class="motion-subcats" data-shelf-choose="vestindo"><h3>Escolha uma subcategoria</h3><p>Clicou numa subcategoria, aparece só ela. Nada embolado.</p>
+<div class="motion-subcat-grid"><button type="button" class="motion-subcat-card" data-shelf-open="vestindo/bota"><b>🥾 Tirar e colocar a bota</b><small>Ver só tirar e colocar a bota</small></button><button type="button" class="motion-subcat-card" data-shelf-open="vestindo/luva"><b>🧤 Colocar a luva</b><small>Ver só colocar a luva</small></button><button type="button" class="motion-subcat-card" data-shelf-open="vestindo/chapeu"><b>🎩 Chapéu</b><small>Ver só chapéu</small></button><button type="button" class="motion-subcat-card" data-shelf-open="vestindo/roupa-armadura"><b>🛡️ Roupa e armadura</b><small>Ver só roupa e armadura</small></button></div></div>
+<div class="shelf-bar" data-shelf-bar="vestindo"><button type="button" class="btn primary" data-shelf-back="vestindo">← Trocar subcategoria</button><p></p></div>
+
+<div class="shelf-panel" data-shelf-panel="vestindo/bota">
+<!-- PRATELEIRA vestindo/bota: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>🥾 Tirar e colocar a bota</b><p>Bota no pé, bota fora e pé descalço.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+<div class="shelf-panel" data-shelf-panel="vestindo/luva">
+<!-- PRATELEIRA vestindo/luva: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>🧤 Colocar a luva</b><p>Luva aparecendo na mão ao equipar.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+<div class="shelf-panel" data-shelf-panel="vestindo/chapeu">
+<!-- PRATELEIRA vestindo/chapeu: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>🎩 Chapéu</b><p>Chapéu aparecendo e saindo da cabeça.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+<div class="shelf-panel" data-shelf-panel="vestindo/roupa-armadura">
+<!-- PRATELEIRA vestindo/roupa-armadura: inserir aqui os scripts desta subcategoria, cada um com foto/video real, credito e prompt pronto para copiar. -->
+<div class="shelf-empty"><b>🛡️ Roupa e armadura</b><p>Roupa e armadura vestindo por camadas.</p><p><b>Prateleira pronta — ainda não consegui</b> um script com foto ou vídeo real para esta subcategoria, por isso nenhum cartão aparece aqui ainda. No próximo garimpo, o script entra neste lugar certinho, com foto/vídeo real, crédito de quem fez e prompt pronto para copiar. Nada só ilustrado.</p></div>
+</div>
+</div></section>
 <section data-motion-cat="comecar" id="como-usar"><div class="wrap"><div class="label"><b>BUGZINHO ENSINA</b> · 3 PASSOS</div>
 <h2>Aprendi uma coisa!<br><em>Vem que eu te mostro.</em></h2>
 <div class="steps">
@@ -588,7 +778,13 @@ var f=b.dataset.f;document.querySelectorAll('.garimpo-card').forEach(function(c)
     skill:{name:'📋 Skill do Bug',hash:'#skill'},
     ferramentas:{name:'🧰 Ferramentas e clipes',hash:'#ferramentas'},
     prompts:{name:'📝 Prompts prontos',hash:'#prompts'},
-    garimpo:{name:'🔎 Garimpo da semana',hash:'#garimpo'}
+    garimpo:{name:'🔎 Garimpo da semana',hash:'#garimpo'},
+    tempo:{name:'🌦️ Tempo',hash:'#tempo'},
+    vegetacao:{name:'🌳 Vegetação',hash:'#vegetacao'},
+    fps:{name:'🔫 FPS',hash:'#fps'},
+    magia:{name:'✨ Magia',hash:'#magia'},
+    carros:{name:'🚗 Carros',hash:'#carros'},
+    vestindo:{name:'👕 Personagem vestindo roupa',hash:'#vestindo'}
   };
   var SUBS=[
     {id:'3d',name:'🧊 3D e mundos',desc:'Mundo 3D, cidade real, luz e visual no navegador.',items:['lygia','cesiumjs','threejs','gpu-pathtracer','meshoptimizer']},
@@ -709,7 +905,7 @@ var f=b.dataset.f;document.querySelectorAll('.garimpo-card').forEach(function(c)
     if(!id||id==='categorias'||id==='motion-home'){showHome(false);return;}
     if(id==='comecar'){showCat('comecar',{scroll:scroll});return;}
     if(id==='pegue'||id==='como-usar'){showCat('comecar',{target:id});return;}
-    if(id==='videos'||id==='skill'||id==='garimpo'){showCat(id,{scroll:scroll});return;}
+    if(CATS[id]){showCat(id,{scroll:scroll});return;}
     if(id==='ferramentas'||id==='bibliotecas'){showCat('ferramentas',{scroll:scroll});return;}
     if(id==='prompts'){showCat('prompts',{scroll:scroll});return;}
     if(subOf[id]){
@@ -733,7 +929,7 @@ var f=b.dataset.f;document.querySelectorAll('.garimpo-card').forEach(function(c)
     if(!a)return;
     var id=a.getAttribute('href').slice(1);
     if(!id)return;
-    var known=['comecar','pegue','como-usar','videos','skill','ferramentas','bibliotecas','prompts','garimpo','categorias','motion-home'].indexOf(id)!==-1||subOf[id]||id.indexOf('prompt-')===0||id.indexOf('garimpo-')===0;
+    var known=['comecar','pegue','como-usar','videos','skill','ferramentas','bibliotecas','prompts','garimpo','categorias','motion-home','tempo','vegetacao','fps','magia','carros','vestindo'].indexOf(id)!==-1||subOf[id]||id.indexOf('prompt-')===0||id.indexOf('garimpo-')===0;
     if(!known)return;
     e.preventDefault();
     if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
@@ -748,4 +944,37 @@ var f=b.dataset.f;document.querySelectorAll('.garimpo-card').forEach(function(c)
 })();
 </script>
 
+
+<script id="motion-shelves-js">
+(function(){
+  function closeShelf(cat){
+    document.querySelectorAll('[data-shelf-panel^="'+cat+'/"]').forEach(function(p){p.classList.remove('on');});
+    var choose=document.querySelector('[data-shelf-choose="'+cat+'"]');
+    if(choose)choose.style.display='';
+    var bar=document.querySelector('[data-shelf-bar="'+cat+'"]');
+    if(bar)bar.classList.remove('on');
+  }
+  document.querySelectorAll('[data-shelf-open]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var key=b.dataset.shelfOpen, cat=key.split('/')[0];
+      closeShelf(cat);
+      var choose=document.querySelector('[data-shelf-choose="'+cat+'"]');
+      if(choose)choose.style.display='none';
+      var panel=document.querySelector('[data-shelf-panel="'+key+'"]');
+      if(panel)panel.classList.add('on');
+      var bar=document.querySelector('[data-shelf-bar="'+cat+'"]');
+      if(bar){bar.classList.add('on');var label=b.querySelector('b');bar.querySelector('p').innerHTML='Subcategoria: <b>'+(label?label.textContent:key)+'</b>';}
+      var sec=document.getElementById(cat);
+      if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  document.querySelectorAll('[data-shelf-back]').forEach(function(b){
+    b.addEventListener('click',function(){
+      closeShelf(b.dataset.shelfBack);
+      var sec=document.getElementById(b.dataset.shelfBack);
+      if(sec)sec.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+})();
+</script>
 </body></html>
