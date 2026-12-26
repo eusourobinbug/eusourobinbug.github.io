@@ -164,7 +164,74 @@ pre,code{max-width:100%}
  .actions .btn{flex:1 1 100%}
  .lead{font-size:16px}
 }
-</style></head><body>
+</style>
+<style id="motion-categories-css">
+/* Movimento igual Games (26/12/2026): abertura so com breve descricao e categorias;
+   scripts/prompts apenas dentro da categoria clicada. */
+body[data-motion-view="home"] [data-motion-cat],
+body[data-motion-view="home"] footer,
+body[data-motion-view="home"] #motionCatBar{display:none!important}
+body:not([data-motion-view="home"]) #motion-home{display:none!important}
+body[data-motion-view="comecar"] [data-motion-cat]:not([data-motion-cat="comecar"]),
+body[data-motion-view="videos"] [data-motion-cat]:not([data-motion-cat="videos"]),
+body[data-motion-view="skill"] [data-motion-cat]:not([data-motion-cat="skill"]),
+body[data-motion-view="ferramentas"] [data-motion-cat]:not([data-motion-cat="ferramentas"]),
+body[data-motion-view="prompts"] [data-motion-cat]:not([data-motion-cat="prompts"]),
+body[data-motion-view="garimpo"] [data-motion-cat]:not([data-motion-cat="garimpo"]){display:none!important}
+#motion-home{padding:34px 0 54px}
+.motion-home-head{max-width:760px}
+.motion-home-head h1{font-size:clamp(34px,6vw,58px)}
+.motion-home-head .lead{margin-top:8px}
+.motion-badges{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}
+.motion-badges span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:7px 11px;font-size:13px;font-weight:700;color:var(--fg)}
+.motion-cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,255px),1fr));gap:16px;margin-top:24px}
+.motion-cat-card{display:flex;flex-direction:column;text-align:left;width:100%;min-width:0;padding:0;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:18px;color:var(--fg);cursor:pointer;font:inherit}
+.motion-cat-card:hover,.motion-cat-card:focus-visible{border-color:var(--blue);outline:3px solid rgba(58,168,255,.35);outline-offset:2px}
+.motion-cat-media{display:block;width:100%;aspect-ratio:16/9;background:#04060b;overflow:hidden}
+.motion-cat-media img,.motion-cat-media video{width:100%;height:100%;object-fit:cover;display:block}
+.motion-cat-body{display:flex;flex-direction:column;gap:7px;padding:16px;flex:1}
+.motion-cat-body strong{font-family:var(--display);font-size:21px;line-height:1.15;overflow-wrap:break-word}
+.motion-cat-body span{color:var(--muted);overflow-wrap:break-word}
+.motion-cat-body .motion-cat-count{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.motion-cat-body .motion-cat-go{margin-top:auto;color:var(--fg);font-weight:800}
+.motion-cat-credit{margin-top:14px;color:var(--muted);font-size:13px}
+#motionCatBar{padding:22px 0 0}
+.motion-cat-bar-inner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:12px}
+.motion-cat-bar-inner p{color:var(--muted);font-weight:700;overflow-wrap:break-word}
+.motion-cat-bar-inner p b{color:var(--fg)}
+.motion-subcats{margin:22px 0 4px}
+.motion-subcats h3{font-size:24px;margin-bottom:6px}
+.motion-subcats>p{color:var(--muted)}
+.motion-subcat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin-top:16px}
+.motion-subcat-card{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;color:var(--fg);padding:16px;cursor:pointer;font:inherit;min-width:0}
+.motion-subcat-card:hover,.motion-subcat-card:focus-visible{border-color:var(--blue);outline:3px solid rgba(58,168,255,.35);outline-offset:2px}
+.motion-subcat-card strong{display:block;font-family:var(--display);font-size:19px;line-height:1.2;overflow-wrap:break-word}
+.motion-subcat-card span{display:block;color:var(--muted);margin-top:6px;overflow-wrap:break-word}
+.motion-subcat-card .motion-cat-count{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.motion-subcat-bar{display:none;align-items:center;gap:12px;flex-wrap:wrap;margin:20px 0 2px}
+.motion-subcat-bar p{color:var(--muted);font-weight:700}
+.motion-subcat-bar p b{color:var(--fg)}
+section[data-motion-subview="choose"] .motion-subcat-bar{display:none!important}
+section[data-motion-subview="show"] .motion-subcats{display:none!important}
+section[data-motion-subview="show"] .motion-subcat-bar{display:flex}
+.motion-hidden-card{display:none!important}
+.motion-side-cats{display:grid;gap:7px;margin:14px 0}
+.motion-side-cats button{text-align:left;background:var(--surface2);border:1px solid var(--line);border-radius:12px;color:var(--fg);padding:11px 12px;font:700 14px var(--body);cursor:pointer;overflow-wrap:break-word}
+.motion-side-cats button:hover,.motion-side-cats button:focus-visible{border-color:var(--blue);outline:2px solid rgba(58,168,255,.35)}
+#toast{visibility:hidden}
+#toast.show{visibility:visible}
+@media(max-width:980px){
+ #bibliotecas{padding-left:20px;padding-right:20px}
+ .sidebar{visibility:hidden}
+ body.side-open .sidebar{visibility:visible}
+}
+@media(max-width:640px){
+ #motion-home{padding:24px 0 42px}
+ .motion-cat-grid,.motion-subcat-grid{grid-template-columns:1fr}
+ .motion-cat-bar-inner .btn,.motion-subcat-bar .btn{flex:1 1 100%}
+}
+</style>
+</head><body data-motion-view="home">
 <nav id="rbNav" aria-label="Navegação principal do site">
  <a class="rb-back" href="../" data-rb-back aria-label="Voltar para a página anterior"><span class="ic" aria-hidden="true">←</span><span>Voltar</span></a>
  <button type="button" id="rbNavMenu" aria-expanded="false" aria-label="Abrir categorias"><span class="ic" aria-hidden="true">☰</span><span>Categorias</span></button>
@@ -177,9 +244,57 @@ pre,code{max-width:100%}
 <div id="rbOverlay" aria-hidden="true"></div>
 
 
-<header><div class="wrap hbar"><img src="https://eusourobinbug.github.io/img/robin-avatar.png" alt="Robin Bug"><b>Estúdio de Movimento do Bug</b><nav><a href="#bibliotecas">Clipes</a><a href="#como-usar">Como usar</a><a href="../games/">🎮 Games</a><a class="getskill" href="#pegue">Pegar a skill</a></nav></div></header><button id="sideToggle" aria-expanded="false">☰ Tópicos</button><div class="layout"><aside class="sidebar" id="sidebar" aria-label="Tópicos do Estúdio de Movimento"><h2>🎬 Tópicos</h2><p class="sub">Toque num nome: a página rola até o vídeo, a explicação e o prompt pronto.</p><div class="side-quick"><a class="btn red" href="#pegue">🎁 Pegue grátis</a><a class="btn primary" href="#skill">📋 Skill do Bug</a><a class="btn" href="#como-usar">▶ Como usar</a></div><nav><a class="side-link" href="#lygia" data-topic="lygia"><span class="n">01</span><span><b>LYGIA</b><small>Shaders prontos</small></span></a><a class="side-link" href="#mcp-blender" data-topic="mcp-blender"><span class="n">02</span><span><b>MCP for Blender</b><small>Blender por IA</small></span></a><a class="side-link" href="#three-quarks" data-topic="three-quarks"><span class="n">03</span><span><b>three.quarks</b><small>Partículas 3D</small></span></a><a class="side-link" href="#cesiumjs" data-topic="cesiumjs"><span class="n">04</span><span><b>CesiumJS</b><small>Mapa 3D do mundo</small></span></a><a class="side-link" href="#blender-skills" data-topic="blender-skills"><span class="n">05</span><span><b>Blender Skills</b><small>Receitas de Blender</small></span></a><a class="side-link" href="#unreal-mcp" data-topic="unreal-mcp"><span class="n">06</span><span><b>Unreal MCP</b><small>Unreal por IA</small></span></a><a class="side-link" href="#threejs" data-topic="threejs"><span class="n">07</span><span><b>Three.js</b><small>Mundo 3D no navegador</small></span></a><a class="side-link" href="#genesis" data-topic="genesis"><span class="n">08</span><span><b>Genesis</b><small>Física realista</small></span></a><a class="side-link" href="#infinigen" data-topic="infinigen"><span class="n">09</span><span><b>Infinigen</b><small>Natureza gerada</small></span></a><a class="side-link" href="#rapier" data-topic="rapier"><span class="n">10</span><span><b>Rapier</b><small>Física rápida</small></span></a><a class="side-link" href="#postprocessing" data-topic="postprocessing"><span class="n">11</span><span><b>Postprocessing</b><small>Acabamento de cinema</small></span></a><a class="side-link" href="#unirig" data-topic="unirig"><span class="n">12</span><span><b>UniRig</b><small>Esqueleto automático</small></span></a><a class="side-link" href="#gpu-pathtracer" data-topic="gpu-pathtracer"><span class="n">13</span><span><b>GPU Pathtracer</b><small>Luz fotorrealista</small></span></a><a class="side-link" href="#meshoptimizer" data-topic="meshoptimizer"><span class="n">14</span><span><b>meshoptimizer</b><small>Modelos leves</small></span></a><a class="side-link" href="#gsap" data-topic="gsap"><span class="n">15</span><span><b>GSAP</b><small>Movimento preciso</small></span></a><a class="side-link" href="#lottie" data-topic="lottie"><span class="n">16</span><span><b>Lottie</b><small>Animação leve</small></span></a><a class="side-link" href="#hyperframes" data-topic="hyperframes"><span class="n">17</span><span><b>HyperFrames</b><small>Página vira vídeo</small></span></a><a class="side-link" href="#tonejs" data-topic="tonejs"><span class="n">18</span><span><b>Tone.js</b><small>Música em código</small></span></a></nav><p class="sub" style="margin-top:14px">Crédito: vídeos e ideia original do Motion Studio, Senyo Labs e autores de cada clipe.</p></aside><main>
+<header><div class="wrap hbar"><img src="../img/robin-avatar.png" alt="Robin Bug"><b>Estúdio de Movimento do Bug</b><nav><a href="#bibliotecas">Clipes</a><a href="#como-usar">Como usar</a><a href="../games/">🎮 Games</a><a class="getskill" href="#pegue">Pegar a skill</a></nav></div></header><button id="sideToggle" aria-expanded="false">☰ Tópicos</button><div class="layout"><aside class="sidebar" id="sidebar" aria-label="Tópicos do Estúdio de Movimento"><h2>🎬 Tópicos</h2><p class="sub">Escolha uma categoria. Nos tópicos, abre só a ferramenta escolhida.</p><div class="side-quick"><a class="btn red" href="#pegue">🎁 Pegue grátis</a><a class="btn primary" href="#skill">📋 Skill do Bug</a><a class="btn" href="#como-usar">▶ Como usar</a></div><div class="motion-side-cats" aria-label="Categorias do Movimento">
+<button type="button" data-motion-open="home">🏠 Todas as categorias</button>
+<button type="button" data-motion-open="comecar">🚀 Comece aqui</button>
+<button type="button" data-motion-open="videos">🎬 Vídeos explicando</button>
+<button type="button" data-motion-open="skill">📋 Skill do Bug</button>
+<button type="button" data-motion-open="ferramentas">🧰 Ferramentas e clipes</button>
+<button type="button" data-motion-open="prompts">📝 Prompts prontos</button>
+<button type="button" data-motion-open="garimpo">🔎 Garimpo da semana</button>
+</div><nav><a class="side-link" href="#lygia" data-topic="lygia"><span class="n">01</span><span><b>LYGIA</b><small>Shaders prontos</small></span></a><a class="side-link" href="#mcp-blender" data-topic="mcp-blender"><span class="n">02</span><span><b>MCP for Blender</b><small>Blender por IA</small></span></a><a class="side-link" href="#three-quarks" data-topic="three-quarks"><span class="n">03</span><span><b>three.quarks</b><small>Partículas 3D</small></span></a><a class="side-link" href="#cesiumjs" data-topic="cesiumjs"><span class="n">04</span><span><b>CesiumJS</b><small>Mapa 3D do mundo</small></span></a><a class="side-link" href="#blender-skills" data-topic="blender-skills"><span class="n">05</span><span><b>Blender Skills</b><small>Receitas de Blender</small></span></a><a class="side-link" href="#unreal-mcp" data-topic="unreal-mcp"><span class="n">06</span><span><b>Unreal MCP</b><small>Unreal por IA</small></span></a><a class="side-link" href="#threejs" data-topic="threejs"><span class="n">07</span><span><b>Three.js</b><small>Mundo 3D no navegador</small></span></a><a class="side-link" href="#genesis" data-topic="genesis"><span class="n">08</span><span><b>Genesis</b><small>Física realista</small></span></a><a class="side-link" href="#infinigen" data-topic="infinigen"><span class="n">09</span><span><b>Infinigen</b><small>Natureza gerada</small></span></a><a class="side-link" href="#rapier" data-topic="rapier"><span class="n">10</span><span><b>Rapier</b><small>Física rápida</small></span></a><a class="side-link" href="#postprocessing" data-topic="postprocessing"><span class="n">11</span><span><b>Postprocessing</b><small>Acabamento de cinema</small></span></a><a class="side-link" href="#unirig" data-topic="unirig"><span class="n">12</span><span><b>UniRig</b><small>Esqueleto automático</small></span></a><a class="side-link" href="#gpu-pathtracer" data-topic="gpu-pathtracer"><span class="n">13</span><span><b>GPU Pathtracer</b><small>Luz fotorrealista</small></span></a><a class="side-link" href="#meshoptimizer" data-topic="meshoptimizer"><span class="n">14</span><span><b>meshoptimizer</b><small>Modelos leves</small></span></a><a class="side-link" href="#gsap" data-topic="gsap"><span class="n">15</span><span><b>GSAP</b><small>Movimento preciso</small></span></a><a class="side-link" href="#lottie" data-topic="lottie"><span class="n">16</span><span><b>Lottie</b><small>Animação leve</small></span></a><a class="side-link" href="#hyperframes" data-topic="hyperframes"><span class="n">17</span><span><b>HyperFrames</b><small>Página vira vídeo</small></span></a><a class="side-link" href="#tonejs" data-topic="tonejs"><span class="n">18</span><span><b>Tone.js</b><small>Música em código</small></span></a></nav><p class="sub" style="margin-top:14px">Crédito: vídeos e ideia original do Motion Studio, Senyo Labs e autores de cada clipe.</p></aside><main>
 <main>
-<section><div class="wrap hero"><div>
+
+<div id="motionCatBar"><div class="wrap"><div class="motion-cat-bar-inner">
+<button type="button" class="btn primary" id="motionBackCats">← Ver todas as categorias</button>
+<p>Movimento › <b id="motionCatName">Categorias</b></p>
+</div></div></div>
+<section id="motion-home" aria-label="Categorias do Estúdio de Movimento"><div class="wrap">
+<div class="motion-home-head">
+<div class="label"><b>ESTÚDIO DE MOVIMENTO DO BUG</b> · AO VIVO DA TOCA 🔴</div>
+<h1>Site parado? Meu plano maligno é ele <em>se mexer</em> — de graça.</h1>
+<p class="lead">Reunimos skill, vídeos, ferramentas e prompts de movimento num lugar só, para você não procurar feito louco. <b>Escolha uma categoria abaixo: aparece só ela.</b> Nada de todos os scripts embolados numa página só.</p>
+<div class="motion-badges"><span>📸 Foto ou vídeo real</span><span>📋 Prompt pronto para copiar</span><span>🎭 Crédito de quem fez</span></div>
+</div>
+<div class="motion-cat-grid" aria-label="Escolha uma categoria">
+<button type="button" class="motion-cat-card" data-motion-open="comecar">
+<span class="motion-cat-media"><img loading="lazy" decoding="async" src="../img/dupla-cria-explica.webp" alt="Robin Bug encapuzado e mascarado com o Bugzinho"></span>
+<span class="motion-cat-body"><span class="motion-cat-count">Comece por aqui</span><strong>🚀 Comece aqui</strong><span>Pegue a skill e os prompts grátis e veja o passo a passo do Bugzinho.</span><span class="motion-cat-go">Ver só começar →</span></span>
+</button>
+<button type="button" class="motion-cat-card" data-motion-open="videos">
+<span class="motion-cat-media"><video src="https://www.senyo-labs.xyz/motion-studio/clips/hole.mp4" poster="https://raw.githubusercontent.com/seeconever/motion-studio/main/assets/cards/hole.webp" muted loop playsinline preload="metadata" aria-label="Vídeo real de @Avenoxai, via Senyo Labs"></video></span>
+<span class="motion-cat-body"><span class="motion-cat-count">Vídeo real · @Avenoxai</span><strong>🎬 Vídeos explicando</strong><span>Veja o movimento acontecendo aqui na página, com crédito da fonte.</span><span class="motion-cat-go">Ver só vídeos →</span></span>
+</button>
+<button type="button" class="motion-cat-card" data-motion-open="skill">
+<span class="motion-cat-media"><video src="https://www.senyo-labs.xyz/motion-studio/clips/ticket.mp4" poster="https://raw.githubusercontent.com/seeconever/motion-studio/main/assets/cards/ticket.webp" muted loop playsinline preload="metadata" aria-label="Vídeo real de @atlastwts, via Senyo Labs"></video></span>
+<span class="motion-cat-body"><span class="motion-cat-count">Método em 10 etapas</span><strong>📋 Skill do Bug</strong><span>O método completo para copiar, salvar no projeto e usar com qualquer prompt.</span><span class="motion-cat-go">Ver só a skill →</span></span>
+</button>
+<button type="button" class="motion-cat-card" data-motion-open="ferramentas">
+<span class="motion-cat-media"><video src="https://www.senyo-labs.xyz/motion-studio/clips/surf.mp4" poster="https://raw.githubusercontent.com/seeconever/motion-studio/main/assets/cards/surf.webp" muted loop playsinline preload="metadata" aria-label="Vídeo real de @Leo_Elory, via Senyo Labs"></video></span>
+<span class="motion-cat-body"><span class="motion-cat-count">18 ferramentas</span><strong>🧰 Ferramentas e clipes</strong><span>Escolha a subcategoria e veja só as ferramentas dela, com vídeo tocando aqui.</span><span class="motion-cat-go">Ver só ferramentas →</span></span>
+</button>
+<button type="button" class="motion-cat-card" data-motion-open="prompts">
+<span class="motion-cat-media"><video src="https://www.senyo-labs.xyz/motion-studio/clips/wave.mp4" poster="https://raw.githubusercontent.com/seeconever/motion-studio/main/assets/cards/wave.webp" muted loop playsinline preload="metadata" aria-label="Vídeo real de @whothefukboris, via Senyo Labs"></video></span>
+<span class="motion-cat-body"><span class="motion-cat-count">18 prompts prontos</span><strong>📝 Prompts prontos</strong><span>Copie o prompt da subcategoria escolhida e cole na sua IA.</span><span class="motion-cat-go">Ver só prompts →</span></span>
+</button>
+<button type="button" class="motion-cat-card" data-motion-open="garimpo">
+<span class="motion-cat-media"><video src="https://docs.manim.community/en/preview/_manim/SquareToCircle2-5c4f732aad5c48e9.mp4" muted loop playsinline preload="metadata" aria-label="Vídeo real da documentação do Manim Community"></video></span>
+<span class="motion-cat-body"><span class="motion-cat-count">6 achados novos</span><strong>🔎 Garimpo da semana</strong><span>Prompts e skills grátis achados na internet, creditados e mastigadinhos.</span><span class="motion-cat-go">Ver só o garimpo →</span></span>
+</button>
+</div>
+<p class="motion-cat-credit">🎬 Vídeos e fotos reais das fontes, com crédito completo dentro de cada categoria. Link para fora só no crédito de quem fez.</p>
+</div></section>
+<section data-motion-cat="comecar"><div class="wrap hero"><div>
 <div class="label"><b>ESTÚDIO DE MOVIMENTO DO BUG</b> · AO VIVO DA TOCA 🔴</div>
 <h1>Site parado?<br><em>Meu plano maligno</em> é ele <em class="b">se mexer</em> — de graça.</h1>
 <p class="lead">Uma <b>skill em 10 etapas</b> escrita pela dupla e <b>18 prompts-briefing prontos</b>, um por ferramenta, para copiar e colar na IA. Sem cadastro, sem seguir ninguém, sem pagar nada. Aqui ninguém é bobo por estar aprendendo. 🎭🤖</p>
@@ -187,7 +302,7 @@ pre,code{max-width:100%}
 <div id="layerDemo"><div class="ball"></div><p style="color:var(--muted);margin-top:10px" id="layerText">Toque numa camada: cada ferramenta cuida de uma parte do clipe, igual uma equipe.</p></div>
 </div><div class="duo"><img loading="lazy" decoding="async" src="https://eusourobinbug.github.io/img/dupla-cria-explica.webp" alt="Robin Bug encapuzado e mascarado com o Bugzinho, robozinho prateado de detalhes azuis"></div></div></section>
 
-<section id="pegue" style="padding:28px 0"><div class="wrap"><div style="border:2px solid var(--red);border-radius:20px;padding:26px;background:var(--surface)">
+<section data-motion-cat="comecar" id="pegue" style="padding:28px 0"><div class="wrap"><div style="border:2px solid var(--red);border-radius:20px;padding:26px;background:var(--surface)">
 <div class="label"><b>ÁREA DO CÚMPLICE</b> · PEGUE GRÁTIS, FÁCIL DE PEGAR 🎁</div>
 <h2 style="font-size:clamp(26px,4vw,40px)">Skill, prompts e vídeos.<br><em>Tudo num lugar só.</em></h2>
 <p class="lead">Um toque e você pega: a skill do Bug, os 18 prompts de uma vez, o arquivo .md para salvar no projeto e os vídeos originais creditados. Sem cadastro e sem pagar nada.</p>
@@ -201,13 +316,13 @@ pre,code{max-width:100%}
 <p class="credit" style="margin-top:14px">Créditos e licença: a skill original do Motion Studio é da <a href="https://www.senyo-labs.xyz/motion-studio" target="_blank" rel="noopener">Senyo Labs</a>, declarada sob licença MIT; a versão desta página é escrita pela dupla no mesmo espírito, com crédito. Os vídeos tocam direto nesta página, incorporados da fonte original, com crédito visível à Senyo Labs e ao autor de cada clipe. Quem quiser conhecer o trabalho original pode clicar no crédito.</p>
 </div></div></section>
 
-<section id="videos" style="padding-top:10px"><div class="wrap"><div class="label"><b>VÍDEOS EXPLICANDO</b> · FONTE ORIGINAL CREDITADA</div>
+<section data-motion-cat="videos" id="videos" style="padding-top:10px"><div class="wrap"><div class="label"><b>VÍDEOS EXPLICANDO</b> · FONTE ORIGINAL CREDITADA</div>
 <div class="featurevid"><div class="vid"><video src="https://www.senyo-labs.xyz/motion-studio/clips/hole.mp4" poster="https://raw.githubusercontent.com/seeconever/motion-studio/main/assets/cards/hole.webp" muted loop playsinline preload="metadata" aria-label="Prévia animada do Motion Studio: buraco negro brilhante"></video><span class="vlabel">Prévia animada tocando aqui · crédito: Senyo Labs / @Avenoxai</span><button class="loadvid" data-id="2135303038168686971">▶ Vídeo completo aqui</button></div>
 <div><h2>Veja o movimento<br><em>acontecendo</em>.</h2>
 <p class="lead">Os vídeos explicando cada ferramenta são os clipes originais do <b>Motion Studio, da Senyo Labs</b>. As prévias animadas já passam direto aqui e o vídeo completo de cada clipe abre incorporado nesta mesma página, sem você sair do site do Bug. 🎬</p>
 <p class="credit" style="margin-top:12px">Crédito dos vídeos: <a href="https://www.senyo-labs.xyz/motion-studio" target="_blank" rel="noopener">Senyo Labs — Motion Studio</a> e o autor de cada clipe, creditado em cada cartão. Link do crédito é só para quem quiser conhecer o trabalho original. Skill, prompts, textos e tema desta página são escritos pelo Robin Bug.</p></div></div></div></section>
 
-<section id="skill"><div class="wrap"><div class="label"><b>SKILL DO BUG</b> · MÉTODO EM 10 ETAPAS</div>
+<section data-motion-cat="skill" id="skill"><div class="wrap"><div class="label"><b>SKILL DO BUG</b> · MÉTODO EM 10 ETAPAS</div>
 <h2>Primeiro a skill.<br>Depois, <em class="b">qualquer prompt</em>.</h2>
 <p class="lead">Briefing, motor, 1 a 3 repos, relógio único, bloqueio cinza, ciclo visual corrigindo o pior, movimento com números, som, render e entrega honesta. Copie a skill, salve no projeto e use com os 18 prompts abaixo.</p>
 <div class="row" style="margin:18px 0"><button class="btn red" id="copySkill">📋 Copiar a skill do Bug</button><button class="btn" id="dlSkill">⬇️ Baixar SKILL.md</button><button class="btn primary" id="copyAll">📋 Copiar os 18 prompts</button></div>
@@ -235,7 +350,7 @@ Regras do plano maligno (você não pagar nada):
 Minha ideia: [descreva aqui]
 </pre></div></section>
 
-<section id="bibliotecas"><div class="wrap"><div class="label"><b>18 PROMPTS-BRIEFING</b> · UM POR FERRAMENTA</div>
+<section data-motion-cat="ferramentas" id="bibliotecas"><div class="wrap"><div class="label"><b>18 PROMPTS-BRIEFING</b> · UM POR FERRAMENTA</div>
 <h2>Escolha a ferramenta.<br>Copie. <em>Cole na IA.</em></h2>
 <p class="lead">Cada cartão tem o vídeo tocando aqui, creditado, o que a ferramenta faz em linguagem simples e um prompt-briefing escrito por nós. Toque em <b>Ver sem / com</b> para sentir a diferença, ou copie todos de uma vez.</p>
 <div class="row" style="margin:16px 0"><button class="btn primary" id="copyAll2">📋 Copiar todos os 18 prompts</button></div>
@@ -259,7 +374,7 @@ Minha ideia: [descreva aqui]
 <article class="card topic-card" id="tonejs" style="--c:#2fd27a"><div class="num mono">18</div><div class="vid"><video src="https://www.senyo-labs.xyz/motion-studio/clips/song.mp4" poster="https://raw.githubusercontent.com/seeconever/motion-studio/main/assets/cards/song.webp" muted loop playsinline preload="metadata" aria-label="Prévia animada do clipe de @nayuengin, Motion Studio"></video><span class="vlabel">Tocando aqui · @nayuengin</span><button class="loadvid" data-id="2135157348918603994">▶ Completo</button></div><h3>Tone.js</h3><p class="tag">Música com código</p><p>Som e música gerados por código, sincronizados com a animação.</p><p class="credit">🎬 Vídeo de <a href="https://x.com/nayuengin/status/2135157348918603994" target="_blank" rel="noopener">@nayuengin</a>, via <a href="https://www.senyo-labs.xyz/motion-studio" target="_blank" rel="noopener">Senyo Labs — Motion Studio</a>. Toca aqui; o link é só o crédito.</p><div class="row"><button class="btn primary" data-open="17">Ver sem / com</button><button class="btn" data-copy="17">📋 Copiar prompt</button><a class="btn ghost" href="https://github.com/Tonejs/Tone.js" target="_blank" rel="noopener">GitHub ↗</a></div><details class="topic-details"><summary>Ver tudo deste tópico</summary><div class="topic-body"></div></details></article>
 </div></div></section>
 
-<section id="garimpo"><div class="wrap"><div class="label"><b>GARIMPO DA SEMANA</b> · 25/12/2026 · NOVO</div><h2>Chegou no garimpo.<br><em>Grátis, creditado e mastigadinho.</em></h2><p class="lead">Toda semana a gente vasculha o Brasil e a gringa atrás dos melhores prompts e skills gratuitos, confere licença e link, traduz para português simples e diz para qual IA serve e o que pode custar. Toque numa categoria para filtrar:</p><div class="row" style="margin:16px 0;flex-wrap:wrap;gap:8px"><button class="btn primary garimpo-filtro" data-f="">Tudo</button><button class="btn garimpo-filtro" data-f="Vídeo">🎬 Vídeo / Animação</button><button class="btn garimpo-filtro" data-f="Site">🌐 Site</button><button class="btn garimpo-filtro" data-f="Jogo">🎮 Jogo</button></div><div class="grid"><article class="card garimpo-card" id="garimpo-mg-styles" data-cat="Vídeo / Animação" style="padding:18px"><h3>🎞️ mg-styles-15 — 15 estilos de filme animado por prompt</h3><p class="tag">Vídeo / Animação</p><p>15 estilos de motion design, cada um com filminho de 10 segundos tocando na galeria oficial, prompt completo e código para copiar e adaptar com a sua ideia e seu personagem.</p><p class="credit">🤖 Feito para Claude; dá para adaptar para ChatGPT, Gemini e Muse.</p><p class="credit"><b>💸 Custo, sem pegadinha:</b> Grátis (MIT). Gerar um filme novo consome o plano/tokens da sua IA — teste com 1 estilo primeiro.</p><details><summary>📋 Prompt pronto em português — toque para abrir</summary><pre id="prompt-garimpo-mg-styles" style="white-space:pre-wrap">Escolha comigo 1 dos 15 estilos do mg-styles-15 (galeria oficial) e crie um filminho animado de 10 segundos, original, com o Bug encapuzado e o Bugzinho robozinho prateado de detalhes azuis — sem rosto humano e sem copiar personagem de ninguém.
+<section data-motion-cat="garimpo" id="garimpo"><div class="wrap"><div class="label"><b>GARIMPO DA SEMANA</b> · 25/12/2026 · NOVO</div><h2>Chegou no garimpo.<br><em>Grátis, creditado e mastigadinho.</em></h2><p class="lead">Toda semana a gente vasculha o Brasil e a gringa atrás dos melhores prompts e skills gratuitos, confere licença e link, traduz para português simples e diz para qual IA serve e o que pode custar. Toque numa categoria para filtrar:</p><div class="row" style="margin:16px 0;flex-wrap:wrap;gap:8px"><button class="btn primary garimpo-filtro" data-f="">Tudo</button><button class="btn garimpo-filtro" data-f="Vídeo">🎬 Vídeo / Animação</button><button class="btn garimpo-filtro" data-f="Site">🌐 Site</button><button class="btn garimpo-filtro" data-f="Jogo">🎮 Jogo</button></div><div class="grid"><article class="card garimpo-card" id="garimpo-mg-styles" data-cat="Vídeo / Animação" style="padding:18px"><h3>🎞️ mg-styles-15 — 15 estilos de filme animado por prompt</h3><p class="tag">Vídeo / Animação</p><p>15 estilos de motion design, cada um com filminho de 10 segundos tocando na galeria oficial, prompt completo e código para copiar e adaptar com a sua ideia e seu personagem.</p><p class="credit">🤖 Feito para Claude; dá para adaptar para ChatGPT, Gemini e Muse.</p><p class="credit"><b>💸 Custo, sem pegadinha:</b> Grátis (MIT). Gerar um filme novo consome o plano/tokens da sua IA — teste com 1 estilo primeiro.</p><details><summary>📋 Prompt pronto em português — toque para abrir</summary><pre id="prompt-garimpo-mg-styles" style="white-space:pre-wrap">Escolha comigo 1 dos 15 estilos do mg-styles-15 (galeria oficial) e crie um filminho animado de 10 segundos, original, com o Bug encapuzado e o Bugzinho robozinho prateado de detalhes azuis — sem rosto humano e sem copiar personagem de ninguém.
 Minha ideia: [troque aqui]. Tema escuro, vermelho e azul do Robin Bug. Me entregue o filme, o código e a explicação em português simples de onde troco texto, cor e velocidade.
 REGRA PARA ECONOMIZAR: antes de indicar qualquer ferramenta, modelo, som ou pacote pago, apresente primeiro a opção grátis que resolve, com link oficial e licença. Só sugira algo pago se valer muito a pena, dizendo preço aproximado, o que eu ganho a mais e qual é a alternativa grátis. Nunca me faça gastar para testar a primeira versão.</pre></details><div class="row" style="margin-top:12px"><button class="btn primary garimpo-copy" data-target="prompt-garimpo-mg-styles">📋 Copiar prompt</button><a class="btn ghost" href="https://vincentwei1021.github.io/mg-styles-15/" target="_blank" rel="noopener">Galeria com os 15 filmes ↗</a><a class="btn ghost" href="https://github.com/Vincentwei1021/mg-styles-15" target="_blank" rel="noopener">GitHub ↗</a></div><p class="credit">Crédito: mg-styles-15, de Vincentwei1021 (MIT para código, prompts e filmes do autor; materiais de terceiros mantêm licença própria — troque o personagem por um seu). Prompt acima: versão própria do Robin Bug.</p></article><article class="card garimpo-card" id="garimpo-pixijs" data-cat="Jogo / Animação 2D" style="padding:18px"><h3>🕹️ PixiJS + skill oficial — jogo 2D e animação rápida no navegador</h3><p class="tag">Jogo / Animação 2D</p><p>Biblioteca rápida para jogo 2D, sprites e efeitos no navegador — e a skill oficial ensina a IA a usar do jeito certo, sem inventar comando que não existe.</p><p class="credit">🤖 Todas: Claude · ChatGPT · Gemini · Muse (skill oficial para agentes de código).</p><p class="credit"><b>💸 Custo, sem pegadinha:</b> Grátis total (MIT), inclusive para uso comercial.</p><details><summary>📋 Prompt pronto em português — toque para abrir</summary><pre id="prompt-garimpo-pixijs" style="white-space:pre-wrap">Crie um joguinho 2D original no navegador com PixiJS (grátis, MIT), usando a skill oficial do PixiJS se você tiver acesso a ela.
 Meu jogo: [troque aqui: ex. Bugzinho coletando moedas e desviando de blocos, com setas e toque no celular].
@@ -277,7 +392,7 @@ REGRA PARA ECONOMIZAR: antes de indicar qualquer ferramenta, modelo, som ou paco
 Minha história: [troque aqui: ex. o Bugzinho aprendendo a criar uma pasta e comemorando].
 Personagens originais do Robin Bug, sem rosto humano, sem copiar cena ou personagem de filme existente. Antes de gerar, me diga quanto tempo e quanto do meu plano isso deve consumir, e me mostre um teste curto primeiro.
 REGRA PARA ECONOMIZAR: antes de indicar qualquer ferramenta, modelo, som ou pacote pago, apresente primeiro a opção grátis que resolve, com link oficial e licença. Só sugira algo pago se valer muito a pena, dizendo preço aproximado, o que eu ganho a mais e qual é a alternativa grátis. Nunca me faça gastar para testar a primeira versão.</pre></details><div class="row" style="margin-top:12px"><button class="btn primary garimpo-copy" data-target="prompt-garimpo-lemo">📋 Copiar prompt</button><a class="btn ghost" href="https://lemomo-ai.github.io/lemo-opuscar/" target="_blank" rel="noopener">Galeria com os 99 estilos ↗</a><a class="btn ghost" href="https://github.com/lemomo-ai/lemo-opuscar" target="_blank" rel="noopener">GitHub ↗</a></div><p class="credit">Crédito: LEMO-OPUSCAR, de lemomo-ai (código MIT; prompts CC BY-NC 4.0; demonstrações CC BY 4.0). Prompt acima: versão própria do Robin Bug, sem copiar os prompts da fonte.</p></article></div></div></section>
-<section id="como-usar"><div class="wrap"><div class="label"><b>BUGZINHO ENSINA</b> · 3 PASSOS</div>
+<section data-motion-cat="comecar" id="como-usar"><div class="wrap"><div class="label"><b>BUGZINHO ENSINA</b> · 3 PASSOS</div>
 <h2>Aprendi uma coisa!<br><em>Vem que eu te mostro.</em></h2>
 <div class="steps">
 <div class="step"><div class="n">01</div><h3>Salve a skill</h3><p>Copie a skill do Bug acima e salve no seu projeto neste caminho:</p><p class="mono" style="margin-top:8px;color:var(--blue)">.claude/skills/motion-studio/SKILL.md</p></div>
@@ -412,7 +527,7 @@ document.querySelectorAll('#bibliotecas .topic-card').forEach((card,i)=>{
   document.getElementById('demoSem').onclick=()=>stage.classList.remove('com');
   document.getElementById('demoCom').onclick=()=>stage.classList.add('com');
   document.getElementById('mCopy2').onclick=e=>copyText(x.l.prompt,null,e.currentTarget);
-  document.getElementById('mGetPrompt').onclick=()=>{closeModal();const t=document.getElementById('prompt-'+x.c.id);if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),1800);}};
+  document.getElementById('mGetPrompt').onclick=()=>{closeModal();if(window.__motionOpenPrompt){window.__motionOpenPrompt(x.c.id);}else{const t=document.getElementById('prompt-'+x.c.id);if(t){t.scrollIntoView({behavior:'smooth',block:'center'});t.classList.add('flash');setTimeout(()=>t.classList.remove('flash'),1800);}}};
  }
  function openModal(i){lastScroll=window.scrollY;renderModal(i);if(!modal.open)modal.showModal();modal.scrollTop=0;}
  function closeModal(){if(modal.open)modal.close();window.scrollTo(0,lastScroll);}
@@ -479,4 +594,173 @@ var f=b.dataset.f;document.querySelectorAll('.garimpo-card').forEach(function(c)
  }
 })();
 </script>
+
+<script id="motion-categories-js">
+(function(){
+  var CATS={
+    comecar:{name:'🚀 Comece aqui',hash:'#comecar'},
+    videos:{name:'🎬 Vídeos explicando',hash:'#videos'},
+    skill:{name:'📋 Skill do Bug',hash:'#skill'},
+    ferramentas:{name:'🧰 Ferramentas e clipes',hash:'#ferramentas'},
+    prompts:{name:'📝 Prompts prontos',hash:'#prompts'},
+    garimpo:{name:'🔎 Garimpo da semana',hash:'#garimpo'}
+  };
+  var SUBS=[
+    {id:'3d',name:'🧊 3D e mundos',desc:'Mundo 3D, cidade real, luz e visual no navegador.',items:['lygia','cesiumjs','threejs','gpu-pathtracer','meshoptimizer']},
+    {id:'blender',name:'🎨 Blender e personagem',desc:'Blender comandado por IA e esqueleto automático.',items:['mcp-blender','blender-skills','unirig']},
+    {id:'fisica',name:'💥 Física, partículas e natureza',desc:'Partícula, física realista, natureza gerada e simulação rápida.',items:['three-quarks','genesis','infinigen','rapier']},
+    {id:'site',name:'🌐 Site e acabamento',desc:'Animação de site, animação leve e acabamento de cinema.',items:['postprocessing','gsap','lottie']},
+    {id:'jogo-video-som',name:'🎮 Jogo, vídeo e som',desc:'Motor de jogo por IA, vídeo de página web e música com código.',items:['unreal-mcp','hyperframes','tonejs']}
+  ];
+  var subOf={};
+  SUBS.forEach(function(s){s.items.forEach(function(id){subOf[id]=s.id;});});
+
+  var promptsSec=document.getElementById('prompts');
+  if(promptsSec)promptsSec.dataset.motionCat='prompts';
+
+  function pauseHiddenVideos(){
+    document.querySelectorAll('video').forEach(function(v){
+      if(!v.offsetParent && !v.closest('dialog[open]'))v.pause();
+    });
+  }
+  function buildSubcats(sec,cards,gridSelector){
+    if(!sec||sec.querySelector('.motion-subcats'))return;
+    var grid=sec.querySelector(gridSelector);
+    if(!grid)return;
+    var box=document.createElement('div');
+    box.className='motion-subcats';
+    box.innerHTML='<h3>Escolha uma subcategoria</h3><p>Clicou numa subcategoria, aparecem só os itens dela. Nada embolado.</p><div class="motion-subcat-grid"></div>';
+    var sg=box.querySelector('.motion-subcat-grid');
+    SUBS.forEach(function(s){
+      var b=document.createElement('button');
+      b.type='button';b.className='motion-subcat-card';b.dataset.motionSub=s.id;
+      b.innerHTML='<span class="motion-cat-count">'+s.items.length+' itens</span><strong>'+s.name+'</strong><span>'+s.desc+'</span><span>Ver só esta subcategoria →</span>';
+      b.addEventListener('click',function(){showSub(sec,s.id,true);});
+      sg.appendChild(b);
+    });
+    var bar=document.createElement('div');
+    bar.className='motion-subcat-bar';
+    bar.innerHTML='<button type="button" class="btn primary">← Trocar subcategoria</button><p></p>';
+    bar.querySelector('button').addEventListener('click',function(){chooseSub(sec,true);});
+    grid.parentNode.insertBefore(box,grid);
+    grid.parentNode.insertBefore(bar,grid);
+    sec.dataset.motionSubview='choose';
+    cards.forEach(function(card){
+      var raw=card.id.replace(/^prompt-/,'');
+      card.dataset.motionSub=subOf[raw]||'';
+      card.classList.add('motion-hidden-card');
+    });
+  }
+  function chooseSub(sec,scroll){
+    if(!sec)return;
+    sec.dataset.motionSubview='choose';
+    sec.querySelectorAll('.topic-card,.prompt-card').forEach(function(c){c.classList.add('motion-hidden-card');});
+    pauseHiddenVideos();
+    if(scroll)sec.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function showSub(sec,subId,scroll){
+    if(!sec)return;
+    var sub=SUBS.find(function(s){return s.id===subId;});
+    sec.dataset.motionSubview='show';
+    sec.querySelectorAll('.topic-card,.prompt-card').forEach(function(c){
+      c.classList.toggle('motion-hidden-card',c.dataset.motionSub!==subId);
+    });
+    var bar=sec.querySelector('.motion-subcat-bar p');
+    if(bar&&sub)bar.innerHTML='Subcategoria: <b>'+sub.name+'</b> · '+sub.items.length+' itens';
+    pauseHiddenVideos();
+    if(scroll)sec.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  var bib=document.getElementById('bibliotecas');
+  buildSubcats(bib,[].slice.call(document.querySelectorAll('#bibliotecas .topic-card')),'.grid');
+  buildSubcats(promptsSec,[].slice.call(document.querySelectorAll('#prompts .prompt-card')),'.prompt-grid');
+
+  function showHome(push){
+    document.body.dataset.motionView='home';
+    var name=document.getElementById('motionCatName');if(name)name.textContent='Categorias';
+    pauseHiddenVideos();
+    if(push)history.pushState(null,'',location.pathname+location.search);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function showCat(cat,opts){
+    opts=opts||{};
+    if(cat==='home'||!CATS[cat]){showHome(opts.push);return;}
+    document.body.dataset.motionView=cat;
+    var name=document.getElementById('motionCatName');if(name)name.textContent=CATS[cat].name;
+    if(cat==='ferramentas'&&!opts.keepSub)chooseSub(bib,false);
+    if(cat==='prompts'&&!opts.keepSub)chooseSub(promptsSec,false);
+    pauseHiddenVideos();
+    if(opts.push)history.pushState(null,'',CATS[cat].hash);
+    if(opts.target){
+      var el=document.getElementById(opts.target);
+      if(el){setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'});el.classList.add('flash');setTimeout(function(){el.classList.remove('flash');},1600);},60);return;}
+    }
+    if(opts.scroll!==false)window.scrollTo({top:0,behavior:'smooth'});
+  }
+  window.__motionShowCategory=showCat;
+  window.__motionOpenPrompt=function(topicId){
+    showCat('prompts',{push:true,keepSub:true,scroll:false});
+    showSub(promptsSec,subOf[topicId],false);
+    var el=document.getElementById('prompt-'+topicId);
+    if(el)setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(function(){el.classList.remove('flash');},1800);},80);
+  };
+
+  document.querySelectorAll('[data-motion-open]').forEach(function(b){
+    b.addEventListener('click',function(){showCat(b.dataset.motionOpen,{push:true});});
+  });
+  var back=document.getElementById('motionBackCats');
+  if(back)back.addEventListener('click',function(){showHome(true);});
+
+  // Category card videos: hover/focus plays muted, leaving pauses.
+  document.querySelectorAll('.motion-cat-card').forEach(function(card){
+    var v=card.querySelector('video');if(!v)return;
+    card.addEventListener('mouseenter',function(){v.muted=true;v.loop=true;v.play().catch(function(){});});
+    card.addEventListener('mouseleave',function(){v.pause();});
+    card.addEventListener('focus',function(){v.muted=true;v.loop=true;v.play().catch(function(){});});
+    card.addEventListener('blur',function(){v.pause();});
+  });
+
+  function routeFromHash(scroll){
+    var id=(location.hash||'').replace(/^#/,'');
+    if(!id||id==='categorias'||id==='motion-home'){showHome(false);return;}
+    if(id==='comecar'){showCat('comecar',{scroll:scroll});return;}
+    if(id==='pegue'||id==='como-usar'){showCat('comecar',{target:id});return;}
+    if(id==='videos'||id==='skill'||id==='garimpo'){showCat(id,{scroll:scroll});return;}
+    if(id==='ferramentas'||id==='bibliotecas'){showCat('ferramentas',{scroll:scroll});return;}
+    if(id==='prompts'){showCat('prompts',{scroll:scroll});return;}
+    if(subOf[id]){
+      showCat('ferramentas',{keepSub:true,scroll:false});
+      showSub(bib,subOf[id],false);
+      var card=document.getElementById(id);
+      if(card)setTimeout(function(){card.scrollIntoView({behavior:'smooth',block:'start'});card.classList.add('flash');setTimeout(function(){card.classList.remove('flash');},1600);},60);
+      return;
+    }
+    if(id.indexOf('prompt-')===0&&subOf[id.slice(7)]){
+      window.__motionOpenPrompt(id.slice(7));return;
+    }
+    if(id.indexOf('garimpo-')===0){showCat('garimpo',{target:id});return;}
+    showHome(false);
+  }
+  window.addEventListener('hashchange',function(){routeFromHash(true);});
+
+  // Intercept in-page anchors so hidden sections open in their category.
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('a[href^="#"]'):null;
+    if(!a)return;
+    var id=a.getAttribute('href').slice(1);
+    if(!id)return;
+    var known=['comecar','pegue','como-usar','videos','skill','ferramentas','bibliotecas','prompts','garimpo','categorias','motion-home'].indexOf(id)!==-1||subOf[id]||id.indexOf('prompt-')===0||id.indexOf('garimpo-')===0;
+    if(!known)return;
+    e.preventDefault();
+    if(location.hash!=='#'+id)history.pushState(null,'','#'+id);
+    routeFromHash(true);
+    document.body.classList.remove('side-open');
+    var side=document.getElementById('sidebar');
+    if(side){side.classList.remove('open');side.dataset.rbOpen='0';}
+    var ov=document.getElementById('rbOverlay');if(ov)ov.classList.remove('on');
+  },true);
+
+  routeFromHash(false);
+})();
+</script>
+
 </body></html>
